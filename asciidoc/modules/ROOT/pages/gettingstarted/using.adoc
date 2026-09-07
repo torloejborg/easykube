@@ -10,14 +10,14 @@ xref:gettingstarted/configure.adoc[configured], and
 To discover available addons, use `icon:terminal[role="big"] easykube list` this tells you what can be installed, and what has previously been installed.
 
 
-`icon:terminal[role="big"] easykube add <addon>` install that addon including its dependencies
+icon:terminal[role="big"] `easykube add <addon>` install that addon including its dependencies
 
 To see what commands easykube orchestrates, you can use the flags
 `-v` verbose, or `-d` for dry-run
 
 A typical workflow involves changing some manifests, apply them, and observe the outcome. Do this with
 
-`icon:terminal[role="big"] easykube add <addon> -fn`
+icon:terminal[role="big"] `easykube add <addon> -fn`
 
 The flag `-f` or `--force`, installs the addon even if previously added. The `-n` or `--no-depends` flag adds only the target addon. If you need to update an image, use the `-p` or `--pull` flag.
 
