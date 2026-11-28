@@ -10,6 +10,15 @@ import (
 	"github.com/torloejborg/easykube/pkg/constants"
 )
 
+var GitCheckoutDoc = []DocumentedFunction{
+	{Name: GitCheckout, Description: "Runs git operations; clone, check out and pull", Returns: "this",
+		Params: []DocumentedParam{
+			{Name: "repo", Type: "string", Optional: false, Description: "source or remote repository"},
+			{Name: "branch", Type: "string", Optional: false, Description: "which branch to checkout"},
+			{Name: "destination", Type: "string", Optional: false, Description: "target directory for checkout, relative to the current addon"},
+		}},
+}
+
 func (e *Easykube) GitCheckout(noop bool) func(goja.FunctionCall) goja.Value {
 	if noop {
 		return NoopFunc()

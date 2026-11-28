@@ -10,6 +10,17 @@ import (
 	"github.com/torloejborg/easykube/pkg/constants"
 )
 
+var HelmTemplateDoc = []DocumentedFunction{
+	{Name: HelmTemplate, Description: "Renders a Helm chart to file ", Returns: "this",
+		Params: []DocumentedParam{
+			{Name: "chart", Type: "string", Description: "chart relative path to the chart directory", Optional: false},
+			{Name: "values", Type: "string", Description: "a values file to use", Optional: false},
+			{Name: "destination", Type: "string", Description: "output for rendered manifests, if not specified defaults to .out", Optional: false},
+			{Name: "namespace", Type: "string", Description: "destination namespace in the cluster", Optional: false},
+			{Name: "releaseName", Type: "string", Description: "sets release name in templated output", Optional: false},
+		}},
+}
+
 func (ctx *Easykube) HelmTemplate(noop bool) func(goja.FunctionCall) goja.Value {
 	if noop {
 		return NoopFunc()

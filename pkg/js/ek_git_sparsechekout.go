@@ -10,6 +10,16 @@ import (
 	"github.com/torloejborg/easykube/pkg/constants"
 )
 
+var GitSparseCheckoutDoc = []DocumentedFunction{
+	{Name: GitSparseCheckout, Description: "sparse clones a git repo", Returns: "this",
+		Params: []DocumentedParam{
+			{Name: "repo", Type: "string", Optional: false, Description: "source or remote repository"},
+			{Name: "branch", Type: "string", Optional: false, Description: "which branch to check out"},
+			{Name: "source", Type: "string[]", Optional: false, Description: "a list of directories which makes a checkout 'view'"},
+			{Name: "destination", Type: "string", Optional: false, Description: "target directory for checkout, relative to the current addon"},
+		}},
+}
+
 func (e *Easykube) GitSparseCheckout(noop bool) func(goja.FunctionCall) goja.Value {
 	if noop {
 		return NoopFunc()

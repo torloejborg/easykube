@@ -13,7 +13,7 @@ var EkDocKustomize = []DocumentedFunction{
 		Name:        Kustomize,
 		Description: "Runs kustomize build for this addon, its output is saved to an .out.yaml in the addon directory",
 		Params:      []DocumentedParam{},
-		Returns:     "void",
+		Returns:     "this",
 		ReturnsDoc:  "",
 	},
 }

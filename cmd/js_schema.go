@@ -30,6 +30,12 @@ var jsDocCmd = &cobra.Command{
 
 		_ = template.Must(t.Parse(string(docTemplate))).Execute(sb,
 			slices.Concat(
+				jsutils.WaitForDeploymentDoc,
+				jsutils.RestartDeploymentDoc,
+				jsutils.HelmTemplateDoc,
+				jsutils.GitSparseCheckoutDoc,
+				jsutils.GitCheckoutDoc,
+				jsutils.GetSecretDoc,
 				jsutils.KeyValueDoc,
 				jsutils.CreateSecretDoc,
 				jsutils.CopyToDoc,

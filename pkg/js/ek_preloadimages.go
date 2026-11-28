@@ -14,7 +14,7 @@ var PreloadImagesDoc = []DocumentedFunction{
 	{
 		Description: "preloads images",
 		Name:        Preload,
-		Returns:     "void",
+		Returns:     "this",
 		Params: []DocumentedParam{
 			{Name: "map", Type: "Map<string, string>", Description: "key is source image, value is destination to push to the local registry"},
 		},
@@ -108,7 +108,7 @@ func (ctx *Easykube) preloadImages() func(goja.FunctionCall) goja.Value {
 			})
 		}
 		wg.Wait()
-		return goja.Undefined()
+		return call.This
 	}
 }
 

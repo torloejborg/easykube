@@ -4,6 +4,15 @@ import (
 	"github.com/dop251/goja"
 )
 
+var GetSecretDoc = []DocumentedFunction{{
+	Name: GetSecret, Returns: "Map<String,String>", Description: "Reads a secret by name in a given namespace",
+	ReturnsDoc: "The secret returned as a map or undefined if not found",
+	Params: []DocumentedParam{
+		{Name: "namespace", Type: "string", Optional: false, Description: "where to read the secret from"},
+		{Name: "name", Type: "string", Optional: false, Description: "name of secret"},
+	},
+}}
+
 func (ctx *Easykube) GetSecret(noop bool) func(goja.FunctionCall) goja.Value {
 	if noop {
 		return NoopFunc()
