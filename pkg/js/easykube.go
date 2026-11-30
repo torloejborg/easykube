@@ -51,7 +51,7 @@ func ConfigureEasykubeScript(ek *core.Ek, addon *AddonContext) {
 	addon.ExportFunction("_ek", easykubeObj)
 
 	utilsObj := addon.NewObject()
-	check(utilsObj.Set("UUID", e.NewUUID(isNoop)))
+	check(utilsObj.Set(UUID, e.NewUUID(isNoop)))
 	addon.ExportFunction("_utils", utilsObj)
 	// end::export[]
 }

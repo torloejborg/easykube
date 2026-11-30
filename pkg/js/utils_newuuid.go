@@ -5,6 +5,10 @@ import (
 	"github.com/google/uuid"
 )
 
+var NewUuidDoc = []DocumentedFunction{{
+	Name: UUID, Description: "generate a random v4 uuid", Returns: "string", ReturnsDoc: "the random uuid",
+}}
+
 func (ctx *Easykube) NewUUID(noop bool) func(goja.FunctionCall) goja.Value {
 	if noop {
 		return NoopFunc()

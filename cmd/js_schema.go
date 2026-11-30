@@ -30,22 +30,24 @@ var jsDocCmd = &cobra.Command{
 
 		_ = template.Must(t.Parse(string(docTemplate))).Execute(sb,
 			slices.Concat(
-				jsutils.WaitForDeploymentDoc,
-				jsutils.RestartDeploymentDoc,
-				jsutils.HelmTemplateDoc,
-				jsutils.GitSparseCheckoutDoc,
-				jsutils.GitCheckoutDoc,
-				jsutils.GetSecretDoc,
-				jsutils.KeyValueDoc,
-				jsutils.CreateSecretDoc,
-				jsutils.CopyToDoc,
-				jsutils.WaitForCRDDoc,
-				jsutils.SkopeoPreloadDoc,
-				jsutils.AndThenApplyDoc,
 				jsutils.AddonDirDoc,
-				jsutils.EkDocKustomize,
+				jsutils.AndThenApplyDoc,
+				jsutils.CopyToDoc,
+				jsutils.CreateSecretDoc,
 				jsutils.EkDocEnv,
-				jsutils.PreloadImagesDoc))
+				jsutils.EkDocKustomize,
+				jsutils.GetSecretDoc,
+				jsutils.GitCheckoutDoc,
+				jsutils.GitSparseCheckoutDoc,
+				jsutils.HelmTemplateDoc,
+				jsutils.KeyValueDoc,
+				jsutils.NewUuidDoc,
+				jsutils.PreloadImagesDoc,
+				jsutils.ProcessExternalSecretsDoc,
+				jsutils.RestartDeploymentDoc,
+				jsutils.SkopeoPreloadDoc,
+				jsutils.WaitForCRDDoc,
+				jsutils.WaitForDeploymentDoc))
 
 		io.WriteString(f, sb.String())
 
