@@ -30,11 +30,11 @@
         pkgsUnstable.kubectl
         pkgsUnstable.kubernetes-helm
         pkgsUnstable.kustomize
-        pkgsUnstable.go_1_26
+        pkgsUnstable.go_1_27
       ];
     in {
       packages.${system}.default = pkgsUnstable.buildGoApplication {
-        go = pkgsUnstable.go_1_26;
+        go = pkgsUnstable.go_1_27;
         pname = "easykube";
         version = "latest";
         src = self;
