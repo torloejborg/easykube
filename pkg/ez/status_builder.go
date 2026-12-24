@@ -101,7 +101,7 @@ func (s *StatusBuilderImpl) DoBinaryCheck() error {
 		versionCheck = append(versionCheck, s.checkBinary(constants.PodmanBinary, s.GetPodmanVersion, false))
 	}
 
-	versionCheck = append(versionCheck, s.checkBinary(constants.KustomizeBinary, s.GetKubectlVersion, false))
+	versionCheck = append(versionCheck, s.checkBinary(constants.KubectlBinary, s.GetKubectlVersion, false))
 	versionCheck = append(versionCheck, s.checkBinary(constants.HelmBinary, s.GetHelmVersion, false))
 	versionCheck = append(versionCheck, s.checkBinary(constants.KustomizeBinary, s.GetKustomizeVersion, false))
 	versionCheck = append(versionCheck, s.checkBinary(constants.SkopeoBinary, s.GetSkopeoVersion, true))

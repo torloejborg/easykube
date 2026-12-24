@@ -32,8 +32,9 @@ var jsDocCmd = &cobra.Command{
 			slices.Concat(
 				jsutils.AddonDirDoc,
 				jsutils.AndThenApplyDoc,
-				jsutils.CopyToDoc,
+				jsutils.CopyFileDoc,
 				jsutils.CreateSecretDoc,
+				jsutils.RunCommandDoc,
 				jsutils.EkDocEnv,
 				jsutils.EkDocKustomize,
 				jsutils.GetSecretDoc,

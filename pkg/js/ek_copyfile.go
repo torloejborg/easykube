@@ -6,8 +6,8 @@ import (
 	"github.com/dop251/goja"
 )
 
-var CopyToDoc = []DocumentedFunction{{
-	Name: CopyTo, Description: "Copies a local file to a container in a pod. This is done by best effort. " +
+var CopyFileDoc = []DocumentedFunction{{
+	Name: CopyFile, Description: "Copies a local file to a container in a pod. This is done by best effort. " +
 		"A pod can have many containers. If two (or more) containers exist which matches the partial container name, " +
 		"the first becomes the target. " +
 		"Limitation; The destination MUST be aimed at a deployment, you cannot target a bare container. " +
@@ -21,16 +21,16 @@ var CopyToDoc = []DocumentedFunction{{
 	},
 }}
 
-func (ctx *Easykube) CopyTo(noop bool) func(goja.FunctionCall) goja.Value {
+func (ctx *Easykube) CopyFile(noop bool) func(goja.FunctionCall) goja.Value {
 	if noop {
 		return NoopFunc()
 	}
 	return ctx.andThenApply()
 }
 
-func (ctx *Easykube) copyTo() func(goja.FunctionCall) goja.Value {
+func (ctx *Easykube) copyFile() func(goja.FunctionCall) goja.Value {
 	return func(call goja.FunctionCall) goja.Value {
-		ctx.checkArgs(call, CopyTo)
+		ctx.checkArgs(call, CopyFile)
 
 		if ctx.ek.CommandContext.IsDryRun() {
 			ctx.ek.Printer.FmtDryRun("skipping copyTo")
@@ -55,7 +55,7 @@ func (ctx *Easykube) copyTo() func(goja.FunctionCall) goja.Value {
 
 		err = ctx.ek.Kubernetes.CopyFileToPod(namespace, podName, containerName, filepath.Join(fullPath, sourceFile), destinationFile)
 		if err != nil {
-			ctx.ek.Printer.FmtRed("%s failed: %v", CopyTo, err)
+			ctx.ek.Printer.FmtRed("%s failed: %v", CopyFile, err)
 		}
 
 		return call.This
