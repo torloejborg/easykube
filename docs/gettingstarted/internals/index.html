@@ -93,13 +93,15 @@
 <h2 id="local-image-registry">Local image registry</h2>
 <p>The local registry is a <a href="https://zotregistry.dev">zot</a> instance, the local image cache. You can use the registry as a pull through registry (if enabled), or push images directly into it (default behavior)</p>
 <blockquote>
-<p><strong>Caution:</strong> By default, zot is not configured for sync (it will not check upstream images), depending on your use-case this can be enabled. However, we recommend enabling this feature if you primarily use private registries - otherwise Zot can be aggressive in its communication with upstreams, and incur rate-limits, this is especially true for dockerhub without a personal access token.</p></blockquote>
+<p><strong>Caution:</strong> By default, zot is not configured for sync (it will not check upstream images), depending on your use-case this can be enabled. However, we recommend enabling this feature if you primarily use private registries - otherwise Zot can be aggressive in its communication with upstreams, and incur rate-limits, this is especially true for dockerhub without a personal access token.</p>
+</blockquote>
 <p><code>easykube stop</code> will stop the registry and kind-control plane.</p>
 <p><code>easykube start</code> will attempt to start the registry and kind-control plane.</p>
 <p>Whenever your easykube cluster is recreated, there is no need to pull images from the internet. The images are cached, and will be pulled from the local registry.</p>
 <p>The registry is configured to use HTTPS, this is because Podman refuses to use insecure registries. To make SSL errors go away generate new certificates, or install the <code>localtest.me.ca.crt</code> found in <code>~/.config/easykube</code> to your trust store.</p>
 <blockquote>
-<p><strong>Tip:</strong> To enable Zot&rsquo;s image sync feature, edit the <code>~/.config/easykube/zot-config.json</code> file, look for the &ldquo;sync-&gt;enable&rdquo; section, and change to true - then restart the zot-registry docker container.</p></blockquote>
+<p><strong>Tip:</strong> To enable Zot&rsquo;s image sync feature, edit the <code>~/.config/easykube/zot-config.json</code> file, look for the &ldquo;sync-&gt;enable&rdquo; section, and change to true - then restart the zot-registry docker container.</p>
+</blockquote>
 <p><a id="internals-dns"></a></p>
 <h2 id="dns-resolution">DNS Resolution</h2>
 <p>It might seem strange that everything is available at *.localtest.me — this is because someone on the internet was kind enough to create a public loopback domain. All DNS requests to localtest.me and any subdomain will resolve to 127.0.0.1.</p>
@@ -114,9 +116,11 @@
 </span></span><span class="line"><span class="cl">}
 </span></span></code></pre></div><blockquote>
 <p><strong>Warning:</strong> Currently, ext services can only reside in the default namespace.
-The patch will translate foo.localtest.me into ext-foo.default.svc.cluster.local. So if you create a ClusterIP service with that name, requests originating from within the cluster will resolve to the ClusterIP. External requests will hit the ingress as usual.</p></blockquote>
+The patch will translate foo.localtest.me into ext-foo.default.svc.cluster.local. So if you create a ClusterIP service with that name, requests originating from within the cluster will resolve to the ClusterIP. External requests will hit the ingress as usual.</p>
+</blockquote>
 <blockquote>
-<p><strong>Tip:</strong> Use <strong>ext services</strong> to emulate services that need to communicate in a transparent way. For example, when testing a CI workflow setup with a Git server (Gitea) and a Jenkins instance, Gitea will define an ext-* ClusterIP service, and Jenkins can then refer to the server with just gitea.localtest.me instead of gitea.default.svc.cluster.local.</p></blockquote>
+<p><strong>Tip:</strong> Use <strong>ext services</strong> to emulate services that need to communicate in a transparent way. For example, when testing a CI workflow setup with a Git server (Gitea) and a Jenkins instance, Gitea will define an ext-* ClusterIP service, and Jenkins can then refer to the server with just gitea.localtest.me instead of gitea.default.svc.cluster.local.</p>
+</blockquote>
 
 </article>
 		</main>

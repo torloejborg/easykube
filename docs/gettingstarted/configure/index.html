@@ -110,22 +110,22 @@
 <p>Create a default configuration with 🖥 <code>easykube config --use-defaults</code></p>
 <p>Next, try opening it with 🖥 <code>easykube config --edit</code>, the listing below should pop up in your editor.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="m">1</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">easykube</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c"># location of addons dir</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">addon-root</span><span class="p">:</span><span class="w"> </span><span class="l">/home/user/addons &lt;1&gt;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">easykube</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c"># location of addons dir</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">addon-root</span><span class="p">:</span><span class="w"> </span><span class="l">/home/user/addons &lt;1&gt;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c"># where local configuration is stored</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">config-dir</span><span class="p">:</span><span class="w"> </span><span class="l">/home/user/.config/easykube</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c"># where local configuration is stored</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">config-dir</span><span class="p">:</span><span class="w"> </span><span class="l">/home/user/.config/easykube</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c"># if an absolute path is not given, persistence will be located in config-dir</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c"># this is used by kind to store persistent data, it will survive cluster deletion</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">persistence-dir</span><span class="p">:</span><span class="w"> </span><span class="l">/home/user/.config/easykube/persistence &lt;2&gt;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c"># if an absolute path is not given, persistence will be located in config-dir</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c"># this is used by kind to store persistent data, it will survive cluster deletion</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">persistence-dir</span><span class="p">:</span><span class="w"> </span><span class="l">/home/user/.config/easykube/persistence &lt;2&gt;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c"># Container Runtime docker or podman</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">container-runtime</span><span class="p">:</span><span class="w"> </span><span class="l">docker &lt;3&gt;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c"># Container Runtime docker or podman</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">container-runtime</span><span class="p">:</span><span class="w"> </span><span class="l">docker &lt;3&gt;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c"># use pull through caching on these container registries</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">mirror-registries</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c"># use pull through caching on these container registries</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">mirror-registries</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">registry-url</span><span class="p">:</span><span class="w"> </span><span class="l">https://my-internal-registry.domain.name &lt;4&gt;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">username</span><span class="p">:</span><span class="w"> </span><span class="l">&lt;username&gt; &lt;5&gt;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">password</span><span class="p">:</span><span class="w"> </span><span class="l">&lt;password or access token&gt; &lt;6&gt;</span><span class="w">
@@ -146,10 +146,12 @@
 <h2 id="addons">Addons</h2>
 <p>By itself, easykube is not very interesting — it cannot do anything without its companion addons. You will find addons <a href="https://github.com/torloejborg/easykube-addons">here</a>. Clone (or download) the repository to your local machine.</p>
 <blockquote>
-<p><strong>Note:</strong> The next sections assume the addon repository is placed in <code>/home/jane/code/easykube-addons</code> — adjust accordingly.</p></blockquote>
+<p><strong>Note:</strong> The next sections assume the addon repository is placed in <code>/home/jane/code/easykube-addons</code> — adjust accordingly.</p>
+</blockquote>
 <p>When you have cloned an addon repository, proceed to configure easykube with 🖥 <code>easykube config --edit</code> - You might get an error complaining about the <code>VISUAL</code> environment variable not being set. Set it to something familiar; code, nano, vi, notepad.</p>
 <blockquote>
-<p><strong>Note:</strong> It&rsquo;s possible to override the default configuration directory&rsquo;s location with the global argument 🖥 <code>easykube --config-dir &lt;command&gt;</code> or set the environment variable <code>EASYKUBE_CONFIG_DIR</code></p></blockquote>
+<p><strong>Note:</strong> It&rsquo;s possible to override the default configuration directory&rsquo;s location with the global argument 🖥 <code>easykube --config-dir &lt;command&gt;</code> or set the environment variable <code>EASYKUBE_CONFIG_DIR</code></p>
+</blockquote>
 <h2 id="default-certificates">Default certificates</h2>
 <p>Easykube is configured to use a default SSL certificate. The <code>ingress</code> addon and the <code>zot-registry</code> container are wired to use this certificate.</p>
 <p>The certificate is self-signed and issued by &lsquo;UFST&rsquo; - to have a good out-of-the box experience, you can choose to trust the certificate found in <code>~/.config/easykube/localtest.me.ca.crt</code></p>

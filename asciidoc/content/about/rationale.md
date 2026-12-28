@@ -4,7 +4,9 @@ title: "Rationale"
 
 <a id="rationale-rationale"></a>
 
-* Easykube aims to enable shared development "platforms" via its companion addon repositories.
+<p class="admonition"><em>
+Easykube aims to enable shared development "platforms" via its companion addon repositories.
+</em></p>
 
 If Kubernetes are used for workloads, why not re-use the stuff already written? The devops team must have produced something you can reuse. Experiment, develop locally. Break stuff, try again.
 

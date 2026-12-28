@@ -107,7 +107,8 @@
 </span></span></code></pre></div><p>The Nix flake has three shells. The default <code>nix develop github:/torloejborg/easykube</code> will build easykube from source and run tests.</p>
 <p>If you cloned the repository, enter the directory and issue <code>nix develop .#light</code> This will drop you into a shell with supporting tools, no build test stage. Useful for development. Build with <code>go build</code></p>
 <p>To contribute documentation, invoke the third shell.
-<code>nix develop .#docs</code>. This installs the Hugo toolchain. Edit the Markdown files, render with <code>make hugo</code>.</p></blockquote>
+<code>nix develop .#docs</code>. This installs the Hugo toolchain. Edit the Markdown files, render with <code>make hugo</code>.</p>
+</blockquote>
 <p><a id="install-manual"></a></p>
 <h3 id="manual-installation">Manual Installation</h3>
 <p>Download the latest easykube binary for your platform <a href="https://github.com/torloejborg/easykube/releases">here</a>.
@@ -122,7 +123,8 @@ Extract the archive, rename the binary to <code>easykube</code>, <code>ek</code>
 <li><a href="https://github.com/containers/skopeo">skopeo</a> (optional, however some addons might require it)</li>
 </ul>
 <blockquote>
-<p><strong>Caution:</strong> On some Linux systems, installing the above packages via snap has proved troublesome for easykube. It may work for you; it may not.</p></blockquote>
+<p><strong>Caution:</strong> On some Linux systems, installing the above packages via snap has proved troublesome for easykube. It may work for you; it may not.</p>
+</blockquote>
 <p><a id="install-postcheck"></a></p>
 <h3 id="post-installation-check">Post-installation check</h3>
 <p>Typing <code>easykube</code> in your shell should show a warning and usage description.</p>
