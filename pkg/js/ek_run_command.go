@@ -7,7 +7,18 @@ import (
 	"github.com/dop251/goja"
 )
 
-func (ctx *Easykube) ExecInContainer(noop bool) func(goja.FunctionCall) goja.Value {
+var RunCommandDoc = []DocumentedFunction{{
+	Name: RunCommand, Description: "runs a command in a container", Returns: "this",
+	ReturnsDoc: "an object with onSuccess and onFail callbacks; undefined when no pod matching the deployment is found",
+	Params: []DocumentedParam{
+		{Name: "deployment", Type: "string", Optional: false, Description: "the deployment whose pod should be targeted, matched as a partial name"},
+		{Name: "namespace", Type: "string", Optional: false, Description: "namespace of the deployment"},
+		{Name: "command", Type: "string", Optional: false, Description: "the command to run"},
+		{Name: "args", Type: "Array<string>", Optional: false, Description: "arguments passed to the command"},
+	},
+}}
+
+func (ctx *Easykube) RunCommand(noop bool) func(goja.FunctionCall) goja.Value {
 	if noop {
 
 		er := &ExecResult{runtime: ctx.AddonCtx.vm}
@@ -21,12 +32,12 @@ func (ctx *Easykube) ExecInContainer(noop bool) func(goja.FunctionCall) goja.Val
 		return NoopFunc()
 	}
 
-	return ctx.execInContainer()
+	return ctx.runCommand()
 }
 
-func (ctx *Easykube) execInContainer() func(goja.FunctionCall) goja.Value {
+func (ctx *Easykube) runCommand() func(goja.FunctionCall) goja.Value {
 	return func(call goja.FunctionCall) goja.Value {
-		ctx.checkArgs(call, ExecInContainer)
+		ctx.checkArgs(call, RunCommand)
 
 		deployment := call.Argument(0).String()
 		namespace := call.Argument(1).String()

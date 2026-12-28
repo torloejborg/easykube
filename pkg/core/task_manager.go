@@ -1,47 +1,96 @@
 package core
 
 import (
+	"errors"
 	"fmt"
 	"slices"
 	"time"
 
-	"github.com/briandowns/spinner"
-	"github.com/fatih/color"
 	"github.com/google/uuid"
 )
 
-func (t *TaskContainer) AddTask(task Task) {
-	task.graph = t.graph
-	t.graph.AppendNode(task)
+// Task is a unit of work executed by ExecuteTasks. Tasks run in the order they
+// were added to a TaskContainer; the first failure aborts the remaining tasks.
+type Task struct {
+	Name          string
+	Description   string
+	SkipCondition func() bool
+	Execute       func() error
 }
 
-func (t *TaskContainer) GetNodes() Stack[Task] {
-	var s Stack[Task]
+// TaskState describes the lifecycle position of a task as reported by TaskEvents
+type TaskState int
 
-	slices.Reverse(t.graph.Nodes)
-	for _, node := range t.graph.Nodes {
-		s.Push(node)
+const (
+	// TaskRunning is emitted when a task is about to be evaluated or executed
+	TaskRunning TaskState = iota
+	// TaskSucceeded is emitted when a task executed without error
+	TaskSucceeded
+	// TaskSkipped is emitted when a tasks skip condition evaluated to true
+	TaskSkipped
+	// TaskFailed is emitted when a task returned an error, execution then aborts
+	TaskFailed
+)
+
+func (s TaskState) String() string {
+	switch s {
+	case TaskRunning:
+		return "running"
+	case TaskSucceeded:
+		return "succeeded"
+	case TaskSkipped:
+		return "skipped"
+	case TaskFailed:
+		return "failed"
 	}
+	return "unknown"
+}
 
-	return s
+// TaskEvent is the emission of a single state change for a task, observers
+// consume the event stream to render or forward task progress
+type TaskEvent struct {
+	// Seq is the sequence number of the event within one ExecuteTasks run
+	Seq int
+	// Description is the human readable task description
+	Description string
+	// State the task transitioned into
+	State TaskState
+	// Elapsed time spent in the task, zero for running and skipped events
+	Elapsed time.Duration
+	// Err set on TaskFailed events
+	Err error
+}
+
+// TaskObserver consumes task events, implementations render them to a
+// terminal, forward them over the wire, or record them in tests
+type TaskObserver interface {
+	OnTaskEvent(TaskEvent)
+}
+
+// ObserverFunc adapts a plain function into a TaskObserver
+type ObserverFunc func(TaskEvent)
+
+func (f ObserverFunc) OnTaskEvent(e TaskEvent) {
+	f(e)
+}
+
+// TaskContainer holds the tasks of a single ExecuteTasks run
+type TaskContainer struct {
+	tasks []Task
 }
 
 func NewTaskContainer() *TaskContainer {
-	return &TaskContainer{
-		graph: NewGraph[Task](),
-	}
+	return &TaskContainer{tasks: make([]Task, 0)}
 }
 
-func (t Task) GetName() string {
-	return t.Name
+// AddTask appends a task, tasks execute in the order they were added
+func (t *TaskContainer) AddTask(task Task) {
+	t.tasks = append(t.tasks, task)
 }
 
-func (t Task) GetDependencies() []string {
-	return t.Dependencies
-}
-
-func (x Task) DependsOn(t Task) error {
-	return x.graph.AddEdge(t, x)
+// Tasks returns a copy of the contained tasks
+func (t *TaskContainer) Tasks() []Task {
+	return slices.Clone(t.tasks)
 }
 
 func NewTask(description string, execute func() error) Task {
@@ -51,49 +100,64 @@ func NewTask(description string, execute func() error) Task {
 	return Task{
 		Name:          u.String(),
 		Description:   description,
-		Dependencies:  make([]string, 0),
-		Execute:       execute,
 		SkipCondition: func() bool { return false },
+		Execute:       execute,
 	}
 }
 
 func NewTaskWithSkip(description string, execute func() error, skip func() bool) Task {
+
 	u, _ := uuid.NewUUID()
 
 	return Task{
 		Name:          u.String(),
 		Description:   description,
-		Dependencies:  make([]string, 0),
-		Execute:       execute,
 		SkipCondition: skip,
+		Execute:       execute,
 	}
 }
 
-func ExecuteTasks(taskContainer *TaskContainer) {
-	tasks := taskContainer.GetNodes()
+// ExecuteTasks runs the tasks of the container in insertion order, emitting a
+// TaskEvent stream to every observer. Execution is fail-fast; the first task
+// that returns an error emits a TaskFailed event and its error is returned,
+// wrapped with the task description.
+func ExecuteTasks(taskContainer *TaskContainer, observers ...TaskObserver) error {
 
-	for !tasks.IsEmpty() {
-		currentTask, _ := tasks.Pop()
-
-		// Create a new spinner
-		s := spinner.New(spinner.CharSets[9], 100*time.Millisecond)
-		s.Prefix = currentTask.Description + " "
-		s.Start()
-
-		// Execute task
-		if !currentTask.SkipCondition() {
-			if err := currentTask.Execute(); err != nil {
-				s.Stop()
-				fmt.Printf("\r%s %s: %s\n", color.RedString("✗"), currentTask.Description, err.Error())
-				break
-			} else {
-				s.Stop()
-				fmt.Printf("\r%s %s\n", color.GreenString("✓"), currentTask.Description)
-			}
-		} else {
-			s.Stop()
-			// Print skipped task in grey
-			fmt.Printf("\r%s\n", color.New(color.FgHiBlack).Sprintf("✔ %s", currentTask.Description))
+	emit := func(seq int, task Task, state TaskState, elapsed time.Duration, err error) {
+		e := TaskEvent{
+			Seq:         seq,
+			Description: task.Description,
+			State:       state,
+			Elapsed:     elapsed,
+			Err:         err,
+		}
+		for _, o := range observers {
+			o.OnTaskEvent(e)
 		}
 	}
+
+	seq := 0
+
+	for _, task := range taskContainer.tasks {
+
+		start := time.Now()
+		emit(seq, task, TaskRunning, 0, nil)
+		seq++
+
+		if task.SkipCondition != nil && task.SkipCondition() {
+			emit(seq, task, TaskSkipped, time.Since(start), nil)
+			seq++
+			continue
+		}
+
+		if err := task.Execute(); err != nil {
+			emit(seq, task, TaskFailed, time.Since(start), err)
+			return errors.Join(fmt.Errorf("%s", task.Description), err)
+		}
+
+		emit(seq, task, TaskSucceeded, time.Since(start), nil)
+		seq++
+	}
+
+	return nil
 }

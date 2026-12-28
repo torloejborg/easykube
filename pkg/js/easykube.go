@@ -28,10 +28,14 @@ func ConfigureEasykubeScript(ek *core.Ek, addon *AddonContext) {
 	check(easykubeObj.Set(Kustomize, e.Kustomize(isNoop)))
 	check(easykubeObj.Set(WaitForDeployment, e.WaitForDeployment(isNoop)))
 	check(easykubeObj.Set(AndThenApply, e.AndThenApply(isNoop)))
-	check(easykubeObj.Set(ExecInContainer, e.ExecInContainer(isNoop)))
+
+	// TODO: runCommand and execInContainer is the same thing. Figure out how to migrate API changes into live addon repos
+	check(easykubeObj.Set(RunCommand, e.RunCommand(isNoop)))
+	check(easykubeObj.Set(ExecInContainer, e.RunCommand(isNoop)))
+
 	check(easykubeObj.Set(Preload, e.PreloadImages(isNoop)))
 	check(easykubeObj.Set(WaitForCrd, e.WaitForCRD(isNoop)))
-	check(easykubeObj.Set(CopyTo, e.CopyTo(isNoop)))
+	check(easykubeObj.Set(CopyFile, e.CopyFile(isNoop)))
 	check(easykubeObj.Set(CreateSecret, e.CreateSecret(isNoop)))
 	check(easykubeObj.Set(GetSecret, e.GetSecret(isNoop)))
 	check(easykubeObj.Set(GitSparseCheckout, e.GitSparseCheckout(isNoop)))
@@ -42,16 +46,15 @@ func ConfigureEasykubeScript(ek *core.Ek, addon *AddonContext) {
 	check(easykubeObj.Set(KeyEnv, e.Env(isNoop)))
 	check(easykubeObj.Set(Http, e.Http(isNoop)))
 	check(easykubeObj.Set(Exec, e.Exec(isNoop)))
-	check(easykubeObj.Set(DockerExec, e.DockerExec(isNoop)))
 	check(easykubeObj.Set(AddonDir, e.AddonDir(isNoop)))
 	check(easykubeObj.Set(Config, e.Config(isNoop)))
-	check(easykubeObj.Set(RestartDeployment, e.Config(isNoop)))
+	check(easykubeObj.Set(RestartDeployment, e.RestartDeployment(isNoop)))
 	check(easykubeObj.Set(SkopeoPreload, e.SkopeoPreload(isNoop)))
 
 	addon.ExportFunction("_ek", easykubeObj)
 
 	utilsObj := addon.NewObject()
-	check(utilsObj.Set("UUID", e.NewUUID(isNoop)))
+	check(utilsObj.Set(UUID, e.NewUUID(isNoop)))
 	addon.ExportFunction("_utils", utilsObj)
 	// end::export[]
 }
@@ -84,7 +87,7 @@ func (e *Easykube) extractStringSliceFromArgument(arg goja.Value) []string {
 	}
 
 	// Convert to []interface{} first
-	ifaceArray := arg.Export().([]interface{})
+	ifaceArray := arg.Export().([]any)
 	strings := make([]string, len(ifaceArray))
 
 	for i, v := range ifaceArray {

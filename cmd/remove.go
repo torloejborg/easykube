@@ -38,13 +38,11 @@ var removeCmd = &cobra.Command{
 		)
 
 		clusterAddons, e := ek.Kubernetes.GetInstalledAddons()
-		if e == nil {
-			return clusterAddons, cobra.ShellCompDirectiveNoFileComp
-		} else {
+		if e != nil {
 			panic(e)
 		}
 
-		return nil, cobra.ShellCompDirectiveNoFileComp
+		return clusterAddons, cobra.ShellCompDirectiveNoFileComp
 	},
 }
 

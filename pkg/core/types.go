@@ -1,8 +1,6 @@
 package core
 
 import (
-	"sync"
-
 	"github.com/spf13/afero"
 	"github.com/spf13/cobra"
 )
@@ -54,20 +52,6 @@ type CobraCommandHelperImpl struct {
 	Command *cobra.Command
 }
 
-type Task struct {
-	Name          string
-	Description   string
-	Dependencies  []string
-	SkipCondition func() bool
-	Execute       func() error
-	graph         *Graph[Task]
-}
-
-type TaskContainer struct {
-	graph *Graph[Task]
-	mu    sync.Mutex // Mutex to synchronize spinner access
-}
-
 type Graph[T EzNode] struct {
 	Nodes    []T
 	adj      map[string][]T // Key: node ID (string), Value: list of dependent nodes
@@ -88,6 +72,7 @@ type EasykubeConfigData struct {
 	PersistenceDir    string `mapstructure:"persistence-dir"`
 	ConfigurationDir  string `mapstructure:"config-dir"`
 	ContainerRuntime  string `mapstructure:"container-runtime"`
+	ImagePlatform     string `mapstructure:"image-platform"`
 	ConfigurationFile string
 	MirrorRegistries  []MirrorRegistry `mapstructure:"mirror-registries"`
 }

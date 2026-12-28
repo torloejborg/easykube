@@ -6,6 +6,18 @@ import (
 	"github.com/dop251/goja"
 )
 
+var EkDocEnv = []DocumentedFunction{
+	{
+		Name:        KeyEnv,
+		Description: "Fetch the value of an environment variable",
+		Returns:     "string",
+		ReturnsDoc:  "the value of the environment variable, or null when it is not set",
+		Params: []DocumentedParam{
+			{Name: "key", Description: "name of environment variable", Type: "string"},
+		},
+	},
+}
+
 // tag::envfunc[]
 func (ctx *Easykube) Env(noop bool) func(goja.FunctionCall) goja.Value {
 	if noop {
@@ -16,7 +28,7 @@ func (ctx *Easykube) Env(noop bool) func(goja.FunctionCall) goja.Value {
 
 func (ctx *Easykube) env() func(goja.FunctionCall) goja.Value {
 	return func(call goja.FunctionCall) goja.Value {
-		ctx.checkArgs(call, KeyValue)
+		ctx.checkArgs(call, KeyEnv)
 		key := call.Argument(0).String()
 		val := os.Getenv(key)
 

@@ -6,6 +6,7 @@ import (
 
 	"github.com/torloejborg/easykube/pkg/constants"
 	"github.com/torloejborg/easykube/pkg/core"
+	"github.com/torloejborg/easykube/pkg/textutils"
 )
 
 func destroyActual(ek *core.Ek) error {
@@ -16,7 +17,9 @@ func destroyActual(ek *core.Ek) error {
 	tasks.AddTask(stopAndDeleteRegistry(ek))
 	tasks.AddTask(purgeData(ek))
 
-	core.ExecuteTasks(tasks)
+	if err := core.ExecuteTasks(tasks, textutils.NewSpinnerObserver()); err != nil {
+		return err
+	}
 
 	return nil
 }
@@ -79,7 +82,7 @@ func stopAndDeleteContainer(name string, ek *core.Ek) error {
 		return nil, fmt.Errorf("container %s not found", name)
 	}
 
-	for i := 0; i < 10; i++ {
+	for range 10 {
 
 		s, e := find(name)
 		if e != nil {

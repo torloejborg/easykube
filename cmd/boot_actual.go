@@ -9,6 +9,7 @@ import (
 
 	"github.com/torloejborg/easykube/pkg/constants"
 	"github.com/torloejborg/easykube/pkg/core"
+	"github.com/torloejborg/easykube/pkg/textutils"
 )
 
 type BootOpts struct {
@@ -27,8 +28,11 @@ func createActualCmd(ek *core.Ek, currentConfig *core.EasykubeConfigData) error 
 	tasks.AddTask(pullRegistryImageTask(ek))
 	tasks.AddTask(ensurePersistenceDirectoriesTask(ek))
 	tasks.AddTask(createClusterTask(ek))
-	tasks.AddTask(createRegistryTask(ek))
+	// The zot config/credentials files must exist before the registry container
+	// is created: docker silently creates missing bind-mount sources as
+	// directories on the host, which corrupts the config directory.
 	tasks.AddTask(configureZotRegistry(currentConfig, ek))
+	tasks.AddTask(createRegistryTask(ek))
 	tasks.AddTask(connectRegistryToKindTask(ek))
 	tasks.AddTask(startRegistryTask(ek))
 	tasks.AddTask(restartRegistryTask(ek))
@@ -36,7 +40,9 @@ func createActualCmd(ek *core.Ek, currentConfig *core.EasykubeConfigData) error 
 	tasks.AddTask(patchCoreDNSTask(ek))
 	tasks.AddTask(ensureAddonConfigMapTask(ek))
 
-	core.ExecuteTasks(tasks)
+	if err := core.ExecuteTasks(tasks, textutils.NewSpinnerObserver()); err != nil {
+		return err
+	}
 
 	if clusterCreateReport != "" {
 		fmt.Println("")
@@ -63,7 +69,7 @@ func inspectPortsFreeTask(ek *core.Ek) core.Task {
 		}
 
 		IsPortAvailable := func(host string, port int) bool {
-			addr := fmt.Sprintf("%s:%d", host, port)
+			addr := net.JoinHostPort(host, fmt.Sprintf("%d", port))
 			l, err := net.DialTimeout("tcp", addr, 500*time.Millisecond)
 			if err != nil {
 				return true

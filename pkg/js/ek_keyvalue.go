@@ -9,6 +9,14 @@ import (
 	"github.com/torloejborg/easykube/pkg/constants"
 )
 
+var KeyValueDoc = []DocumentedFunction{{
+	Name: KeyValue, Description: "Use in conjunction with the commandline -kv argument(s)",
+	Returns: "string", ReturnsDoc: "the value of the key, or undefined when the key is not present in the -kv input",
+	Params: []DocumentedParam{{
+		Name: "key", Description: "The key specified on the commandline", Type: "string",
+	}},
+}}
+
 func (ctx *Easykube) KeyValue(noop bool) func(goja.FunctionCall) goja.Value {
 	if noop {
 		return NoopFunc()
@@ -48,9 +56,9 @@ func parseKVPairs(input string) (map[string]string, error) {
 	input = regexp.MustCompile(`\s*,\s*`).ReplaceAllString(input, ",")
 
 	// Split by comma to get individual key-value pairs
-	pairs := strings.Split(input, ",")
+	pairs := strings.SplitSeq(input, ",")
 
-	for _, pair := range pairs {
+	for pair := range pairs {
 		// Split each pair by the first '=' found (ignoring spaces)
 		keyValue := strings.FieldsFunc(pair, func(r rune) bool {
 			return r == '=' && !strings.ContainsRune(strings.TrimSpace(string([]rune(pair)[0:strings.IndexRune(pair, r)])), ' ')

@@ -4,6 +4,14 @@ import (
 	"github.com/dop251/goja"
 )
 
+var WaitForDeploymentDoc = []DocumentedFunction{
+	{Name: WaitForDeployment, Description: "Wait for some deployment to become ready, times out after 1 minute",
+		Returns: "this", Params: []DocumentedParam{
+			{Name: "deployment", Type: "string", Description: "a deployment name", Optional: false},
+			{Name: "namespace", Type: "string", Description: "namespace of deployment", Optional: false},
+		}},
+}
+
 func (ctx *Easykube) WaitForDeployment(noop bool) func(goja.FunctionCall) goja.Value {
 	if noop {
 		return NoopFunc()
