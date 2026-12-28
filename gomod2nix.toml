@@ -162,12 +162,12 @@ schema = 3
     hash = 'sha256-00pKAEmVF8Ibk5FqBRMLYFZiFU49PrLvXgTBYYvDyc4='
 
   [mod.'github.com/gookit/config/v2']
-    version = 'v2.2.10'
-    hash = 'sha256-TmLnwjzdwBG4vrXk/Q0Uj08uRgRAuNMcwIHHq/cPruc='
+    version = 'v2.2.11'
+    hash = 'sha256-Uljd3XZImhE3FrF8qgT8mW7KpHAy1c1eU1uLz/O7mJw='
 
   [mod.'github.com/gookit/goutil']
-    version = 'v0.8.6'
-    hash = 'sha256-Q5WL5q0Tqyj23o20JbISzFZu9vpV2rDI18RbVIylBiA='
+    version = 'v0.10.0'
+    hash = 'sha256-YoWrXpSFhupqjYtiivtsSBf5SzLnUDUx++R9XMagUCA='
 
   [mod.'github.com/gorilla/websocket']
     version = 'v1.5.4-0.20250319132907-e064f32e3674'
