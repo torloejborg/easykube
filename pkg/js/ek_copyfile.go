@@ -25,7 +25,7 @@ func (ctx *Easykube) CopyFile(noop bool) func(goja.FunctionCall) goja.Value {
 	if noop {
 		return NoopFunc()
 	}
-	return ctx.andThenApply()
+	return ctx.copyFile()
 }
 
 func (ctx *Easykube) copyFile() func(goja.FunctionCall) goja.Value {

@@ -33,6 +33,20 @@ func (er *ExecResult) OnFail(call goja.FunctionCall) goja.Value {
 	return er.self
 }
 
+var ExecDoc = []DocumentedFunction{
+	{
+		Name: Exec,
+		Description: "Runs a command on the host OS and returns a result object with onSuccess and onFail callbacks. " +
+			"The command must be resolvable on the PATH",
+		Returns: "this",
+		ReturnsDoc: "the result object with onSuccess(fn) and onFail(fn) callbacks, the combined stdout and stderr is passed to the callback",
+		Params: []DocumentedParam{
+			{Name: "command", Type: "string", Optional: false, Description: "the command to execute"},
+			{Name: "args", Type: "Array<string>", Optional: false, Description: "arguments passed to the command"},
+		},
+	},
+}
+
 func (ctx *Easykube) Exec(noop bool) func(goja.FunctionCall) goja.Value {
 	if noop {
 		return NoopFunc()

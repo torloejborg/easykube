@@ -7,13 +7,14 @@ import (
 )
 
 var WaitForCRDDoc = []DocumentedFunction{
-	{Name: WaitForCrd, Description: "Waits until a custom resource definition appears (Operators exemplifies this issue, it can" +
-		"\ntake some time for an operator to apply its own resources)", Returns: "this", Params: []DocumentedParam{
-		{Name: "group", Description: "group name of crd", Type: "string", Optional: false},
-		{Name: "version", Description: "version of the crd", Type: "string", Optional: false},
-		{Name: "kind", Description: "type of crd", Type: "string", Optional: false},
-		{Name: "timeout", Description: "seconds to wait before timeout", Type: "number", Optional: false},
-	}},
+	{Name: WaitForCrd, Description: "Waits until a custom resource definition appears in the cluster. " +
+		"(Operators exemplifies this issue, it can take some time for an operator to apply its own resources)",
+		Returns: "this", Params: []DocumentedParam{
+			{Name: "group", Description: "group name of crd", Type: "string", Optional: false},
+			{Name: "version", Description: "version of the crd", Type: "string", Optional: false},
+			{Name: "kind", Description: "type of crd", Type: "string", Optional: false},
+			{Name: "timeout", Description: "seconds to wait before timeout", Type: "number", Optional: false},
+		}},
 }
 
 func (ctx *Easykube) WaitForCRD(noop bool) func(goja.FunctionCall) goja.Value {

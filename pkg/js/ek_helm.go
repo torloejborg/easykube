@@ -11,13 +11,13 @@ import (
 )
 
 var HelmTemplateDoc = []DocumentedFunction{
-	{Name: HelmTemplate, Description: "Renders a Helm chart to file ", Returns: "this",
+	{Name: HelmTemplate, Description: "Renders a Helm chart and writes the output to file", Returns: "this",
 		Params: []DocumentedParam{
-			{Name: "chart", Type: "string", Description: "chart relative path to the chart directory", Optional: false},
-			{Name: "values", Type: "string", Description: "a values file to use", Optional: false},
-			{Name: "destination", Type: "string", Description: "output for rendered manifests, if not specified defaults to .out", Optional: false},
-			{Name: "namespace", Type: "string", Description: "destination namespace in the cluster", Optional: false},
-			{Name: "releaseName", Type: "string", Description: "sets release name in templated output", Optional: false},
+			{Name: "chart", Type: "string", Description: "path to the chart directory, relative to the addon directory unless absolute", Optional: false},
+			{Name: "values", Type: "string", Description: "a values file to use, relative to the addon directory", Optional: false},
+			{Name: "destination", Type: "string", Description: "output file for the rendered manifests, relative to the addon directory", Optional: false},
+			{Name: "namespace", Type: "string", Description: "destination namespace in the cluster, defaults to 'default' when not specified", Optional: true},
+			{Name: "releaseName", Type: "string", Description: "sets the release name in the templated output, omitted when not specified", Optional: true},
 		}},
 }
 

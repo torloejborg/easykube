@@ -58,10 +58,13 @@ func (ctx *Easykube) ProcessExternalSecrets(noop bool) func(goja.FunctionCall) g
 }
 
 var ProcessExternalSecretsDoc = []DocumentedFunction{
-	{Name: ProcessSecrets, Description: "Post-processes external secrets from the External Secret Operator (ESO)", Returns: "this",
+	{Name: ProcessSecrets, Description: "Post-processes external secrets from the External Secret Operator (ESO). " +
+		"The secret data is sourced from the source map, transformed and created as regular kubernetes secrets " +
+		"in the given namespace", Returns: "this",
 		Params: []DocumentedParam{
-			{Name: "source", Description: "a structure as a source for generated secrets", Type: "Map<String,Map<String,String>>", Optional: false},
-			{Name: "manifest", Description: "a specific rendered manifest to process, defaults to .out.yaml", Type: "string", Optional: false}}},
+			{Name: "source", Description: "a structure as a source for generated secrets, keyed by addon name", Type: "Map<string, Map<string, string>>", Optional: false},
+			{Name: "namespace", Description: "the namespace where the generated secrets are created", Type: "string", Optional: false},
+			{Name: "manifest", Description: "a specific rendered manifest to process, relative to the addon directory, defaults to .out.yaml", Type: "string", Optional: false}}},
 }
 
 func (ctx *Easykube) processExternalSecrets() func(goja.FunctionCall) goja.Value {

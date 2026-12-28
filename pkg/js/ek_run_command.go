@@ -9,11 +9,12 @@ import (
 
 var RunCommandDoc = []DocumentedFunction{{
 	Name: RunCommand, Description: "runs a command in a container", Returns: "this",
+	ReturnsDoc: "an object with onSuccess and onFail callbacks; undefined when no pod matching the deployment is found",
 	Params: []DocumentedParam{
-		{Name: "deployment", Type: "string", Optional: false},
-		{Name: "namespace", Type: "string", Optional: false},
-		{Name: "command", Type: "string", Optional: false},
-		{Name: "args", Type: "Array<string>", Optional: false},
+		{Name: "deployment", Type: "string", Optional: false, Description: "the deployment whose pod should be targeted, matched as a partial name"},
+		{Name: "namespace", Type: "string", Optional: false, Description: "namespace of the deployment"},
+		{Name: "command", Type: "string", Optional: false, Description: "the command to run"},
+		{Name: "args", Type: "Array<string>", Optional: false, Description: "arguments passed to the command"},
 	},
 }}
 

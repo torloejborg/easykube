@@ -20,7 +20,7 @@ var SkopeoPreloadDoc = []DocumentedFunction{
 		Params: []DocumentedParam{
 			{Name: "images", Type: "Map<string,string>", Optional: false, Description: "map of images"},
 		},
-		Returns: "void",
+		Returns: "this",
 	},
 }
 

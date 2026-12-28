@@ -5,7 +5,7 @@ import (
 )
 
 var GetSecretDoc = []DocumentedFunction{{
-	Name: GetSecret, Returns: "Map<String,String>", Description: "Reads a secret by name in a given namespace",
+	Name: GetSecret, Returns: "Map<string, string>", Description: "Reads a secret by name in a given namespace",
 	ReturnsDoc: "The secret returned as a map or undefined if not found",
 	Params: []DocumentedParam{
 		{Name: "namespace", Type: "string", Optional: false, Description: "where to read the secret from"},

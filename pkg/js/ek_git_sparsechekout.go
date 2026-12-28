@@ -24,7 +24,7 @@ func (e *Easykube) GitSparseCheckout(noop bool) func(goja.FunctionCall) goja.Val
 	if noop {
 		return NoopFunc()
 	}
-	return e.gitCheckout()
+	return e.gitSparseCheckout()
 }
 
 func (e *Easykube) gitSparseCheckout() func(goja.FunctionCall) goja.Value {

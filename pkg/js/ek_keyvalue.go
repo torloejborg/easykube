@@ -11,7 +11,8 @@ import (
 
 var KeyValueDoc = []DocumentedFunction{{
 	Name: KeyValue, Description: "Use in conjunction with the commandline -kv argument(s)",
-	Returns: "string", ReturnsDoc: "the value of the key", Params: []DocumentedParam{{
+	Returns: "string", ReturnsDoc: "the value of the key, or undefined when the key is not present in the -kv input",
+	Params: []DocumentedParam{{
 		Name: "key", Description: "The key specified on the commandline", Type: "string",
 	}},
 }}
