@@ -1,0 +1,29 @@
+{{- /* renders the main menu, one level of children */ -}}
+<nav class="menu">
+	<ul>
+		{{- $current := . }}
+		{{- range .Site.Menus.main }}
+		{{- $isActive := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }}
+		{{- if not .HasChildren }}
+		<li{{ if $isActive }} class="active"{{ end }}>
+			<a href="{{ .URL | relURL }}">{{ .Name }}</a>
+		</li>
+		{{- else }}
+		<li class="group{{ if $isActive }} group-active{{ end }}">
+			{{- if .PageRef }}
+			<a href="{{ .URL | relURL }}" class="group-title">{{ .Name }}</a>
+			{{- else }}
+			<span class="group-title">{{ .Name }}</span>
+			{{- end }}
+			<ul>
+				{{- range .Children }}
+				<li{{ if $current.IsAncestor . }} class="active"{{ end }}>
+					<a href="{{ .URL | relURL }}">{{ .Name }}</a>
+				</li>
+				{{- end }}
+			</ul>
+		</li>
+		{{- end }}
+		{{- end }}
+	</ul>
+</nav>

@@ -11,7 +11,8 @@ dist
 cert-lan
 result
 complete.zsh
-/node_modules
-/package-lock.json
-/package.json
 easykube.d.ts
+/asciidoc/content/js_reference/easykube.md
+/asciidoc/public
+/asciidoc/resources/_gen
+/asciidoc/.hugo_build.lock

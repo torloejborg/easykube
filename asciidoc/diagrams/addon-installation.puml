@@ -1,0 +1,23 @@
+@startuml
+hide footbox
+
+cmd -> addonreader : find target addon
+cmd->addonreader: discover dependencies
+loop
+    cmd->cmd: install dependency
+    cmd->goja: execute *.ek.js script
+    goja->goja: invoke go functions
+
+    goja->jsutils: call function
+    jsutils->tool: execute external tool
+end
+
+
+cmd->cmd: install target addon
+cmd->goja: execute *.ek.js script
+goja->goja: invoke go functions
+
+goja->jsutils: call function
+jsutils->tool: execute external tool
+
+@enduml

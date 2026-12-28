@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="A tool for learning kubernetes, run various stacks, develop complex applications locally">
+	<title>Boot · Easykube Documentation</title>
+	<link rel="stylesheet" href="http://torloejborg.github.io/easykube/easykube/latest/css/style.css">
+	<link rel="icon" href="data:,">
+</head>
+<body>
+	<div class="layout">
+		<aside class="sidebar">
+			<a class="brand" href="http://torloejborg.github.io/easykube/easykube/latest/">
+				<span class="brand-name">Easykube</span>
+				<span class="brand-sub">documentation</span>
+			</a>
+			<nav class="menu">
+	<ul>
+		<li>
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/">Home</a>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/about/" class="group-title">About</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/rationale/">Why Easykube</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/faq/">FAQ</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group group-active">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/" class="group-title">Getting started</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/using/">Using Easykube</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/install/">Install</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/configure/">Configure</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/boot/">Boot</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/container_runtimes/">Container Runtimes</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/addons/">Addons explained</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/internals/">Internals</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/" class="group-title">Development</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/contributing/">Contributing</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/newfunctionality/">Adding new functionality</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/" class="group-title">JS Reference</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/easykube/">Easykube API</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/postgres/">Postgres API</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/utils/">Utils API</a>
+				</li>
+			</ul>
+		</li>
+	</ul>
+</nav>
+		</aside>
+		<main class="content">
+			<article class="page">
+	<h1>Boot</h1>
+	<p><a id="boot"></a></p>
+<p>Prerequisite: ⬅️ <a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/configure/#configure">easykube configured</a></p>
+<p>Now you&rsquo;re ready to boot easykube</p>
+<p>🖥 <code>$ easykube boot</code> is the main command for operating easykube, try it out. You should see the following output</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">✔ ensure container runtime
+</span></span><span class="line"><span class="cl">✔ check free ports
+</span></span><span class="line"><span class="cl">✔ pull kind image: kindest/node:v1.35.0
+</span></span><span class="line"><span class="cl">✔ pull registry image: ghcr.io/project-zot/zot-linux-amd64:v2.1.15
+</span></span><span class="line"><span class="cl">✔ re-configure zot registry
+</span></span><span class="line"><span class="cl">✔ create local container registry
+</span></span><span class="line"><span class="cl">✔ start zot-registry
+</span></span><span class="line"><span class="cl">✔ create easykube-kind cluster
+</span></span><span class="line"><span class="cl">✔ ensure persistence directories
+</span></span><span class="line"><span class="cl">✔ connect registry to kind network
+</span></span><span class="line"><span class="cl">✔ ensure local cluster context
+</span></span><span class="line"><span class="cl">✔ patch coreDNS
+</span></span><span class="line"><span class="cl">✔ ensure addon config map
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">These addons contribute to cluster configuration
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Addon: &#34;temporal.ek.js&#34;
+</span></span><span class="line"><span class="cl">  Ports:
+</span></span><span class="line"><span class="cl">        - 127.0.0.1 7233/TCP -&gt; NodePort 30950
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Addon: &#34;immich.ek.js&#34;
+</span></span><span class="line"><span class="cl">  Mounts:
+</span></span><span class="line"><span class="cl">        - /home/jane/.config/easykube/persistence/immich-data -&gt; /sjaneage/immich-data
+</span></span><span class="line"><span class="cl">        - /home/jane/.config/easykube/persistence/immich-extra-volume -&gt; /sjaneage/ext-pictures
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Addon: &#34;redis.ek.js&#34;
+</span></span><span class="line"><span class="cl">  Ports:
+</span></span><span class="line"><span class="cl">        - 127.0.0.1 6379/TCP -&gt; NodePort 30971
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Addon: &#34;gitea.ek.js&#34;
+</span></span><span class="line"><span class="cl">  Mounts:
+</span></span><span class="line"><span class="cl">        - /home/jane/.config/easykube/persistence/gitea -&gt; /storage/gitea
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Addon: &#34;ingress.ek.js&#34;
+</span></span><span class="line"><span class="cl">  Ports:
+</span></span><span class="line"><span class="cl">        - 127.0.0.1 80/TCP -&gt; NodePort 80
+</span></span><span class="line"><span class="cl">        - 127.0.0.1 443/TCP -&gt; NodePort 443
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Addon: &#34;postgres.ek.js&#34;
+</span></span><span class="line"><span class="cl">  Ports:
+</span></span><span class="line"><span class="cl">        - 127.0.0.1 5432/TCP -&gt; NodePort 32000
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  Mounts:
+</span></span><span class="line"><span class="cl">        - /home/jane/.config/easykube/persistence/postgres-data -&gt; /storage/pg-data
+</span></span></code></pre></div><p>Some of the lines with beginning with ✔ might be greyed out, this is because we try to keep each step in the booting process idempotent.</p>
+<p>The cluster creation report tells us how each addon influenced the kind configuration. You can inspect the kind config by viewing the file <code>~/.config/easykube/easykube-cluster.yaml</code></p>
+<p><em>booting a new easykube cluster</em></p>
+<p><img src="http://torloejborg.github.io/easykube/easykube/latest/images/boot.svg" alt="Booting a new easykube cluster"></p>
+<h2 id="reloading-configuration-changes">Reloading configuration changes</h2>
+<p>There are some limitations on what can be reloaded, for instance, if you create an addon that expose a new port or defines storage, you will need to destroy and re-create the cluster (because docker containers are immutable)</p>
+<p>However, mirror registries can be configured at will. Simply add a new registry to the main configuration file <code>~/.config/easykube/config.yaml</code> and re-issue 🖥 <code>easykube boot</code> then you should see green lines like.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">✔ re-configure zot registry
+</span></span><span class="line"><span class="cl">✔ restart zot-registry
+</span></span><span class="line"><span class="cl">✔ ensure local cluster context
+</span></span></code></pre></div><p>Easykube manages the zot configuration files whenever the boot command is invoked.</p>
+<p><a id="interact-with-easykube"></a></p>
+<h2 id="interacting-with-easykube">Interacting with easykube</h2>
+<p>Whenever we use kubectl to interact with a cluster, kubectl expects a <code>context</code> to be available, normally contexts lives in the <code>~/.kube/config</code> file. However, easykube will not interact with that config file. It creates its own <code>~/.kube/easykube</code> file.</p>
+<p>If you get warning about not being able to interact with the cluster when running easykube, then You should set the KUBECONFIG environment variable to include the easykube file.</p>
+<p><em>setting the KUBECONFIG environment variable</em></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl"><span class="nb">export</span> <span class="nv">KUBECONFIG</span><span class="o">=</span>/homedir/.kube/config:/homedir/.kube/easykube
+</span></span></code></pre></div><p>Next steps:</p>
+<ul>
+<li>Discover ➡️ <a href="http://torloejborg.github.io/easykube/easykube/latest/addons/">how to use addons</a></li>
+<li>Read about ➡️ <a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/internals/">the internals of easykube</a></li>
+</ul>
+
+</article>
+		</main>
+		
+		<aside class="toc">
+			<nav>
+				<span class="toc-title">On this page</span>
+				<nav id="TableOfContents">
+  <ul>
+    <li><a href="#reloading-configuration-changes">Reloading configuration changes</a></li>
+    <li><a href="#interacting-with-easykube">Interacting with easykube</a></li>
+  </ul>
+</nav>
+			</nav>
+		</aside>
+		
+	</div>
+	<footer class="footer">
+		<span>Easykube documentation</span>
+	</footer>
+</body>
+</html>

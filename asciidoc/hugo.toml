@@ -1,0 +1,141 @@
+baseURL = "http://torloejborg.github.io/easykube/easykube/latest/"
+title = "Easykube Documentation"
+timeZone = "Europe/Stockholm"
+
+# root-relative links (/gettingstarted/install/) are prefixed with the baseURL
+# at render time, keeping the markdown sources portable
+canonifyURLs = true
+
+theme = "easykube"
+
+# no taxonomies on a documentation site
+disableKinds = ["taxonomy", "term"]
+
+# antora wrote indexify urls into ./docs, which github pages serves from the
+# repository root; the redirect page at docs/index.html sends visitors here
+publishDir = "../docs"
+
+[markup]
+  [markup.goldmark.renderer]
+    # anchors (<a id="..."></a>) are raw html and cross-reference each other
+    unsafe = true
+  [markup.highlight]
+    noClasses = false
+    guessSyntax = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+
+[params]
+  description = "A tool for learning kubernetes, run various stacks, develop complex applications locally"
+
+# mirrors asciidoc/modules/ROOT/nav.adoc from the antora days
+[[menus.main]]
+  name = "Home"
+  pageRef = "/"
+  weight = 10
+
+[[menus.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 20
+
+[[menus.main]]
+  parent = "About"
+  name = "Why Easykube"
+  pageRef = "/about/rationale"
+  weight = 21
+
+[[menus.main]]
+  parent = "About"
+  name = "FAQ"
+  pageRef = "/about/faq"
+  weight = 22
+
+[[menus.main]]
+  name = "Getting started"
+  pageRef = "/gettingstarted"
+  weight = 30
+
+[[menus.main]]
+  parent = "Getting started"
+  name = "Using Easykube"
+  pageRef = "/gettingstarted/using"
+  weight = 31
+
+[[menus.main]]
+  parent = "Getting started"
+  name = "Install"
+  pageRef = "/gettingstarted/install"
+  weight = 32
+
+[[menus.main]]
+  parent = "Getting started"
+  name = "Configure"
+  pageRef = "/gettingstarted/configure"
+  weight = 33
+
+[[menus.main]]
+  parent = "Getting started"
+  name = "Boot"
+  pageRef = "/gettingstarted/boot"
+  weight = 34
+
+[[menus.main]]
+  parent = "Getting started"
+  name = "Container Runtimes"
+  pageRef = "/gettingstarted/container_runtimes"
+  weight = 35
+
+[[menus.main]]
+  parent = "Getting started"
+  name = "Addons explained"
+  pageRef = "/addons"
+  weight = 36
+
+[[menus.main]]
+  parent = "Getting started"
+  name = "Internals"
+  pageRef = "/gettingstarted/internals"
+  weight = 37
+
+[[menus.main]]
+  name = "Development"
+  pageRef = "/developing"
+  weight = 40
+
+[[menus.main]]
+  parent = "Development"
+  name = "Contributing"
+  pageRef = "/developing/contributing"
+  weight = 41
+
+[[menus.main]]
+  parent = "Development"
+  name = "Adding new functionality"
+  pageRef = "/developing/newfunctionality"
+  weight = 42
+
+[[menus.main]]
+  name = "JS Reference"
+  pageRef = "/js_reference"
+  weight = 50
+
+[[menus.main]]
+  parent = "JS Reference"
+  name = "Easykube API"
+  pageRef = "/js_reference/easykube"
+  weight = 51
+
+[[menus.main]]
+  parent = "JS Reference"
+  name = "Postgres API"
+  pageRef = "/js_reference/postgres"
+  weight = 52
+
+[[menus.main]]
+  parent = "JS Reference"
+  name = "Utils API"
+  pageRef = "/js_reference/utils"
+  weight = 53

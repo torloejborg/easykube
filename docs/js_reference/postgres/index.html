@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="A tool for learning kubernetes, run various stacks, develop complex applications locally">
+	<title>Postgres API Reference · Easykube Documentation</title>
+	<link rel="stylesheet" href="http://torloejborg.github.io/easykube/easykube/latest/css/style.css">
+	<link rel="icon" href="data:,">
+</head>
+<body>
+	<div class="layout">
+		<aside class="sidebar">
+			<a class="brand" href="http://torloejborg.github.io/easykube/easykube/latest/">
+				<span class="brand-name">Easykube</span>
+				<span class="brand-sub">documentation</span>
+			</a>
+			<nav class="menu">
+	<ul>
+		<li>
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/">Home</a>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/about/" class="group-title">About</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/rationale/">Why Easykube</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/faq/">FAQ</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/" class="group-title">Getting started</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/using/">Using Easykube</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/install/">Install</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/configure/">Configure</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/boot/">Boot</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/container_runtimes/">Container Runtimes</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/addons/">Addons explained</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/internals/">Internals</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/" class="group-title">Development</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/contributing/">Contributing</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/newfunctionality/">Adding new functionality</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group group-active">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/" class="group-title">JS Reference</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/easykube/">Easykube API</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/postgres/">Postgres API</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/utils/">Utils API</a>
+				</li>
+			</ul>
+		</li>
+	</ul>
+</nav>
+		</aside>
+		<main class="content">
+			<article class="page">
+	<h1>Postgres API Reference</h1>
+	<h2 id="methods--properties">Methods / Properties</h2>
+<p><a id="create"></a></p>
+<h3 id="create">create</h3>
+<p>Creates a new database in Postgres, the database will only be created if not exists</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="nx">create</span><span class="p">(</span><span class="nx">database</span><span class="p">,</span> <span class="nx">schema</span><span class="p">,</span> <span class="nx">force</span><span class="p">)</span>
+</span></span></code></pre></div><p><strong>Parameters</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>database</code></td>
+					<td>string</td>
+					<td>Database name. Owner will the same as database, e.g. mydb, will yield a user mydb.</td>
+			</tr>
+			<tr>
+					<td><code>schema</code></td>
+					<td><code>Array&lt;string&gt;</code></td>
+					<td>An optional list of schemas to create, schemas will be owned by the database user</td>
+			</tr>
+			<tr>
+					<td><code>force</code></td>
+					<td>boolean</td>
+					<td>if true, the existing database will be dropped and recreated</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<p><code>Postgres</code></p>
+<p><a id="runLocalScript"></a></p>
+<h3 id="runlocalscript">runLocalScript</h3>
+<p>Applies a local sql script to a target database</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="nx">runLocalScript</span><span class="p">(</span><span class="nx">localSource</span><span class="p">,</span> <span class="nx">targetDatabase</span><span class="p">)</span>
+</span></span></code></pre></div><p><strong>Parameters</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>localSource</code></td>
+					<td>string</td>
+					<td>Filename of your local SQL script, filename must be relative to the addon *.ek.js file</td>
+			</tr>
+			<tr>
+					<td><code>targetDatabase</code></td>
+					<td>string</td>
+					<td>The database in which to apply the SQL script</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<p><code>Postgres</code></p>
+<h2 id="types">Types</h2>
+<h3 id="schemaopts">SchemaOpts</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>schemas</code></td>
+					<td><code>Array&lt;string&gt;</code></td>
+					<td>Name of additional schemas.</td>
+			</tr>
+	</tbody>
+</table>
+
+</article>
+		</main>
+		
+		<aside class="toc">
+			<nav>
+				<span class="toc-title">On this page</span>
+				<nav id="TableOfContents">
+  <ul>
+    <li><a href="#methods--properties">Methods / Properties</a>
+      <ul>
+        <li><a href="#create">create</a></li>
+        <li><a href="#runlocalscript">runLocalScript</a></li>
+      </ul>
+    </li>
+    <li><a href="#types">Types</a>
+      <ul>
+        <li><a href="#schemaopts">SchemaOpts</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+			</nav>
+		</aside>
+		
+	</div>
+	<footer class="footer">
+		<span>Easykube documentation</span>
+	</footer>
+</body>
+</html>

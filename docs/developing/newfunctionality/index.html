@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="A tool for learning kubernetes, run various stacks, develop complex applications locally">
+	<title>Adding New Stuff · Easykube Documentation</title>
+	<link rel="stylesheet" href="http://torloejborg.github.io/easykube/easykube/latest/css/style.css">
+	<link rel="icon" href="data:,">
+</head>
+<body>
+	<div class="layout">
+		<aside class="sidebar">
+			<a class="brand" href="http://torloejborg.github.io/easykube/easykube/latest/">
+				<span class="brand-name">Easykube</span>
+				<span class="brand-sub">documentation</span>
+			</a>
+			<nav class="menu">
+	<ul>
+		<li>
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/">Home</a>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/about/" class="group-title">About</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/rationale/">Why Easykube</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/faq/">FAQ</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/" class="group-title">Getting started</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/using/">Using Easykube</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/install/">Install</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/configure/">Configure</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/boot/">Boot</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/container_runtimes/">Container Runtimes</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/addons/">Addons explained</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/internals/">Internals</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group group-active">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/" class="group-title">Development</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/contributing/">Contributing</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/newfunctionality/">Adding new functionality</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/" class="group-title">JS Reference</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/easykube/">Easykube API</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/postgres/">Postgres API</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/utils/">Utils API</a>
+				</li>
+			</ul>
+		</li>
+	</ul>
+</nav>
+		</aside>
+		<main class="content">
+			<article class="page">
+	<h1>Adding New Stuff</h1>
+	<p><a id="internals-js"></a></p>
+<h2 id="the-script-runtime">The Script Runtime</h2>
+<p>Adding new core functionality is relatively straightforward.
+Below is the listing of the Go file where all exported functions are declared.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-go" data-lang="go"><span class="line"><span class="cl"><span class="nx">e</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="o">&amp;</span><span class="nx">Easykube</span><span class="p">{</span><span class="nx">ek</span><span class="p">:</span><span class="w"> </span><span class="nx">ek</span><span class="p">,</span><span class="w"> </span><span class="nx">AddonCtx</span><span class="p">:</span><span class="w"> </span><span class="nx">addon</span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nx">isNoop</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">addon</span><span class="p">.</span><span class="nx">IsNoop</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nx">easykubeObj</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">addon</span><span class="p">.</span><span class="nf">NewObject</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nf">check</span><span class="p">(</span><span class="nx">easykubeObj</span><span class="p">.</span><span class="nf">Set</span><span class="p">(</span><span class="nx">Kustomize</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nf">Kustomize</span><span class="p">(</span><span class="nx">isNoop</span><span class="p">)))</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nf">check</span><span class="p">(</span><span class="nx">easykubeObj</span><span class="p">.</span><span class="nf">Set</span><span class="p">(</span><span class="nx">WaitForDeployment</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nf">WaitForDeployment</span><span class="p">(</span><span class="nx">isNoop</span><span class="p">)))</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nf">check</span><span class="p">(</span><span class="nx">easykubeObj</span><span class="p">.</span><span class="nf">Set</span><span class="p">(</span><span class="nx">AndThenApply</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nf">AndThenApply</span><span class="p">(</span><span class="nx">isNoop</span><span class="p">)))</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nf">check</span><span class="p">(</span><span class="nx">easykubeObj</span><span class="p">.</span><span class="nf">Set</span><span class="p">(</span><span class="nx">RunCommand</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nf">RunCommand</span><span class="p">(</span><span class="nx">isNoop</span><span class="p">)))</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nf">check</span><span class="p">(</span><span class="nx">easykubeObj</span><span class="p">.</span><span class="nf">Set</span><span class="p">(</span><span class="nx">Preload</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nf">PreloadImages</span><span class="p">(</span><span class="nx">isNoop</span><span class="p">)))</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nf">check</span><span class="p">(</span><span class="nx">easykubeObj</span><span class="p">.</span><span class="nf">Set</span><span class="p">(</span><span class="nx">WaitForCrd</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nf">WaitForCRD</span><span class="p">(</span><span class="nx">isNoop</span><span class="p">)))</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nf">check</span><span class="p">(</span><span class="nx">easykubeObj</span><span class="p">.</span><span class="nf">Set</span><span class="p">(</span><span class="nx">CopyFile</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nf">CopyFile</span><span class="p">(</span><span class="nx">isNoop</span><span class="p">)))</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nf">check</span><span class="p">(</span><span class="nx">easykubeObj</span><span class="p">.</span><span class="nf">Set</span><span class="p">(</span><span class="nx">CreateSecret</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nf">CreateSecret</span><span class="p">(</span><span class="nx">isNoop</span><span class="p">)))</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nf">check</span><span class="p">(</span><span class="nx">easykubeObj</span><span class="p">.</span><span class="nf">Set</span><span class="p">(</span><span class="nx">GetSecret</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nf">GetSecret</span><span class="p">(</span><span class="nx">isNoop</span><span class="p">)))</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nf">check</span><span class="p">(</span><span class="nx">easykubeObj</span><span class="p">.</span><span class="nf">Set</span><span class="p">(</span><span class="nx">GitSparseCheckout</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nf">GitSparseCheckout</span><span class="p">(</span><span class="nx">isNoop</span><span class="p">)))</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nf">check</span><span class="p">(</span><span class="nx">easykubeObj</span><span class="p">.</span><span class="nf">Set</span><span class="p">(</span><span class="nx">GitCheckout</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nf">GitCheckout</span><span class="p">(</span><span class="nx">isNoop</span><span class="p">)))</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nf">check</span><span class="p">(</span><span class="nx">easykubeObj</span><span class="p">.</span><span class="nf">Set</span><span class="p">(</span><span class="nx">HelmTemplate</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nf">HelmTemplate</span><span class="p">(</span><span class="nx">isNoop</span><span class="p">)))</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nf">check</span><span class="p">(</span><span class="nx">easykubeObj</span><span class="p">.</span><span class="nf">Set</span><span class="p">(</span><span class="nx">ProcessSecrets</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nf">ProcessExternalSecrets</span><span class="p">(</span><span class="nx">isNoop</span><span class="p">)))</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nf">check</span><span class="p">(</span><span class="nx">easykubeObj</span><span class="p">.</span><span class="nf">Set</span><span class="p">(</span><span class="nx">KeyValue</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nf">KeyValue</span><span class="p">(</span><span class="nx">isNoop</span><span class="p">)))</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nf">check</span><span class="p">(</span><span class="nx">easykubeObj</span><span class="p">.</span><span class="nf">Set</span><span class="p">(</span><span class="nx">KeyEnv</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nf">Env</span><span class="p">(</span><span class="nx">isNoop</span><span class="p">)))</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nf">check</span><span class="p">(</span><span class="nx">easykubeObj</span><span class="p">.</span><span class="nf">Set</span><span class="p">(</span><span class="nx">Http</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nf">Http</span><span class="p">(</span><span class="nx">isNoop</span><span class="p">)))</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nf">check</span><span class="p">(</span><span class="nx">easykubeObj</span><span class="p">.</span><span class="nf">Set</span><span class="p">(</span><span class="nx">Exec</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nf">Exec</span><span class="p">(</span><span class="nx">isNoop</span><span class="p">)))</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nf">check</span><span class="p">(</span><span class="nx">easykubeObj</span><span class="p">.</span><span class="nf">Set</span><span class="p">(</span><span class="nx">AddonDir</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nf">AddonDir</span><span class="p">(</span><span class="nx">isNoop</span><span class="p">)))</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nf">check</span><span class="p">(</span><span class="nx">easykubeObj</span><span class="p">.</span><span class="nf">Set</span><span class="p">(</span><span class="nx">Config</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nf">Config</span><span class="p">(</span><span class="nx">isNoop</span><span class="p">)))</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nf">check</span><span class="p">(</span><span class="nx">easykubeObj</span><span class="p">.</span><span class="nf">Set</span><span class="p">(</span><span class="nx">RestartDeployment</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nf">RestartDeployment</span><span class="p">(</span><span class="nx">isNoop</span><span class="p">)))</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nf">check</span><span class="p">(</span><span class="nx">easykubeObj</span><span class="p">.</span><span class="nf">Set</span><span class="p">(</span><span class="nx">SkopeoPreload</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nf">SkopeoPreload</span><span class="p">(</span><span class="nx">isNoop</span><span class="p">)))</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nx">addon</span><span class="p">.</span><span class="nf">ExportFunction</span><span class="p">(</span><span class="s">&#34;_ek&#34;</span><span class="p">,</span><span class="w"> </span><span class="nx">easykubeObj</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nx">utilsObj</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">addon</span><span class="p">.</span><span class="nf">NewObject</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nf">check</span><span class="p">(</span><span class="nx">utilsObj</span><span class="p">.</span><span class="nf">Set</span><span class="p">(</span><span class="nx">UUID</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nf">NewUUID</span><span class="p">(</span><span class="nx">isNoop</span><span class="p">)))</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nx">addon</span><span class="p">.</span><span class="nf">ExportFunction</span><span class="p">(</span><span class="s">&#34;_utils&#34;</span><span class="p">,</span><span class="w"> </span><span class="nx">utilsObj</span><span class="p">)</span><span class="w">
+</span></span></span></code></pre></div><p>The <strong>_ek</strong> object is populated with a name and a function.
+To add a function, simply copy/paste an existing file and adapt it.</p>
+<p>Below is the <strong>env</strong> function:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-go" data-lang="go"><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">ctx</span><span class="w"> </span><span class="o">*</span><span class="nx">Easykube</span><span class="p">)</span><span class="w"> </span><span class="nf">Env</span><span class="p">(</span><span class="nx">noop</span><span class="w"> </span><span class="kt">bool</span><span class="p">)</span><span class="w"> </span><span class="kd">func</span><span class="p">(</span><span class="nx">goja</span><span class="p">.</span><span class="nx">FunctionCall</span><span class="p">)</span><span class="w"> </span><span class="nx">goja</span><span class="p">.</span><span class="nx">Value</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="k">if</span><span class="w"> </span><span class="nx">noop</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nf">NoopFunc</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="k">return</span><span class="w"> </span><span class="nx">ctx</span><span class="p">.</span><span class="nf">env</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">ctx</span><span class="w"> </span><span class="o">*</span><span class="nx">Easykube</span><span class="p">)</span><span class="w"> </span><span class="nf">env</span><span class="p">()</span><span class="w"> </span><span class="kd">func</span><span class="p">(</span><span class="nx">goja</span><span class="p">.</span><span class="nx">FunctionCall</span><span class="p">)</span><span class="w"> </span><span class="nx">goja</span><span class="p">.</span><span class="nx">Value</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="k">return</span><span class="w"> </span><span class="kd">func</span><span class="p">(</span><span class="nx">call</span><span class="w"> </span><span class="nx">goja</span><span class="p">.</span><span class="nx">FunctionCall</span><span class="p">)</span><span class="w"> </span><span class="nx">goja</span><span class="p">.</span><span class="nx">Value</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">		</span><span class="nx">ctx</span><span class="p">.</span><span class="nf">checkArgs</span><span class="p">(</span><span class="nx">call</span><span class="p">,</span><span class="w"> </span><span class="nx">KeyEnv</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">		</span><span class="nx">key</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">call</span><span class="p">.</span><span class="nf">Argument</span><span class="p">(</span><span class="mi">0</span><span class="p">).</span><span class="nf">String</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">		</span><span class="nx">val</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">os</span><span class="p">.</span><span class="nf">Getenv</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="nx">val</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">&#34;&#34;</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">			</span><span class="k">return</span><span class="w"> </span><span class="nx">goja</span><span class="p">.</span><span class="nf">Null</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">		</span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">			</span><span class="k">return</span><span class="w"> </span><span class="nx">ctx</span><span class="p">.</span><span class="nx">AddonCtx</span><span class="p">.</span><span class="nx">vm</span><span class="p">.</span><span class="nf">ToValue</span><span class="p">(</span><span class="nx">val</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">		</span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span></code></pre></div><p>In a nutshell:
+Define a method with a pointer receiver to <code>Easykube</code> that returns a function, which in turn returns a <code>goja.Value</code>.</p>
+<h2 id="mocks">Mocks</h2>
+<p><code>gomock</code> from Uber is used to generate mocks for most interfaces.
+If an interface is changed, remember to regenerate the mocks.</p>
+<p>Run:</p>
+<p><code>make mock</code></p>
+<h2 id="keeping-up-to-date">Keeping up-to-date</h2>
+<p>If you forked the repository, bought into the Nix philosophy, and think things
+should be stable and reproducible. Just remember, after each new depencney added you should run <code>make gomod2nix</code>. This will sync go-packages to a known, reproducible state.</p>
+
+</article>
+		</main>
+		
+		<aside class="toc">
+			<nav>
+				<span class="toc-title">On this page</span>
+				<nav id="TableOfContents">
+  <ul>
+    <li><a href="#the-script-runtime">The Script Runtime</a></li>
+    <li><a href="#mocks">Mocks</a></li>
+    <li><a href="#keeping-up-to-date">Keeping up-to-date</a></li>
+  </ul>
+</nav>
+			</nav>
+		</aside>
+		
+	</div>
+	<footer class="footer">
+		<span>Easykube documentation</span>
+	</footer>
+</body>
+</html>

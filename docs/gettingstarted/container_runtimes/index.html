@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="A tool for learning kubernetes, run various stacks, develop complex applications locally">
+	<title>Container Runtimes · Easykube Documentation</title>
+	<link rel="stylesheet" href="http://torloejborg.github.io/easykube/easykube/latest/css/style.css">
+	<link rel="icon" href="data:,">
+</head>
+<body>
+	<div class="layout">
+		<aside class="sidebar">
+			<a class="brand" href="http://torloejborg.github.io/easykube/easykube/latest/">
+				<span class="brand-name">Easykube</span>
+				<span class="brand-sub">documentation</span>
+			</a>
+			<nav class="menu">
+	<ul>
+		<li>
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/">Home</a>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/about/" class="group-title">About</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/rationale/">Why Easykube</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/faq/">FAQ</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group group-active">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/" class="group-title">Getting started</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/using/">Using Easykube</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/install/">Install</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/configure/">Configure</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/boot/">Boot</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/container_runtimes/">Container Runtimes</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/addons/">Addons explained</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/internals/">Internals</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/" class="group-title">Development</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/contributing/">Contributing</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/newfunctionality/">Adding new functionality</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/" class="group-title">JS Reference</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/easykube/">Easykube API</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/postgres/">Postgres API</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/utils/">Utils API</a>
+				</li>
+			</ul>
+		</li>
+	</ul>
+</nav>
+		</aside>
+		<main class="content">
+			<article class="page">
+	<h1>Container Runtimes</h1>
+	<p>Currently, easykube supports Docker and Podman container runtimes. Each has subtle differences and modes of operation.</p>
+<p>Choosing a runtime is done in the easykube configuration file:</p>
+<p><code>$ easykube config</code></p>
+<h2 id="docker">Docker</h2>
+<p>Docker is widely used and available on many platforms, often bundled with a desktop manager. In most cases Docker runs with permissive privileges (on default installations it runs as the superuser - root), which has both pros and cons.</p>
+<p>On a developer machine, elevated permissions are often acceptable. However, in some organizations Docker is banned due to security concerns.</p>
+<p>Easykube has not been tested with rootless Docker. For rootless operation, consider using Podman instead.</p>
+<p>However; Privileged Docker generally results in less friction.</p>
+<h2 id="podman">Podman</h2>
+<p>In constrained environments, it is possible to use easykube together with rootless Podman. If you are migrating from docker to Podman, there are a few subtle differences you should be aware of.</p>
+<p>Image names are not automatically resolved.</p>
+<p>Also, you would need to change the ingress node ports to unprivileged ports, you cannot bind to 80 and 443 (unless explicitly configured on our host)</p>
+
+</article>
+		</main>
+		
+		<aside class="toc">
+			<nav>
+				<span class="toc-title">On this page</span>
+				<nav id="TableOfContents">
+  <ul>
+    <li><a href="#docker">Docker</a></li>
+    <li><a href="#podman">Podman</a></li>
+  </ul>
+</nav>
+			</nav>
+		</aside>
+		
+	</div>
+	<footer class="footer">
+		<span>Easykube documentation</span>
+	</footer>
+</body>
+</html>

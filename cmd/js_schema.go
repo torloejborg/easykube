@@ -9,16 +9,18 @@ import (
 	jsutils "github.com/torloejborg/easykube/pkg/js"
 )
 
-// jsDocCmd generates the typescript definitions of the addon scripting API
+// jsDocCmd generates the typescript definitions or the markdown API reference
+// of the addon scripting API
 var jsDocCmd = &cobra.Command{
 	Use:   "schema",
-	Short: "generate a typescript schema",
-	Long:  `generate a typescript schema which documents scriptable easykube functions`,
+	Short: "generate a typescript schema or a markdown API reference",
+	Long:  `generate a typescript schema or a markdown API reference which documents scriptable easykube functions`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 
 		name, _ := cmd.Flags().GetString("name")
+		format, _ := cmd.Flags().GetString("format")
 
-		definitions, err := jsutils.RenderTypeScript(slices.Concat(
+		documented := slices.Concat(
 			jsutils.AddonDirDoc,
 			jsutils.AndThenApplyDoc,
 			jsutils.ConfigDoc,
@@ -40,7 +42,20 @@ var jsDocCmd = &cobra.Command{
 			jsutils.RunCommandDoc,
 			jsutils.SkopeoPreloadDoc,
 			jsutils.WaitForCRDDoc,
-			jsutils.WaitForDeploymentDoc))
+			jsutils.WaitForDeploymentDoc)
+
+		var definitions string
+		var err error
+
+		switch format {
+		case "md", "markdown":
+			definitions, err = jsutils.RenderMarkdown(documented, "Easykube API Reference")
+		case "ts", "typescript":
+			definitions, err = jsutils.RenderTypeScript(documented)
+		default:
+			return fmt.Errorf("unknown format %q, expected ts or md", format)
+		}
+
 		if err != nil {
 			return err
 		}
@@ -56,5 +71,6 @@ var jsDocCmd = &cobra.Command{
 
 func init() {
 	jsDocCmd.Flags().StringP("name", "n", "easykube.d.ts", "specify output filename")
+	jsDocCmd.Flags().StringP("format", "f", "ts", "output format, ts or md")
 	rootCmd.AddCommand(jsDocCmd)
 }

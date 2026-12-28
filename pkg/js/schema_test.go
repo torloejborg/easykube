@@ -140,6 +140,42 @@ func TestRenderTypeScript_OptionalParameters(t *testing.T) {
 	}
 }
 
+func TestRenderMarkdown(t *testing.T) {
+	fns := []jsutils.DocumentedFunction{
+		{
+			Name: "preload", Description: "preloads images", Returns: "this",
+			ReturnsDoc: "this",
+			Params: []jsutils.DocumentedParam{
+				{Name: "map", Type: "Map<string,string>", Description: "key is source image"},
+				{Name: "force", Type: "boolean", Optional: true, Description: "force reload"},
+			},
+		},
+		{Name: "uuid", Self: "utils", Description: "a uuid", Returns: "string"},
+	}
+
+	out, err := jsutils.RenderMarkdown(fns, "Easykube API Reference")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	for _, want := range []string{
+		"# Easykube API Reference",
+		"## Ek",
+		"## Utils",
+		"<a id=\"preload\"></a>",
+		"<a id=\"uuid\"></a>",
+		"### preload",
+		"```typescript\npreload(map: Map<string, string>, force?: boolean): this\n```",
+		"| `map` | `Map<string, string>` | key is source image |",
+		"| `force` (optional) | `boolean` | force reload |",
+		"**Returns** — this",
+	} {
+		if !strings.Contains(out, want) {
+			t.Errorf("expected %q in output, got:\n%s", want, out)
+		}
+	}
+}
+
 func TestRenderTypeScript_AllDocumentedFunctions(t *testing.T) {
 	// smoke test over the real doc variables, this is what 'easykube schema' renders
 	fns := []jsutils.DocumentedFunction{}

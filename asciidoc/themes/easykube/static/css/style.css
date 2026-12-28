@@ -1,0 +1,450 @@
+:root {
+	--bg: #ffffff;
+	--bg-muted: #f6f7f9;
+	--border: #e3e6ea;
+	--text: #24292f;
+	--text-muted: #57606a;
+	--accent: #2f6f4f;
+	--accent-bright: #3d8b63;
+	--code-bg: #f6f8fa;
+	--sidebar-width: 17rem;
+	--toc-width: 15rem;
+	--content-width: 52rem;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	font-size: 16px;
+	line-height: 1.65;
+	color: var(--text);
+	background: var(--bg);
+}
+
+.layout {
+	display: grid;
+	grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+	gap: 0;
+	min-height: 100vh;
+}
+
+@media (min-width: 1200px) {
+	.layout {
+		grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--toc-width);
+	}
+}
+
+/* sidebar */
+
+.sidebar {
+	border-right: 1px solid var(--border);
+	background: var(--bg-muted);
+	padding: 1.5rem 1.25rem;
+}
+
+.brand {
+	display: block;
+	text-decoration: none;
+	margin-bottom: 2rem;
+}
+
+.brand-name {
+	display: block;
+	font-size: 1.35rem;
+	font-weight: 700;
+	color: var(--accent);
+	letter-spacing: 0.02em;
+}
+
+.brand-sub {
+	display: block;
+	font-size: 0.8rem;
+	color: var(--text-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+}
+
+.menu ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.menu li {
+	margin: 0;
+}
+
+.menu a {
+	display: block;
+	padding: 0.3rem 0.5rem;
+	border-radius: 6px;
+	color: var(--text);
+	text-decoration: none;
+	font-size: 0.95rem;
+}
+
+.menu a:hover {
+	background: rgba(47, 111, 79, 0.08);
+	color: var(--accent);
+}
+
+.menu .group-title {
+	font-weight: 600;
+	font-size: 0.8rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--text-muted);
+	margin-top: 1.1rem;
+}
+
+.menu li > ul {
+	padding-left: 0.75rem;
+}
+
+.menu li.active > a {
+	color: var(--accent);
+	font-weight: 600;
+}
+
+.menu li.group-active > .group-title {
+	color: var(--accent);
+}
+
+/* content */
+
+.content {
+	padding: 2.5rem 3rem 4rem;
+	max-width: calc(var(--content-width) + 6rem);
+	min-width: 0;
+}
+
+.page h1 {
+	font-size: 2rem;
+	margin: 0 0 1.5rem;
+	line-height: 1.25;
+}
+
+.page h2 {
+	font-size: 1.45rem;
+	margin: 2.5rem 0 1rem;
+	padding-bottom: 0.3rem;
+	border-bottom: 1px solid var(--border);
+}
+
+.page h3 {
+	font-size: 1.15rem;
+	margin: 2rem 0 0.75rem;
+}
+
+.page h4 {
+	font-size: 1rem;
+	margin: 1.5rem 0 0.5rem;
+}
+
+.page p,
+.page ul,
+.page ol {
+	max-width: var(--content-width);
+}
+
+.page a {
+	color: var(--accent);
+}
+
+.page a:hover {
+	color: var(--accent-bright);
+}
+
+.page img {
+	max-width: 100%;
+	height: auto;
+}
+
+.page hr {
+	border: none;
+	border-top: 1px solid var(--border);
+	margin: 2rem 0;
+}
+
+/* tables */
+
+.page table {
+	border-collapse: collapse;
+	margin: 1rem 0;
+	max-width: 100%;
+	font-size: 0.95rem;
+}
+
+.page th,
+.page td {
+	border: 1px solid var(--border);
+	padding: 0.45rem 0.75rem;
+	text-align: left;
+	vertical-align: top;
+}
+
+.page th {
+	background: var(--bg-muted);
+	font-weight: 600;
+}
+
+/* code */
+
+code {
+	font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+	font-size: 0.875em;
+	background: var(--code-bg);
+	padding: 0.15em 0.35em;
+	border-radius: 4px;
+}
+
+.page pre {
+	background: var(--code-bg);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	padding: 1rem;
+	overflow-x: auto;
+	max-width: var(--content-width);
+}
+
+.page pre code {
+	background: transparent;
+	padding: 0;
+	font-size: 0.85rem;
+	line-height: 1.55;
+}
+
+/* admonitions */
+
+.page blockquote {
+	border: 1px solid var(--border);
+	border-left: 4px solid var(--accent);
+	border-radius: 6px;
+	padding: 0.75rem 1rem;
+	margin: 1.25rem 0;
+	max-width: var(--content-width);
+	background: #eef7f1;
+	color: var(--text);
+}
+
+.page blockquote p {
+	margin: 0.5rem 0;
+}
+
+.page blockquote p:first-child {
+	margin-top: 0;
+}
+
+.page blockquote p:last-child {
+	margin-bottom: 0;
+}
+
+.page blockquote pre {
+	margin: 0.5rem 0;
+}
+
+.admonitionblock,
+.admonition {
+	border: 1px solid var(--border);
+	border-left-width: 4px;
+	border-radius: 6px;
+	padding: 0.75rem 1rem;
+	margin: 1.25rem 0;
+	max-width: var(--content-width);
+	background: var(--bg-muted);
+}
+
+.admonitionblock.caution,
+.admonition.caution,
+.admonition.warning,
+.admonition.warning {
+	border-left-color: #bf8700;
+	background: #fff8e5;
+}
+
+.admonitionblock.tip,
+.admonition.tip,
+.admonition.note,
+.admonition.note {
+	border-left-color: var(--accent);
+	background: #eef7f1;
+}
+
+.admonitionblock .title,
+.admonition > .title {
+	font-weight: 600;
+	margin-bottom: 0.25rem;
+}
+
+/* Q&A sets (dlists) */
+
+dl dt,
+.dlist dt {
+	font-weight: 600;
+	margin-top: 1.25rem;
+}
+
+dl dd,
+.dlist dd {
+	margin: 0.35rem 0 0 0;
+}
+
+/* callouts */
+
+.colist .icon svg,
+.conum {
+	color: var(--accent);
+	font-weight: 600;
+}
+
+/* figure titles */
+
+.title {
+	font-style: italic;
+	color: var(--text-muted);
+}
+
+/* toc */
+
+.toc {
+	padding: 2.5rem 1.25rem;
+	display: none;
+}
+
+@media (min-width: 1200px) {
+	.toc {
+		display: block;
+	}
+}
+
+.toc nav {
+	position: sticky;
+	top: 2.5rem;
+}
+
+.toc-title {
+	display: block;
+	font-size: 0.8rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--text-muted);
+	margin-bottom: 0.75rem;
+}
+
+.toc ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	font-size: 0.85rem;
+}
+
+.toc ul ul {
+	padding-left: 0.9rem;
+}
+
+.toc li {
+	margin: 0.3rem 0;
+}
+
+.toc a {
+	color: var(--text-muted);
+	text-decoration: none;
+}
+
+.toc a:hover {
+	color: var(--accent);
+}
+
+/* section listing pages */
+
+.section-list {
+	padding-left: 1.25rem;
+}
+
+.section-list li {
+	margin: 0.4rem 0;
+}
+
+/* footer */
+
+.footer {
+	border-top: 1px solid var(--border);
+	padding: 1rem 3rem;
+	color: var(--text-muted);
+	font-size: 0.85rem;
+}
+
+/* narrow screens */
+
+@media (max-width: 900px) {
+	.layout {
+		grid-template-columns: 1fr;
+	}
+
+	.sidebar {
+		border-right: none;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.content {
+		padding: 1.5rem;
+	}
+}
+
+/* chroma syntax highlighting */
+
+.chroma .c,
+.chroma .c1,
+.chroma .cm {
+	color: #6a737d;
+	font-style: italic;
+}
+
+.chroma .k,
+.chroma .kd,
+.chroma .kn {
+	color: #cf222e;
+}
+
+.chroma .s,
+.chroma .s1,
+.chroma .s2 {
+	color: #0a3069;
+}
+
+.chroma .nf {
+	color: #8250df;
+}
+
+.chroma .nx {
+	color: #24292f;
+}
+
+.chroma .nt {
+	color: #116329;
+}
+
+.chroma .na {
+	color: #0550ae;
+}
+
+.chroma .nc {
+	color: #953800;
+}
+
+.chroma .o {
+	color: #24292f;
+}
+
+.chroma .p {
+	color: #24292f;
+}
+
+.chroma .mi,
+.chroma .mf {
+	color: #005cc5;
+}

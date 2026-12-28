@@ -9,7 +9,7 @@ var ConfigDoc = []DocumentedFunction{
 		Name: Config,
 		Description: "Returns the loaded easykube configuration as a plain object, " +
 			"the same configuration used by the easykube commandline",
-		Returns: "object",
+		Returns:    "object",
 		ReturnsDoc: "the easykube configuration, keys such as addon-root, config-dir, persistence-dir and mirror-registries",
 	},
 }

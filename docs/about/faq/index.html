@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="A tool for learning kubernetes, run various stacks, develop complex applications locally">
+	<title>FAQ · Easykube Documentation</title>
+	<link rel="stylesheet" href="http://torloejborg.github.io/easykube/easykube/latest/css/style.css">
+	<link rel="icon" href="data:,">
+</head>
+<body>
+	<div class="layout">
+		<aside class="sidebar">
+			<a class="brand" href="http://torloejborg.github.io/easykube/easykube/latest/">
+				<span class="brand-name">Easykube</span>
+				<span class="brand-sub">documentation</span>
+			</a>
+			<nav class="menu">
+	<ul>
+		<li>
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/">Home</a>
+		</li>
+		<li class="group group-active">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/about/" class="group-title">About</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/rationale/">Why Easykube</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/faq/">FAQ</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/" class="group-title">Getting started</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/using/">Using Easykube</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/install/">Install</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/configure/">Configure</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/boot/">Boot</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/container_runtimes/">Container Runtimes</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/addons/">Addons explained</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/internals/">Internals</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/" class="group-title">Development</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/contributing/">Contributing</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/newfunctionality/">Adding new functionality</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/" class="group-title">JS Reference</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/easykube/">Easykube API</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/postgres/">Postgres API</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/utils/">Utils API</a>
+				</li>
+			</ul>
+		</li>
+	</ul>
+</nav>
+		</aside>
+		<main class="content">
+			<article class="page">
+	<h1>FAQ</h1>
+	<p><strong>Why javascript?? I thought this thing was written in Go?</strong></p>
+<p>Easykube is designed to be flexible, used in different contexts with different addon repositories. Easykube defines a core set of utility functions that can be combined in useful ways, using <a href="https://github.com/dop251/goja">Goja</a>, a JavaScript VM for Golang.</p>
+<p><strong>When I try 🖥 <code>$ easykube boot</code> it complains about occupied ports, what should I do?</strong></p>
+<p>As the error state, hunt down any services already running on those ports and shut them down. Alternatively, you can comment out or remove the <strong>extraPorts</strong> section in the offending addon.</p>
+<p><strong>Where did all my diskspace go?</strong></p>
+<p>Images are cached in the local zot registry. They will exist there and on the kind-control plane. You can delete images in the registry ui - or simply wipe your persistence directory.</p>
+<p><strong>My Easykube addon javascript throws errors, how can I debug what&rsquo;s going on?</strong></p>
+<p>Unfortunately, there is no straightforward way to attach an external debugger to the Goja runtime. Your best option is classic print-line debugging. At least easykube will tell you which addon is causing the issue.</p>
+<p><strong>Sometimes easykube fails with an error about &lsquo;deployment not ready&rsquo; when adding something.</strong></p>
+<p>Some workloads simply take longer to become ready, if you are using a machine with constrained resources, this might be an issue. The <strong>waitForDeployment</strong> function times out after 1 minute. In most cases you can just retry. If possible, tweaking or removing readiness/liveness probe thresholds from a deployment may help.</p>
+<p><strong>Easykube claims it&rsquo;s booted, but I can only interact it with using the easykube cli tool</strong></p>
+<p>Check that your <a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/boot/#interact-with-easykube">KUBECONFIG environment variable is set correctly</a></p>
+
+</article>
+		</main>
+		
+	</div>
+	<footer class="footer">
+		<span>Easykube documentation</span>
+	</footer>
+</body>
+</html>

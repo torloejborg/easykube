@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="A tool for learning kubernetes, run various stacks, develop complex applications locally">
+	<title> · Easykube Documentation</title>
+	<link rel="stylesheet" href="http://torloejborg.github.io/easykube/easykube/latest/css/style.css">
+	<link rel="icon" href="data:,">
+</head>
+<body>
+	<div class="layout">
+		<aside class="sidebar">
+			<a class="brand" href="http://torloejborg.github.io/easykube/easykube/latest/">
+				<span class="brand-name">Easykube</span>
+				<span class="brand-sub">documentation</span>
+			</a>
+			<nav class="menu">
+	<ul>
+		<li>
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/">Home</a>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/about/" class="group-title">About</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/rationale/">Why Easykube</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/faq/">FAQ</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/" class="group-title">Getting started</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/using/">Using Easykube</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/install/">Install</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/configure/">Configure</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/boot/">Boot</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/container_runtimes/">Container Runtimes</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/addons/">Addons explained</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/internals/">Internals</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/" class="group-title">Development</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/contributing/">Contributing</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/newfunctionality/">Adding new functionality</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group group-active">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/" class="group-title">JS Reference</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/easykube/">Easykube API</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/postgres/">Postgres API</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/utils/">Utils API</a>
+				</li>
+			</ul>
+		</li>
+	</ul>
+</nav>
+		</aside>
+		<main class="content">
+			<article class="page">
+	<h1></h1>
+	<h1 id="easykube-api-reference">Easykube API Reference</h1>
+<h2 id="ek">Ek</h2>
+<p>the easykube addon API, available to addon scripts as the global _ek</p>
+<p><a id="addonDir"></a></p>
+<h3 id="addondir">addonDir</h3>
+<p>Gets the directory of the current addon being evaluated. When an addon name is supplied, the directory of that addon is returned instead, or an empty string if the addon does not exist</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">addonDir</span><span class="p">(</span><span class="nx">addon?</span>: <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span>
+</span></span></code></pre></div><p><strong>Parameters</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>addon</code> (optional)</td>
+					<td><code>string</code></td>
+					<td>name of another addon whose directory should be returned</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns</strong> — absolute path to the addon directory</p>
+<p><a id="thenApply"></a></p>
+<h3 id="thenapply">thenApply</h3>
+<p>Applies a single yaml resource with kubectl</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">thenApply</span><span class="p">(</span><span class="nx">manifest</span>: <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="k">this</span>
+</span></span></code></pre></div><p><strong>Parameters</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>manifest</code></td>
+					<td><code>string</code></td>
+					<td>The yaml file to apply the path must be relative to the executing addon script</td>
+			</tr>
+	</tbody>
+</table>
+<p><a id="config"></a></p>
+<h3 id="config">config</h3>
+<p>Returns the loaded easykube configuration as a plain object, the same configuration used by the easykube commandline</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">config</span><span class="p">()</span><span class="o">:</span> <span class="kt">object</span>
+</span></span></code></pre></div><p><strong>Returns</strong> — the easykube configuration, keys such as addon-root, config-dir, persistence-dir and mirror-registries</p>
+<p><a id="copyFile"></a></p>
+<h3 id="copyfile">copyFile</h3>
+<p>Copies a local file to a container in a pod. This is done by best effort. A pod can have many containers. If two (or more) containers exist which matches the partial container name, the first becomes the target. Limitation; The destination MUST be aimed at a deployment, you cannot target a bare container. This is why you must specify a deployment name. Also tar must be available in the container.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">copyFile</span><span class="p">(</span><span class="nx">deployment</span>: <span class="kt">string</span><span class="p">,</span> <span class="kr">namespace</span><span class="o">:</span> <span class="kt">string</span><span class="p">,</span> <span class="nx">container</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">source</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">destination</span>: <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="k">this</span>
+</span></span></code></pre></div><p><strong>Parameters</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>deployment</code></td>
+					<td><code>string</code></td>
+					<td>Name of deployment</td>
+			</tr>
+			<tr>
+					<td><code>namespace</code></td>
+					<td><code>string</code></td>
+					<td>Where the target deployment lives</td>
+			</tr>
+			<tr>
+					<td><code>container</code></td>
+					<td><code>string</code></td>
+					<td>A partial name of the target container</td>
+			</tr>
+			<tr>
+					<td><code>source</code></td>
+					<td><code>string</code></td>
+					<td>Source file, relative to the *.ek.js module definition</td>
+			</tr>
+			<tr>
+					<td><code>destination</code></td>
+					<td><code>string</code></td>
+					<td>Destination file in container, destination must be writeable</td>
+			</tr>
+	</tbody>
+</table>
+<p><a id="createSecret"></a></p>
+<h3 id="createsecret">createSecret</h3>
+<p>Creates a secret in a given namespace</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">createSecret</span><span class="p">(</span><span class="kr">namespace</span><span class="o">:</span> <span class="kt">string</span><span class="p">,</span> <span class="nx">name</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">data</span>: <span class="kt">Map</span><span class="p">&lt;</span><span class="nt">string</span><span class="p">,</span> <span class="na">string</span><span class="p">&gt;)</span><span class="o">:</span> <span class="k">this</span>
+</span></span></code></pre></div><p><strong>Parameters</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>namespace</code></td>
+					<td><code>string</code></td>
+					<td>target namespace for secret</td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>name of secret</td>
+			</tr>
+			<tr>
+					<td><code>data</code></td>
+					<td><code>Map&lt;string, string&gt;</code></td>
+					<td>the secret as key/value pairs</td>
+			</tr>
+	</tbody>
+</table>
+<p><a id="exec"></a></p>
+<h3 id="exec">exec</h3>
+<p>Runs a command on the host OS and returns a result object with onSuccess and onFail callbacks. The command must be resolvable on the PATH</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">exec</span><span class="p">(</span><span class="nx">command</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">args</span>: <span class="kt">string</span><span class="p">[])</span><span class="o">:</span> <span class="k">this</span>
+</span></span></code></pre></div><p><strong>Parameters</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>command</code></td>
+					<td><code>string</code></td>
+					<td>the command to execute</td>
+			</tr>
+			<tr>
+					<td><code>args</code></td>
+					<td><code>string[]</code></td>
+					<td>arguments passed to the command</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns</strong> — the result object with onSuccess(fn) and onFail(fn) callbacks, the combined stdout and stderr is passed to the callback</p>
+<p><a id="env"></a></p>
+<h3 id="env">env</h3>
+<p>Fetch the value of an environment variable</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">env</span><span class="p">(</span><span class="nx">key</span>: <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span>
+</span></span></code></pre></div><p><strong>Parameters</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>key</code></td>
+					<td><code>string</code></td>
+					<td>name of environment variable</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns</strong> — the value of the environment variable, or null when it is not set</p>
+<p><a id="kustomize"></a></p>
+<h3 id="kustomize">kustomize</h3>
+<p>Runs kustomize build for this addon, its output is saved to .out.yaml in the addon directory</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">kustomize</span><span class="p">()</span><span class="o">:</span> <span class="k">this</span>
+</span></span></code></pre></div><p><a id="getSecret"></a></p>
+<h3 id="getsecret">getSecret</h3>
+<p>Reads a secret by name in a given namespace</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">getSecret</span><span class="p">(</span><span class="kr">namespace</span><span class="o">:</span> <span class="kt">string</span><span class="p">,</span> <span class="nx">name</span>: <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="nx">Map</span><span class="p">&lt;</span><span class="nt">string</span><span class="p">,</span> <span class="na">string</span><span class="p">&gt;</span>
+</span></span></code></pre></div><p><strong>Parameters</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>namespace</code></td>
+					<td><code>string</code></td>
+					<td>where to read the secret from</td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>name of secret</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns</strong> — The secret returned as a map or undefined if not found</p>
+<p><a id="checkout"></a></p>
+<h3 id="checkout">checkout</h3>
+<p>Runs git operations; clone, check out and pull</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">checkout</span><span class="p">(</span><span class="nx">repo</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">branch</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">destination</span>: <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="k">this</span>
+</span></span></code></pre></div><p><strong>Parameters</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>repo</code></td>
+					<td><code>string</code></td>
+					<td>source or remote repository</td>
+			</tr>
+			<tr>
+					<td><code>branch</code></td>
+					<td><code>string</code></td>
+					<td>which branch to checkout</td>
+			</tr>
+			<tr>
+					<td><code>destination</code></td>
+					<td><code>string</code></td>
+					<td>target directory for checkout, relative to the current addon</td>
+			</tr>
+	</tbody>
+</table>
+<p><a id="sparseCheckout"></a></p>
+<h3 id="sparsecheckout">sparseCheckout</h3>
+<p>sparse clones a git repo</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">sparseCheckout</span><span class="p">(</span><span class="nx">repo</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">branch</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">source</span>: <span class="kt">string</span><span class="p">[],</span> <span class="nx">destination</span>: <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="k">this</span>
+</span></span></code></pre></div><p><strong>Parameters</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>repo</code></td>
+					<td><code>string</code></td>
+					<td>source or remote repository</td>
+			</tr>
+			<tr>
+					<td><code>branch</code></td>
+					<td><code>string</code></td>
+					<td>which branch to check out</td>
+			</tr>
+			<tr>
+					<td><code>source</code></td>
+					<td><code>string[]</code></td>
+					<td>a list of directories which makes a checkout &lsquo;view&rsquo;</td>
+			</tr>
+			<tr>
+					<td><code>destination</code></td>
+					<td><code>string</code></td>
+					<td>target directory for checkout, relative to the current addon</td>
+			</tr>
+	</tbody>
+</table>
+<p><a id="helmTemplate"></a></p>
+<h3 id="helmtemplate">helmTemplate</h3>
+<p>Renders a Helm chart and writes the output to file</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">helmTemplate</span><span class="p">(</span><span class="nx">chart</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">values</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">destination</span>: <span class="kt">string</span><span class="p">,</span> <span class="kr">namespace</span><span class="o">?:</span> <span class="kt">string</span><span class="p">,</span> <span class="nx">releaseName?</span>: <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="k">this</span>
+</span></span></code></pre></div><p><strong>Parameters</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>chart</code></td>
+					<td><code>string</code></td>
+					<td>path to the chart directory, relative to the addon directory unless absolute</td>
+			</tr>
+			<tr>
+					<td><code>values</code></td>
+					<td><code>string</code></td>
+					<td>a values file to use, relative to the addon directory</td>
+			</tr>
+			<tr>
+					<td><code>destination</code></td>
+					<td><code>string</code></td>
+					<td>output file for the rendered manifests, relative to the addon directory</td>
+			</tr>
+			<tr>
+					<td><code>namespace</code> (optional)</td>
+					<td><code>string</code></td>
+					<td>destination namespace in the cluster, defaults to &lsquo;default&rsquo; when not specified</td>
+			</tr>
+			<tr>
+					<td><code>releaseName</code> (optional)</td>
+					<td><code>string</code></td>
+					<td>sets the release name in the templated output, omitted when not specified</td>
+			</tr>
+	</tbody>
+</table>
+<p><a id="http"></a></p>
+<h3 id="http">http</h3>
+<p>Performs an http request and returns a result object with onSuccess and onFail callbacks. onSuccess is invoked for 2xx responses, onFail for anything else or on transport errors</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">http</span><span class="p">(</span><span class="nx">url</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">method?</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">headers?</span>: <span class="kt">Map</span><span class="p">&lt;</span><span class="nt">string</span><span class="p">,</span> <span class="na">string</span><span class="p">&gt;,</span> <span class="nx">body?</span>: <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="k">this</span>
+</span></span></code></pre></div><p><strong>Parameters</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>url</code></td>
+					<td><code>string</code></td>
+					<td>the url to request</td>
+			</tr>
+			<tr>
+					<td><code>method</code> (optional)</td>
+					<td><code>string</code></td>
+					<td>the http method, defaults to GET</td>
+			</tr>
+			<tr>
+					<td><code>headers</code> (optional)</td>
+					<td><code>Map&lt;string, string&gt;</code></td>
+					<td>request headers</td>
+			</tr>
+			<tr>
+					<td><code>body</code> (optional)</td>
+					<td><code>string</code></td>
+					<td>the request body</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns</strong> — the result object with onSuccess(fn) and onFail(fn) callbacks, the response body is passed to the callback</p>
+<p><a id="keyValue"></a></p>
+<h3 id="keyvalue">keyValue</h3>
+<p>Use in conjunction with the commandline -kv argument(s)</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">keyValue</span><span class="p">(</span><span class="nx">key</span>: <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="kt">string</span>
+</span></span></code></pre></div><p><strong>Parameters</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>key</code></td>
+					<td><code>string</code></td>
+					<td>The key specified on the commandline</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns</strong> — the value of the key, or undefined when the key is not present in the -kv input</p>
+<p><a id="preload"></a></p>
+<h3 id="preload">preload</h3>
+<p>preloads images</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">preload</span><span class="p">(</span><span class="nx">map</span>: <span class="kt">Map</span><span class="p">&lt;</span><span class="nt">string</span><span class="p">,</span> <span class="na">string</span><span class="p">&gt;)</span><span class="o">:</span> <span class="k">this</span>
+</span></span></code></pre></div><p><strong>Parameters</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>map</code></td>
+					<td><code>Map&lt;string, string&gt;</code></td>
+					<td>key is source image, value is destination to push to the local registry</td>
+			</tr>
+	</tbody>
+</table>
+<p><a id="processExternalSecrets"></a></p>
+<h3 id="processexternalsecrets">processExternalSecrets</h3>
+<p>Post-processes external secrets from the External Secret Operator (ESO). The secret data is sourced from the source map, transformed and created as regular kubernetes secrets in the given namespace</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">processExternalSecrets</span><span class="p">(</span><span class="nx">source</span>: <span class="kt">Map</span><span class="p">&lt;</span><span class="nt">string</span><span class="p">,</span> <span class="na">Map</span><span class="p">&lt;</span><span class="nt">string</span><span class="p">,</span> <span class="na">string</span><span class="p">&gt;&gt;,</span> <span class="kr">namespace</span><span class="o">:</span> <span class="kt">string</span><span class="p">,</span> <span class="nx">manifest</span>: <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="k">this</span>
+</span></span></code></pre></div><p><strong>Parameters</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>source</code></td>
+					<td><code>Map&lt;string, Map&lt;string, string&gt;&gt;</code></td>
+					<td>a structure as a source for generated secrets, keyed by addon name</td>
+			</tr>
+			<tr>
+					<td><code>namespace</code></td>
+					<td><code>string</code></td>
+					<td>the namespace where the generated secrets are created</td>
+			</tr>
+			<tr>
+					<td><code>manifest</code></td>
+					<td><code>string</code></td>
+					<td>a specific rendered manifest to process, relative to the addon directory, defaults to .out.yaml</td>
+			</tr>
+	</tbody>
+</table>
+<p><a id="restartDeployment"></a></p>
+<h3 id="restartdeployment">restartDeployment</h3>
+<p>restarts a given deployment</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">restartDeployment</span><span class="p">(</span><span class="nx">name</span>: <span class="kt">string</span><span class="p">,</span> <span class="kr">namespace</span><span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="k">this</span>
+</span></span></code></pre></div><p><strong>Parameters</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>name of the deployment</td>
+			</tr>
+			<tr>
+					<td><code>namespace</code></td>
+					<td><code>string</code></td>
+					<td>namespace of the deployment</td>
+			</tr>
+	</tbody>
+</table>
+<p><a id="runCommand"></a></p>
+<h3 id="runcommand">runCommand</h3>
+<p>runs a command in a container</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">runCommand</span><span class="p">(</span><span class="nx">deployment</span>: <span class="kt">string</span><span class="p">,</span> <span class="kr">namespace</span><span class="o">:</span> <span class="kt">string</span><span class="p">,</span> <span class="nx">command</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">args</span>: <span class="kt">string</span><span class="p">[])</span><span class="o">:</span> <span class="k">this</span>
+</span></span></code></pre></div><p><strong>Parameters</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>deployment</code></td>
+					<td><code>string</code></td>
+					<td>the deployment whose pod should be targeted, matched as a partial name</td>
+			</tr>
+			<tr>
+					<td><code>namespace</code></td>
+					<td><code>string</code></td>
+					<td>namespace of the deployment</td>
+			</tr>
+			<tr>
+					<td><code>command</code></td>
+					<td><code>string</code></td>
+					<td>the command to run</td>
+			</tr>
+			<tr>
+					<td><code>args</code></td>
+					<td><code>string[]</code></td>
+					<td>arguments passed to the command</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns</strong> — an object with onSuccess and onFail callbacks; undefined when no pod matching the deployment is found</p>
+<p><a id="skopeoPreload"></a></p>
+<h3 id="skopeopreload">skopeoPreload</h3>
+<p>Runs the skopeo tool to copy an image from source to destination, typically to the local registry</p>
+<p>this saves bandwidth, and will make subsequent installations faster, unlike preload, source images</p>
+<p>are not stored in your docker context, thus saving disk-space</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">skopeoPreload</span><span class="p">(</span><span class="nx">images</span>: <span class="kt">Map</span><span class="p">&lt;</span><span class="nt">string</span><span class="p">,</span> <span class="na">string</span><span class="p">&gt;)</span><span class="o">:</span> <span class="k">this</span>
+</span></span></code></pre></div><p><strong>Parameters</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>images</code></td>
+					<td><code>Map&lt;string, string&gt;</code></td>
+					<td>map of images</td>
+			</tr>
+	</tbody>
+</table>
+<p><a id="waitForCRD"></a></p>
+<h3 id="waitforcrd">waitForCRD</h3>
+<p>Waits until a custom resource definition appears in the cluster. (Operators exemplifies this issue, it can take some time for an operator to apply its own resources)</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">waitForCRD</span><span class="p">(</span><span class="nx">group</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">version</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">kind</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">timeout</span>: <span class="kt">number</span><span class="p">)</span><span class="o">:</span> <span class="k">this</span>
+</span></span></code></pre></div><p><strong>Parameters</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>group</code></td>
+					<td><code>string</code></td>
+					<td>group name of crd</td>
+			</tr>
+			<tr>
+					<td><code>version</code></td>
+					<td><code>string</code></td>
+					<td>version of the crd</td>
+			</tr>
+			<tr>
+					<td><code>kind</code></td>
+					<td><code>string</code></td>
+					<td>type of crd</td>
+			</tr>
+			<tr>
+					<td><code>timeout</code></td>
+					<td><code>number</code></td>
+					<td>seconds to wait before timeout</td>
+			</tr>
+	</tbody>
+</table>
+<p><a id="waitForDeployment"></a></p>
+<h3 id="waitfordeployment">waitForDeployment</h3>
+<p>Wait for some deployment to become ready, times out after 1 minute</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">waitForDeployment</span><span class="p">(</span><span class="nx">deployment</span>: <span class="kt">string</span><span class="p">,</span> <span class="kr">namespace</span><span class="o">:</span> <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="k">this</span>
+</span></span></code></pre></div><p><strong>Parameters</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>deployment</code></td>
+					<td><code>string</code></td>
+					<td>a deployment name</td>
+			</tr>
+			<tr>
+					<td><code>namespace</code></td>
+					<td><code>string</code></td>
+					<td>namespace of deployment</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="utils">Utils</h2>
+<p>the easykube utility API, available to addon scripts as the global _utils</p>
+<p><a id="uuid"></a></p>
+<h3 id="uuid">uuid</h3>
+<p>generate a random v4 uuid</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">uuid</span><span class="p">()</span><span class="o">:</span> <span class="kt">string</span>
+</span></span></code></pre></div><p><strong>Returns</strong> — the random uuid</p>
+
+</article>
+		</main>
+		
+		<aside class="toc">
+			<nav>
+				<span class="toc-title">On this page</span>
+				<nav id="TableOfContents">
+  <ul>
+    <li><a href="#ek">Ek</a>
+      <ul>
+        <li><a href="#addondir">addonDir</a></li>
+        <li><a href="#thenapply">thenApply</a></li>
+        <li><a href="#config">config</a></li>
+        <li><a href="#copyfile">copyFile</a></li>
+        <li><a href="#createsecret">createSecret</a></li>
+        <li><a href="#exec">exec</a></li>
+        <li><a href="#env">env</a></li>
+        <li><a href="#kustomize">kustomize</a></li>
+        <li><a href="#getsecret">getSecret</a></li>
+        <li><a href="#checkout">checkout</a></li>
+        <li><a href="#sparsecheckout">sparseCheckout</a></li>
+        <li><a href="#helmtemplate">helmTemplate</a></li>
+        <li><a href="#http">http</a></li>
+        <li><a href="#keyvalue">keyValue</a></li>
+        <li><a href="#preload">preload</a></li>
+        <li><a href="#processexternalsecrets">processExternalSecrets</a></li>
+        <li><a href="#restartdeployment">restartDeployment</a></li>
+        <li><a href="#runcommand">runCommand</a></li>
+        <li><a href="#skopeopreload">skopeoPreload</a></li>
+        <li><a href="#waitforcrd">waitForCRD</a></li>
+        <li><a href="#waitfordeployment">waitForDeployment</a></li>
+      </ul>
+    </li>
+    <li><a href="#utils">Utils</a>
+      <ul>
+        <li><a href="#uuid">uuid</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+			</nav>
+		</aside>
+		
+	</div>
+	<footer class="footer">
+		<span>Easykube documentation</span>
+	</footer>
+</body>
+</html>

@@ -171,8 +171,10 @@ func validateParams(fn DocumentedFunction) error {
 	return nil
 }
 
-// RenderTypeScript turns the documented functions into a typescript definition file
-func RenderTypeScript(functions []DocumentedFunction) (string, error) {
+// groupFunctions validates and normalizes the documented functions, grouping
+// them into namespaces by their Self prefix. Shared by the typescript and
+// markdown renderers.
+func groupFunctions(functions []DocumentedFunction) ([]tsNamespace, error) {
 
 	bySelf := make(map[string][]tsFunction)
 	order := make([]string, 0)
@@ -180,13 +182,13 @@ func RenderTypeScript(functions []DocumentedFunction) (string, error) {
 	for _, fn := range functions {
 
 		if fn.Name == "" {
-			return "", fmt.Errorf("documented function without a name")
+			return nil, fmt.Errorf("documented function without a name")
 		}
 		if !identifierRe.MatchString(fn.Name) {
-			return "", fmt.Errorf("documented function %q is not a valid identifier", fn.Name)
+			return nil, fmt.Errorf("documented function %q is not a valid identifier", fn.Name)
 		}
 		if err := validateParams(fn); err != nil {
-			return "", err
+			return nil, err
 		}
 
 		params := make([]tsParam, 0, len(fn.Params))
@@ -222,17 +224,32 @@ func RenderTypeScript(functions []DocumentedFunction) (string, error) {
 		bySelf[fn.Self] = append(bySelf[fn.Self], tsFn)
 	}
 
-	schema := tsSchema{}
+	namespaces := make([]tsNamespace, 0, len(order))
 	for _, self := range order {
 		meta := metaFor(self)
-		schema.Namespaces = append(schema.Namespaces, tsNamespace{
+		namespaces = append(namespaces, tsNamespace{
 			Name:        meta.Name,
 			Description: meta.Description,
 			Global:      meta.Global,
 			Functions:   bySelf[self],
 		})
-		if meta.Global != "" {
-			schema.Globals = append(schema.Globals, tsGlobal{Var: meta.Global, Type: meta.Name})
+	}
+
+	return namespaces, nil
+}
+
+// RenderTypeScript turns the documented functions into a typescript definition file
+func RenderTypeScript(functions []DocumentedFunction) (string, error) {
+
+	namespaces, err := groupFunctions(functions)
+	if err != nil {
+		return "", err
+	}
+
+	schema := tsSchema{Namespaces: namespaces}
+	for _, ns := range namespaces {
+		if ns.Global != "" {
+			schema.Globals = append(schema.Globals, tsGlobal{Var: ns.Global, Type: ns.Name})
 		}
 	}
 
@@ -247,6 +264,58 @@ func RenderTypeScript(functions []DocumentedFunction) (string, error) {
 	}
 
 	return buf.String(), nil
+}
+
+// RenderMarkdown turns the documented functions into an asciidoc-free markdown
+// API reference, one section per namespace. Method names double as anchors so
+// that prose pages can link directly to a function, e.g. /js_reference/easykube/#preload
+func RenderMarkdown(functions []DocumentedFunction, title string) (string, error) {
+
+	namespaces, err := groupFunctions(functions)
+	if err != nil {
+		return "", err
+	}
+
+	sb := &strings.Builder{}
+	fmt.Fprintf(sb, "# %s\n", title)
+
+	for _, ns := range namespaces {
+
+		fmt.Fprintf(sb, "\n## %s\n", ns.Name)
+		if ns.Description != "" {
+			fmt.Fprintf(sb, "\n%s\n", ns.Description)
+		}
+
+		for _, fn := range ns.Functions {
+
+			fmt.Fprintf(sb, "\n<a id=\"%s\"></a>\n\n### %s\n", fn.Name, fn.Name)
+
+			for _, l := range fn.DocLines {
+				fmt.Fprintf(sb, "\n%s\n", l)
+			}
+
+			fmt.Fprintf(sb, "\n```typescript\n%s(%s): %s\n```\n", fn.Name, fn.ParamSig(), fn.Returns)
+
+			if len(fn.Params) > 0 {
+				sb.WriteString("\n**Parameters**\n\n")
+				sb.WriteString("| Name | Type | Description |\n")
+				sb.WriteString("|---|---|---|\n")
+				for _, p := range fn.Params {
+					name := "`" + p.Name + "`"
+					if p.Optional {
+						name += " (optional)"
+					}
+					fmt.Fprintf(sb, "| %s | `%s` | %s |\n", name, p.Type, p.Doc)
+				}
+			}
+
+			if fn.ReturnsDoc != "" {
+				fmt.Fprintf(sb, "\n**Returns** — %s\n", fn.ReturnsDoc)
+			}
+		}
+	}
+
+	return sb.String(), nil
 }
 
 func mustReadTemplate() string {

@@ -1,63 +1,43 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url>
-<loc>http://torloejborg.github.io/easykube/easykube/latest/</loc>
-<lastmod>2026-07-29T19:54:52.005Z</lastmod>
-</url>
-<url>
-<loc>http://torloejborg.github.io/easykube/easykube/latest/about/faq/</loc>
-<lastmod>2026-07-29T19:54:52.005Z</lastmod>
-</url>
-<url>
-<loc>http://torloejborg.github.io/easykube/easykube/latest/about/rationale/</loc>
-<lastmod>2026-07-29T19:54:52.005Z</lastmod>
-</url>
-<url>
-<loc>http://torloejborg.github.io/easykube/easykube/latest/addons/</loc>
-<lastmod>2026-07-29T19:54:52.005Z</lastmod>
-</url>
-<url>
-<loc>http://torloejborg.github.io/easykube/easykube/latest/developing/contributing/</loc>
-<lastmod>2026-07-29T19:54:52.005Z</lastmod>
-</url>
-<url>
-<loc>http://torloejborg.github.io/easykube/easykube/latest/developing/newfunctionality/</loc>
-<lastmod>2026-07-29T19:54:52.005Z</lastmod>
-</url>
-<url>
-<loc>http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/boot/</loc>
-<lastmod>2026-07-29T19:54:52.005Z</lastmod>
-</url>
-<url>
-<loc>http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/configure/</loc>
-<lastmod>2026-07-29T19:54:52.005Z</lastmod>
-</url>
-<url>
-<loc>http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/container_runtimes/</loc>
-<lastmod>2026-07-29T19:54:52.005Z</lastmod>
-</url>
-<url>
-<loc>http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/install/</loc>
-<lastmod>2026-07-29T19:54:52.005Z</lastmod>
-</url>
-<url>
-<loc>http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/internals/</loc>
-<lastmod>2026-07-29T19:54:52.005Z</lastmod>
-</url>
-<url>
-<loc>http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/using/</loc>
-<lastmod>2026-07-29T19:54:52.005Z</lastmod>
-</url>
-<url>
-<loc>http://torloejborg.github.io/easykube/easykube/latest/js_reference/easykube/</loc>
-<lastmod>2026-07-29T19:54:52.005Z</lastmod>
-</url>
-<url>
-<loc>http://torloejborg.github.io/easykube/easykube/latest/js_reference/postgres/</loc>
-<lastmod>2026-07-29T19:54:52.005Z</lastmod>
-</url>
-<url>
-<loc>http://torloejborg.github.io/easykube/easykube/latest/js_reference/utils/</loc>
-<lastmod>2026-07-29T19:54:52.005Z</lastmod>
-</url>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>http://torloejborg.github.io/easykube/easykube/latest/js_reference/easykube/</loc>
+  </url><url>
+    <loc>http://torloejborg.github.io/easykube/easykube/latest/about/</loc>
+  </url><url>
+    <loc>http://torloejborg.github.io/easykube/easykube/latest/developing/newfunctionality/</loc>
+  </url><url>
+    <loc>http://torloejborg.github.io/easykube/easykube/latest/addons/</loc>
+  </url><url>
+    <loc>http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/boot/</loc>
+  </url><url>
+    <loc>http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/configure/</loc>
+  </url><url>
+    <loc>http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/container_runtimes/</loc>
+  </url><url>
+    <loc>http://torloejborg.github.io/easykube/easykube/latest/developing/contributing/</loc>
+  </url><url>
+    <loc>http://torloejborg.github.io/easykube/easykube/latest/developing/</loc>
+  </url><url>
+    <loc>http://torloejborg.github.io/easykube/easykube/latest/</loc>
+  </url><url>
+    <loc>http://torloejborg.github.io/easykube/easykube/latest/about/faq/</loc>
+  </url><url>
+    <loc>http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/</loc>
+  </url><url>
+    <loc>http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/install/</loc>
+  </url><url>
+    <loc>http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/internals/</loc>
+  </url><url>
+    <loc>http://torloejborg.github.io/easykube/easykube/latest/js_reference/</loc>
+  </url><url>
+    <loc>http://torloejborg.github.io/easykube/easykube/latest/js_reference/postgres/</loc>
+  </url><url>
+    <loc>http://torloejborg.github.io/easykube/easykube/latest/about/rationale/</loc>
+  </url><url>
+    <loc>http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/using/</loc>
+  </url><url>
+    <loc>http://torloejborg.github.io/easykube/easykube/latest/js_reference/utils/</loc>
+  </url>
 </urlset>

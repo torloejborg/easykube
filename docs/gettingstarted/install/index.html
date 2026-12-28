@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="A tool for learning kubernetes, run various stacks, develop complex applications locally">
+	<title>Install · Easykube Documentation</title>
+	<link rel="stylesheet" href="http://torloejborg.github.io/easykube/easykube/latest/css/style.css">
+	<link rel="icon" href="data:,">
+</head>
+<body>
+	<div class="layout">
+		<aside class="sidebar">
+			<a class="brand" href="http://torloejborg.github.io/easykube/easykube/latest/">
+				<span class="brand-name">Easykube</span>
+				<span class="brand-sub">documentation</span>
+			</a>
+			<nav class="menu">
+	<ul>
+		<li>
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/">Home</a>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/about/" class="group-title">About</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/rationale/">Why Easykube</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/faq/">FAQ</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group group-active">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/" class="group-title">Getting started</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/using/">Using Easykube</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/install/">Install</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/configure/">Configure</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/boot/">Boot</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/container_runtimes/">Container Runtimes</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/addons/">Addons explained</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/internals/">Internals</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/" class="group-title">Development</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/contributing/">Contributing</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/newfunctionality/">Adding new functionality</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/" class="group-title">JS Reference</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/easykube/">Easykube API</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/postgres/">Postgres API</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/utils/">Utils API</a>
+				</li>
+			</ul>
+		</li>
+	</ul>
+</nav>
+		</aside>
+		<main class="content">
+			<article class="page">
+	<h1>Install</h1>
+	<p>Welcome! On these pages you will find guides on how to install, operate, and extend Easykube to suit your own use cases.</p>
+<p><a id="install-install"></a></p>
+<h2 id="installation">Installation</h2>
+<p>You can install Easykube in a few ways; here are some of the paths you can choose.</p>
+<p>Please note that pre-built easykube binaries do exist for Windows, Linux, and macOS (Binaries for macOS are not signed with Apple). Easykube can run on Windows, but it&rsquo;s recommended to run easykube in WSL2 or a pure Linux environment. Apple users should build from source.</p>
+<p>Starting clean, we recommended to use the Nix approach. (You can download a binary, but external binary dependencies must be explicitly managed by <strong>yourself</strong>)</p>
+<p><a id="install-nix"></a></p>
+<h3 id="nix">Nix</h3>
+<p>You can use <a href="https://nixos.org/download/#download-nix">nix</a> to speed up the process. This will build from source and grab the required dependent binaries.</p>
+<p><code>nix develop github:/torloejborg/easykube</code></p>
+<p>The Above command will fetch and build from sources, automatically make available the required binary dependencies (except Docker). Then, you will be dropped into a shell with all tooling available and can start using easykube.</p>
+<blockquote>
+<p><strong>Tip: nix (~/.config/nix/nix.conf)</strong></p>
+<p>You may have to add the following to your nix.conf in order to silence Nix warnings:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">extra-experimental-features = nix-command
+</span></span><span class="line"><span class="cl">extra-experimental-features = flakes
+</span></span></code></pre></div><p>The Nix flake has three shells. The default <code>nix develop github:/torloejborg/easykube</code> will build easykube from source and run tests.</p>
+<p>If you cloned the repository, enter the directory and issue <code>nix develop .#light</code> This will drop you into a shell with supporting tools, no build test stage. Useful for development. Build with <code>go build</code></p>
+<p>To contribute documentation, invoke the third shell.
+<code>nix develop .#docs</code>. This installs the Hugo toolchain. Edit the Markdown files, render with <code>make hugo</code>.</p>
+</blockquote>
+<p><a id="install-manual"></a></p>
+<h3 id="manual-installation">Manual Installation</h3>
+<p>Download the latest easykube binary for your platform <a href="https://github.com/torloejborg/easykube/releases">here</a>.
+Extract the archive, rename the binary to <code>easykube</code>, <code>ek</code>, or whatever you prefer, make sure it is on your system&rsquo;s PATH.</p>
+<p>Use a package manager or download the following software yourself:</p>
+<ul>
+<li><a href="https://www.docker.com/">docker</a> / <a href="https://podman.io/">podman</a></li>
+<li><a href="https://kubernetes.io/docs/tasks/tools/">kubectl</a></li>
+<li><a href="https://kubectl.docs.kubernetes.io/installation/kustomize/">kustomize</a></li>
+<li><a href="https://helm.sh/docs/intro/quickstart/#install-helm">helm</a></li>
+<li><a href="https://k9scli.io/topics/install/">k9s</a> (optional)</li>
+<li><a href="https://github.com/containers/skopeo">skopeo</a> (optional, however some addons might require it)</li>
+</ul>
+<blockquote>
+<p><strong>Caution:</strong> On some Linux systems, installing the above packages via snap has proved troublesome for easykube. It may work for you; it may not.</p>
+</blockquote>
+<p><a id="install-postcheck"></a></p>
+<h3 id="post-installation-check">Post-installation check</h3>
+<p>Typing <code>easykube</code> in your shell should show a warning and usage description.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">⚠ expecting /home/jane/.kube/easykube to exist, create the cluster and this message will disappear
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">bootstrap a single node kubernetes cluster, install development platforms via addon-repositories
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">hint: start with &#39;easykube config&#39;
+</span></span><span class="line"><span class="cl">...
+</span></span></code></pre></div><p>Also try <code>easykube status</code>; this should yield additional warnings.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">⚠ expecting /home/jane/.kube/easykube to exist, create the cluster and this message will disappear
+</span></span><span class="line"><span class="cl">Inspecting binary dependencies
+</span></span><span class="line"><span class="cl">✓ kubectl 1.34.1 (~1.34)
+</span></span><span class="line"><span class="cl">✓ docker 28.4.0 (^28)
+</span></span><span class="line"><span class="cl">✓ helm 3.19.0 (~3.19)
+</span></span><span class="line"><span class="cl">✓ kustomize 5.7.1 (~5.7)
+</span></span><span class="line"><span class="cl">...
+</span></span></code></pre></div><p>If the checks for the dependent binaries passed. Proceed to configuration. If you get a warning about version mismatches for binaries, rectify, or try your luck.</p>
+<p>Next: proceed to ➡️ <a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/configure/#configure">configure easykube</a></p>
+
+</article>
+		</main>
+		
+		<aside class="toc">
+			<nav>
+				<span class="toc-title">On this page</span>
+				<nav id="TableOfContents">
+  <ul>
+    <li><a href="#installation">Installation</a>
+      <ul>
+        <li><a href="#nix">Nix</a></li>
+        <li><a href="#manual-installation">Manual Installation</a></li>
+        <li><a href="#post-installation-check">Post-installation check</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+			</nav>
+		</aside>
+		
+	</div>
+	<footer class="footer">
+		<span>Easykube documentation</span>
+	</footer>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+	<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
+	<link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+	<link rel="icon" href="data:,">
+</head>
+<body>
+	<div class="layout">
+		<aside class="sidebar">
+			<a class="brand" href="{{ relURL "" }}">
+				<span class="brand-name">Easykube</span>
+				<span class="brand-sub">documentation</span>
+			</a>
+			{{ partial "sidebar.html" . }}
+		</aside>
+		<main class="content">
+			{{ block "main" . }}{{ end }}
+		</main>
+		{{ if and .IsPage (ge (len .TableOfContents) 100) (not .Params.notoc) }}
+		<aside class="toc">
+			<nav>
+				<span class="toc-title">On this page</span>
+				{{ .TableOfContents }}
+			</nav>
+		</aside>
+		{{ end }}
+	</div>
+	<footer class="footer">
+		<span>Easykube documentation</span>
+	</footer>
+</body>
+</html>

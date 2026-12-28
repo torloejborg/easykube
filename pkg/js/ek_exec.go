@@ -38,7 +38,7 @@ var ExecDoc = []DocumentedFunction{
 		Name: Exec,
 		Description: "Runs a command on the host OS and returns a result object with onSuccess and onFail callbacks. " +
 			"The command must be resolvable on the PATH",
-		Returns: "this",
+		Returns:    "this",
 		ReturnsDoc: "the result object with onSuccess(fn) and onFail(fn) callbacks, the combined stdout and stderr is passed to the callback",
 		Params: []DocumentedParam{
 			{Name: "command", Type: "string", Optional: false, Description: "the command to execute"},

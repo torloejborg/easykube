@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="A tool for learning kubernetes, run various stacks, develop complex applications locally">
+	<title>Using Easykube · Easykube Documentation</title>
+	<link rel="stylesheet" href="http://torloejborg.github.io/easykube/easykube/latest/css/style.css">
+	<link rel="icon" href="data:,">
+</head>
+<body>
+	<div class="layout">
+		<aside class="sidebar">
+			<a class="brand" href="http://torloejborg.github.io/easykube/easykube/latest/">
+				<span class="brand-name">Easykube</span>
+				<span class="brand-sub">documentation</span>
+			</a>
+			<nav class="menu">
+	<ul>
+		<li>
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/">Home</a>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/about/" class="group-title">About</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/rationale/">Why Easykube</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/faq/">FAQ</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group group-active">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/" class="group-title">Getting started</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/using/">Using Easykube</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/install/">Install</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/configure/">Configure</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/boot/">Boot</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/container_runtimes/">Container Runtimes</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/addons/">Addons explained</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/internals/">Internals</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/" class="group-title">Development</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/contributing/">Contributing</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/newfunctionality/">Adding new functionality</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/" class="group-title">JS Reference</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/easykube/">Easykube API</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/postgres/">Postgres API</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/utils/">Utils API</a>
+				</li>
+			</ul>
+		</li>
+	</ul>
+</nav>
+		</aside>
+		<main class="content">
+			<article class="page">
+	<h1>Using Easykube</h1>
+	<p><strong>Prerequisites</strong></p>
+<p>You have <a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/install/">installed</a>, <a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/configure/">configured</a>, and <a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/boot/">booted</a> easykube</p>
+<h2 id="basic-usage">Basic Usage</h2>
+<p>To discover available addons, use 🖥 <code>easykube list</code> this tells you what can be installed, and what has previously been installed.</p>
+<p>🖥 <code>easykube add &lt;addon&gt;</code> install that addon including its dependencies</p>
+<p>To see what commands easykube orchestrates, you can use the flags
+<code>-v</code> verbose, or <code>-d</code> for dry-run</p>
+<p>A typical workflow involves changing some manifests, apply them, and observe the outcome. Do this with</p>
+<p>🖥 <code>easykube add &lt;addon&gt; -fn</code></p>
+<p>The flag <code>-f</code> or <code>--force</code>, installs the addon even if previously added. The <code>-n</code> or <code>--no-depends</code> flag adds only the target addon. If you need to update an image, use the <code>-p</code> or <code>--pull</code> flag.</p>
+<p>The addon system lets you design and experiment with intricate services and their dependencies all wrapped in one fire-and-forget command.</p>
+<p><a id="_a_near_optimal_workflow"></a></p>
+<h2 id="a-near-optimal-workflow">A near optimal workflow</h2>
+<p>There are some really neat tricks you can pull off. This involves third party tooling, some are open-source some closed and commercial.</p>
+<p>A personal favorite is <a href="https://github.com/metalbear-co/mirrord">Mirrord</a>, it currently sits in the intersection of between opensource and commercial tiers.</p>
+<p>With a tool like this, easykube establishes a base-line for all team members, install your application(s) locally - then use tooling to avoid container rebuilds and time-consuming ci pipelines.</p>
+<p>The initial runs with a toolchain like this, are truly amazing.</p>
+
+</article>
+		</main>
+		
+		<aside class="toc">
+			<nav>
+				<span class="toc-title">On this page</span>
+				<nav id="TableOfContents">
+  <ul>
+    <li><a href="#basic-usage">Basic Usage</a></li>
+    <li><a href="#a-near-optimal-workflow">A near optimal workflow</a></li>
+  </ul>
+</nav>
+			</nav>
+		</aside>
+		
+	</div>
+	<footer class="footer">
+		<span>Easykube documentation</span>
+	</footer>
+</body>
+</html>

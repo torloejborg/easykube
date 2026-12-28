@@ -41,7 +41,7 @@ var HttpDoc = []DocumentedFunction{
 		Name: Http,
 		Description: "Performs an http request and returns a result object with onSuccess and onFail callbacks. " +
 			"onSuccess is invoked for 2xx responses, onFail for anything else or on transport errors",
-		Returns: "this",
+		Returns:    "this",
 		ReturnsDoc: "the result object with onSuccess(fn) and onFail(fn) callbacks, the response body is passed to the callback",
 		Params: []DocumentedParam{
 			{Name: "url", Type: "string", Optional: false, Description: "the url to request"},

@@ -1,0 +1,53 @@
+---
+title: "Utils API Reference"
+---
+
+## Methods / Properties
+
+<a id="newUUID"></a>
+
+### newUUID
+
+Generates a new UUID
+
+```javascript
+newUUID()
+```
+
+<a id="sparseCheckout"></a>
+
+### sparseCheckout
+
+Downloads a particular directory in a git repository
+
+```javascript
+sparseCheckout(repository, branch, directories, destination)
+```
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `repository` | string | the git repository |
+| `branch` | string | which branch to check out |
+| `directories` | `Array<string>` | which directories in the repository to check out sparsely |
+| `destination` | string | directory for checkout |
+
+<a id="checkout"></a>
+
+### checkout
+
+Downloads a particular directory in a git repository
+
+```javascript
+checkout(repository, branch, directories, destination)
+```
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `repository` | string | the git repository |
+| `branch` | string | which branch to check out |
+| `directories` | `Array<string>` | which directories in the repository to check out sparsely |
+| `destination` | string | directory for checkout |

@@ -1,0 +1,11 @@
+@startuml
+
+hide footbox
+Command->Easykube : boot
+Easykube->Docker : pull kind image
+Easykube->Docker : pull registry image
+Easykube->Kind: create cluster
+note right: Kind configuration dynamically\ncreated based on the entire set of addons
+Easykube->Docker: create local registry
+Easykube->Kubernetes: patch coredns
+@enduml

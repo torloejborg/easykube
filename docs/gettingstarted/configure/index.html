@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="A tool for learning kubernetes, run various stacks, develop complex applications locally">
+	<title>Configuration · Easykube Documentation</title>
+	<link rel="stylesheet" href="http://torloejborg.github.io/easykube/easykube/latest/css/style.css">
+	<link rel="icon" href="data:,">
+</head>
+<body>
+	<div class="layout">
+		<aside class="sidebar">
+			<a class="brand" href="http://torloejborg.github.io/easykube/easykube/latest/">
+				<span class="brand-name">Easykube</span>
+				<span class="brand-sub">documentation</span>
+			</a>
+			<nav class="menu">
+	<ul>
+		<li>
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/">Home</a>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/about/" class="group-title">About</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/rationale/">Why Easykube</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/faq/">FAQ</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group group-active">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/" class="group-title">Getting started</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/using/">Using Easykube</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/install/">Install</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/configure/">Configure</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/boot/">Boot</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/container_runtimes/">Container Runtimes</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/addons/">Addons explained</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/internals/">Internals</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/" class="group-title">Development</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/contributing/">Contributing</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/newfunctionality/">Adding new functionality</a>
+				</li>
+			</ul>
+		</li>
+		<li class="group">
+			<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/" class="group-title">JS Reference</a>
+			<ul>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/easykube/">Easykube API</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/postgres/">Postgres API</a>
+				</li>
+				<li>
+					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/utils/">Utils API</a>
+				</li>
+			</ul>
+		</li>
+	</ul>
+</nav>
+		</aside>
+		<main class="content">
+			<article class="page">
+	<h1>Configuration</h1>
+	<p><a id="configure"></a></p>
+<p>Prerequisite: ⬅️ <a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/install/#install-install">easykube installed</a></p>
+<p>You configure easykube with the 🖥 <code>config</code> command</p>
+<p><em>easykube config &ndash;help</em></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">editor is chosen via VISUAL or EDITOR environment variable
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Usage:
+</span></span><span class="line"><span class="cl">  easykube config [flags]
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Flags:
+</span></span><span class="line"><span class="cl">  -e, --edit           edit config file with editor
+</span></span><span class="line"><span class="cl">  -h, --help           help for config
+</span></span><span class="line"><span class="cl">  -u, --use-defaults   create a configuration with default values
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Global Flags:
+</span></span><span class="line"><span class="cl">      --config-dir string   override the config dir (default &#34;/home/jane/.config/easykube&#34;)
+</span></span><span class="line"><span class="cl">  -d, --dry-run             dry-run
+</span></span><span class="line"><span class="cl">  -v, --verbose             verbose output
+</span></span></code></pre></div><p>🖥 <code>easykube config</code> without any arguments will start an interactive session, where you are prompted for the addon-root and persistence directories.</p>
+<p>Create a default configuration with 🖥 <code>easykube config --use-defaults</code></p>
+<p>Next, try opening it with 🖥 <code>easykube config --edit</code>, the listing below should pop up in your editor.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="m">1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">easykube</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c"># location of addons dir</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">addon-root</span><span class="p">:</span><span class="w"> </span><span class="l">/home/user/addons &lt;1&gt;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c"># where local configuration is stored</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">config-dir</span><span class="p">:</span><span class="w"> </span><span class="l">/home/user/.config/easykube</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c"># if an absolute path is not given, persistence will be located in config-dir</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c"># this is used by kind to store persistent data, it will survive cluster deletion</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">persistence-dir</span><span class="p">:</span><span class="w"> </span><span class="l">/home/user/.config/easykube/persistence &lt;2&gt;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c"># Container Runtime docker or podman</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">container-runtime</span><span class="p">:</span><span class="w"> </span><span class="l">docker &lt;3&gt;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c"># use pull through caching on these container registries</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">mirror-registries</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">registry-url</span><span class="p">:</span><span class="w"> </span><span class="l">https://my-internal-registry.domain.name &lt;4&gt;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">username</span><span class="p">:</span><span class="w"> </span><span class="l">&lt;username&gt; &lt;5&gt;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">password</span><span class="p">:</span><span class="w"> </span><span class="l">&lt;password or access token&gt; &lt;6&gt;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">registry-url</span><span class="p">:</span><span class="w"> </span><span class="l">https://registry-1.docker.io</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">registry-url</span><span class="p">:</span><span class="w"> </span><span class="l">https://ghcr.io</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">registry-url</span><span class="p">:</span><span class="w"> </span><span class="l">https://quay.io</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">registry-url</span><span class="p">:</span><span class="w"> </span><span class="l">https://registry.k8s.io</span><span class="w">
+</span></span></span></code></pre></div><ol>
+<li>This is where you cloned an addon repository, use the default repo as an inspiration for your own stack</li>
+<li>This where were your application stores data, cached images also live here</li>
+<li>It&rsquo;s possible to run easykube on podman, refer to the container runtimes page for details</li>
+<li>registries defined here automatically provide configuration for the zot container registry.</li>
+<li>Username for your private registry</li>
+<li>Password / access token</li>
+</ol>
+<p>If you are in an organization with an internal registry, configure that and remove the defaults.</p>
+<p><a id="install-configuration"></a></p>
+<h2 id="addons">Addons</h2>
+<p>By itself, easykube is not very interesting — it cannot do anything without its companion addons. You will find addons <a href="https://github.com/torloejborg/easykube-addons">here</a>. Clone (or download) the repository to your local machine.</p>
+<blockquote>
+<p><strong>Note:</strong> The next sections assume the addon repository is placed in <code>/home/jane/code/easykube-addons</code> — adjust accordingly.</p>
+</blockquote>
+<p>When you have cloned an addon repository, proceed to configure easykube with 🖥 <code>easykube config --edit</code> - You might get an error complaining about the <code>VISUAL</code> environment variable not being set. Set it to something familiar; code, nano, vi, notepad.</p>
+<blockquote>
+<p><strong>Note:</strong> It&rsquo;s possible to override the default configuration directory&rsquo;s location with the global argument 🖥 <code>easykube --config-dir &lt;command&gt;</code> or set the environment variable <code>EASYKUBE_CONFIG_DIR</code></p>
+</blockquote>
+<h2 id="default-certificates">Default certificates</h2>
+<p>Easykube is configured to use a default SSL certificate. The <code>ingress</code> addon and the <code>zot-registry</code> container are wired to use this certificate.</p>
+<p>The certificate is self-signed and issued by &lsquo;UFST&rsquo; - to have a good out-of-the box experience, you can choose to trust the certificate found in <code>~/.config/easykube/localtest.me.ca.crt</code></p>
+<p>Install the certificate in your systems truststore</p>
+<p><strong>Using your own certificates</strong></p>
+<p>To make a self-signed certificate which you explicitly trust, you will have to make a custom distribution of Easykube.</p>
+<p>(fork the repository and change the certificates in <code>pkg/resources/data/cert</code>, also make sure the ingress addon will use your own certificate)</p>
+<p>Next: proceed to ➡️ <a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/boot/#boot">booting easykube</a></p>
+
+</article>
+		</main>
+		
+		<aside class="toc">
+			<nav>
+				<span class="toc-title">On this page</span>
+				<nav id="TableOfContents">
+  <ul>
+    <li><a href="#addons">Addons</a></li>
+    <li><a href="#default-certificates">Default certificates</a></li>
+  </ul>
+</nav>
+			</nav>
+		</aside>
+		
+	</div>
+	<footer class="footer">
+		<span>Easykube documentation</span>
+	</footer>
+</body>
+</html>
