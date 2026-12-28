@@ -88,15 +88,15 @@ A lot is happening here, so let's break it down:
 
 4. Easykube's public addon repository includes a Postgres database server. This instructs Postgres to create a database named temporal (if it doesn't already exist). Utility functions related to Postgres live in the file 2-postgres.js.
 
-5. A map of images defines a source and destination. 👁 [preload](/js_reference/easykube/#preload)
+5. A map of images defines a source and destination. 👁 [preload](../js_reference/easykube/#preload)
 
-6. Images are fetched from the internet, re-tagged, and pushed to the local Docker registry. Easykube will not pull images if they already exist in the registry, saving time (at the expense of disk usage). Local deployments refer to images stored in the registry. 👁 [preload](/js_reference/easykube/#preload)
+6. Images are fetched from the internet, re-tagged, and pushed to the local Docker registry. Easykube will not pull images if they already exist in the registry, saving time (at the expense of disk usage). Local deployments refer to images stored in the registry. 👁 [preload](../js_reference/easykube/#preload)
 
-7. Invoking kustomize renders the manifests to a file named .out.yaml and applies them using kubectl. 👁 [kustomize](/js_reference/easykube/#kustomize)
+7. Invoking kustomize renders the manifests to a file named .out.yaml and applies them using kubectl. 👁 [kustomize](../js_reference/easykube/#kustomize)
 
-8. waitForDeployment halts execution until the specified deployment becomes ready (with a 30-second timeout). This is useful in local scenarios where we may need to wait for a database to finish initializing. Real workloads should use better readiness strategies. 👁 [waitForDeployment](/js_reference/easykube/#waitForDeployment)
+8. waitForDeployment halts execution until the specified deployment becomes ready (with a 30-second timeout). This is useful in local scenarios where we may need to wait for a database to finish initializing. Real workloads should use better readiness strategies. 👁 [waitForDeployment](../js_reference/easykube/#waitForDeployment)
 
-9. Running arbitrary commands inside a container is a useful feature. In this example, the Temporal deployment requires namespace-a and namespace-b to exist. This mechanism can be used to load test data into a database, create a token inside a container and store it as a Kubernetes secret, and much more. 👁 [runCommand](/js_reference/easykube/#runCommand)
+9. Running arbitrary commands inside a container is a useful feature. In this example, the Temporal deployment requires namespace-a and namespace-b to exist. This mechanism can be used to load test data into a database, create a token inside a container and store it as a Kubernetes secret, and much more. 👁 [runCommand](../js_reference/easykube/#runCommand)
 
 <a id="addons-limitations"></a>
 
@@ -132,13 +132,13 @@ Sync is disabled by default, because ZOT can be agressive about it's sync policy
 
 ### Preload
 
-The [easykube.preload(..)](/js_reference/easykube/#preload) function is the default mode of getting images from the outside world into the local registry. It first pulls a source image, re-tags it before pushing to the local registry.
+The [easykube.preload(..)](../js_reference/easykube/#preload) function is the default mode of getting images from the outside world into the local registry. It first pulls a source image, re-tags it before pushing to the local registry.
 
 If the images are not needed on your host machine (in the docker image cache `docker images -a`, then use the skopeo method described below)
 
 ### Skopeo
 
-To load images directly local registry use [easykube.skopeoPreload(..)](/js_reference/easykube/#skopeoPreload) - This requires the skoepo tool to be installed.
+To load images directly local registry use [easykube.skopeoPreload(..)](../js_reference/easykube/#skopeoPreload) - This requires the skoepo tool to be installed.
 
 ## What happens during addon installation
 
@@ -146,4 +146,4 @@ The installation process of an addon is outlined in the diagram below. You tell 
 
 *outline of adding an addon*
 
-![Outline of adding an addon](/images/addon-installation.svg)
+![Outline of adding an addon](../images/addon-installation.svg)

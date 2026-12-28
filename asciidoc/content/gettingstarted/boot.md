@@ -4,7 +4,7 @@ title: "Boot"
 
 <a id="boot"></a>
 
-Prerequisite: ⬅️ [easykube configured](/gettingstarted/configure/#configure)
+Prerequisite: ⬅️ [easykube configured](../configure/#configure)
 
 Now you're ready to boot easykube
 
@@ -63,7 +63,7 @@ The cluster creation report tells us how each addon influenced the kind configur
 
 *booting a new easykube cluster*
 
-![Booting a new easykube cluster](/images/boot.svg)
+![Booting a new easykube cluster](../../images/boot.svg)
 
 ## Reloading configuration changes
 
@@ -95,5 +95,5 @@ export KUBECONFIG=/homedir/.kube/config:/homedir/.kube/easykube
 
 Next steps:
 
-* Discover ➡️ [how to use addons](/addons/)
-* Read about ➡️ [the internals of easykube](/gettingstarted/internals/)
+* Discover ➡️ [how to use addons](../../addons/)
+* Read about ➡️ [the internals of easykube](../internals/)

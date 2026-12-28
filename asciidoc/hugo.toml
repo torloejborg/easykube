@@ -1,10 +1,11 @@
-baseURL = "http://torloejborg.github.io/easykube/easykube/latest/"
+baseURL = "/"
 title = "Easykube Documentation"
 timeZone = "Europe/Stockholm"
 
-# root-relative links (/gettingstarted/install/) are prefixed with the baseURL
-# at render time, keeping the markdown sources portable
-canonifyURLs = true
+# relative urls throughout - the site is served from a subpath on github pages
+# (docs/ at torloejborg.github.io/easykube/) and relative links keep it working
+# under any base path, locally and on file://
+relativeURLs = true
 
 theme = "easykube"
 

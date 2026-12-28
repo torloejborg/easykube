@@ -6,11 +6,11 @@ Easykube started out as a collection of Gradle build scripts. The primary use ca
 
 Later, easykube was reimplemented in Go. And currently enables teams of developers to reason about complex microservice based applications, encouraging local experimentation.
 
-If you want to know why easykube exists and what it's all about, read the [rationale](/about/rationale/) page.
+If you want to know why easykube exists and what it's all about, read the [rationale](about/rationale/) page.
 
-Next, visit the [installation](/gettingstarted/install/) page.
+Next, visit the [installation](gettingstarted/install/) page.
 
-Also, you should familiarize yourself with the concepts of [addons](/addons/).
+Also, you should familiarize yourself with the concepts of [addons](addons/).
 
 ## Icons and their meaning
 

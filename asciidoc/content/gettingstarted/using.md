@@ -4,7 +4,7 @@ title: "Using Easykube"
 
 **Prerequisites**
 
-You have [installed](/gettingstarted/install/), [configured](/gettingstarted/configure/), and [booted](/gettingstarted/boot/) easykube
+You have [installed](../install/), [configured](../configure/), and [booted](../boot/) easykube
 
 ## Basic Usage
 

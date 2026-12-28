@@ -13,7 +13,7 @@ A Nix flake provides three shell variants:
 
 ## Default
 
-First, make sure you have Nix installed; this is described [here](/gettingstarted/install/#install-nix).
+First, make sure you have Nix installed; this is described [here](../../gettingstarted/install/#install-nix).
 
 Then clone the repository. The default shell will set everything up and compile easykube. However, this can get tedious during development, so it is recommended to use the **light** variant instead.
 

@@ -24,4 +24,4 @@ Some workloads simply take longer to become ready, if you are using a machine wi
 
 **Easykube claims it's booted, but I can only interact it with using the easykube cli tool**
 
-Check that your [KUBECONFIG environment variable is set correctly](/gettingstarted/boot/#interact-with-easykube)
+Check that your [KUBECONFIG environment variable is set correctly](../../gettingstarted/boot/#interact-with-easykube)

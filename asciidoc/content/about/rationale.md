@@ -62,4 +62,4 @@ However, once you are familiar with installing addons and juggling kubernetes ma
 
 Containerized applications have the disadvantage that containers (in many ecosystems) must be rebuilt and re-started / redeployed for every change made - when a CI pipeline is involved, this becomes especially troublesome.
 
-Read about a near optimal workflow [here](/gettingstarted/using/#_a_near_optimal_workflow).
+Read about a near optimal workflow [here](../../gettingstarted/using/#_a_near_optimal_workflow).

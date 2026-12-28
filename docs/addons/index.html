@@ -5,80 +5,80 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description" content="A tool for learning kubernetes, run various stacks, develop complex applications locally">
 	<title>Addons · Easykube Documentation</title>
-	<link rel="stylesheet" href="http://torloejborg.github.io/easykube/easykube/latest/css/style.css">
+	<link rel="stylesheet" href="../css/style.css">
 	<link rel="icon" href="data:,">
 </head>
 <body>
 	<div class="layout">
 		<aside class="sidebar">
-			<a class="brand" href="http://torloejborg.github.io/easykube/easykube/latest/">
+			<a class="brand" href="../">
 				<span class="brand-name">Easykube</span>
 				<span class="brand-sub">documentation</span>
 			</a>
 			<nav class="menu">
 	<ul>
 		<li>
-			<a href="http://torloejborg.github.io/easykube/easykube/latest/">Home</a>
+			<a href="../">Home</a>
 		</li>
 		<li class="group">
-			<a href="http://torloejborg.github.io/easykube/easykube/latest/about/" class="group-title">About</a>
+			<a href="../about/" class="group-title">About</a>
 			<ul>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/rationale/">Why Easykube</a>
+					<a href="../about/rationale/">Why Easykube</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/faq/">FAQ</a>
+					<a href="../about/faq/">FAQ</a>
 				</li>
 			</ul>
 		</li>
 		<li class="group group-active">
-			<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/" class="group-title">Getting started</a>
+			<a href="../gettingstarted/" class="group-title">Getting started</a>
 			<ul>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/using/">Using Easykube</a>
+					<a href="../gettingstarted/using/">Using Easykube</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/install/">Install</a>
+					<a href="../gettingstarted/install/">Install</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/configure/">Configure</a>
+					<a href="../gettingstarted/configure/">Configure</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/boot/">Boot</a>
+					<a href="../gettingstarted/boot/">Boot</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/container_runtimes/">Container Runtimes</a>
+					<a href="../gettingstarted/container_runtimes/">Container Runtimes</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/addons/">Addons explained</a>
+					<a href="../addons/">Addons explained</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/internals/">Internals</a>
+					<a href="../gettingstarted/internals/">Internals</a>
 				</li>
 			</ul>
 		</li>
 		<li class="group">
-			<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/" class="group-title">Development</a>
+			<a href="../developing/" class="group-title">Development</a>
 			<ul>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/contributing/">Contributing</a>
+					<a href="../developing/contributing/">Contributing</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/newfunctionality/">Adding new functionality</a>
+					<a href="../developing/newfunctionality/">Adding new functionality</a>
 				</li>
 			</ul>
 		</li>
 		<li class="group">
-			<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/" class="group-title">JS Reference</a>
+			<a href="../js_reference/" class="group-title">JS Reference</a>
 			<ul>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/easykube/">Easykube API</a>
+					<a href="../js_reference/easykube/">Easykube API</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/postgres/">Postgres API</a>
+					<a href="../js_reference/postgres/">Postgres API</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/utils/">Utils API</a>
+					<a href="../js_reference/utils/">Utils API</a>
 				</li>
 			</ul>
 		</li>
@@ -120,10 +120,10 @@
 <p>Let&rsquo;s examine an addon in detail. We&rsquo;ll look at the Temporal addon, as it uses some non-trivial features. Below is its listing:</p>
 <p><em>Temporal addon</em></p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kd">let</span> <span class="nx">configuration</span> <span class="o">=</span> <span class="p">{</span> <span class="c1">//&lt;1&gt;
-</span></span></span><span class="line"><span class="cl">    <span class="nx">description</span><span class="o">:</span> <span class="s2">&#34;An opensource workflow engine&#34;</span><span class="p">,</span> <span class="c1">//&lt;2&gt;
-</span></span></span><span class="line"><span class="cl">    <span class="nx">dependsOn</span> <span class="o">:</span> <span class="p">[</span> <span class="s2">&#34;postgres&#34;</span><span class="p">,</span> <span class="s2">&#34;ingress&#34;</span> <span class="p">],</span>
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="nx">description</span><span class="o">:</span> <span class="s2">&#34;An opensource workflow engine&#34;</span><span class="p">,</span> <span class="c1">//&lt;2&gt;
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="nx">dependsOn</span> <span class="o">:</span> <span class="p">[</span> <span class="s2">&#34;postgres&#34;</span><span class="p">,</span> <span class="s2">&#34;ingress&#34;</span> <span class="p">],</span>
 </span></span><span class="line"><span class="cl">    <span class="nx">extraPorts</span> <span class="o">:</span> <span class="p">[</span> <span class="c1">//&lt;3&gt;
-</span></span></span><span class="line"><span class="cl">    <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="p">{</span>
 </span></span><span class="line"><span class="cl">        <span class="nx">hostPort</span> <span class="o">:</span> <span class="mi">7233</span><span class="p">,</span>
 </span></span><span class="line"><span class="cl">        <span class="nx">nodePort</span> <span class="o">:</span> <span class="mi">30950</span><span class="p">,</span>
 </span></span><span class="line"><span class="cl">        <span class="nx">protocol</span> <span class="o">:</span> <span class="s2">&#34;TCP&#34;</span>
@@ -134,19 +134,19 @@
 </span></span><span class="line"><span class="cl"><span class="kd">let</span> <span class="nx">namespace</span> <span class="o">=</span> <span class="s2">&#34;default&#34;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="nx">postgres</span><span class="p">.</span><span class="nx">create</span><span class="p">(</span><span class="s2">&#34;temporal&#34;</span><span class="p">)</span> <span class="c1">//&lt;4&gt;
-</span></span></span><span class="line"><span class="cl">
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span>
 </span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">images</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Map</span><span class="p">([</span> <span class="c1">//&lt;5&gt;
-</span></span></span><span class="line"><span class="cl"><span class="p">[</span><span class="s2">&#34;temporalio/auto-setup:1.22.1.0&#34;</span><span class="p">,</span> <span class="s2">&#34;registry.localtest.me:5001/temporalio/auto-setup:1.22.1.0&#34;</span><span class="p">],</span>
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="p">[</span><span class="s2">&#34;temporalio/auto-setup:1.22.1.0&#34;</span><span class="p">,</span> <span class="s2">&#34;registry.localtest.me:5001/temporalio/auto-setup:1.22.1.0&#34;</span><span class="p">],</span>
 </span></span><span class="line"><span class="cl"><span class="p">[</span><span class="s2">&#34;temporalio/ui:2.19.0&#34;</span><span class="p">,</span> <span class="s2">&#34;registry.localtest.me:5001/temporalio/ui:2.19.0&#34;</span><span class="p">]</span>
 </span></span><span class="line"><span class="cl"><span class="p">])</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="nx">easykube</span>
 </span></span><span class="line"><span class="cl"><span class="p">.</span><span class="nx">preload</span><span class="p">(</span><span class="nx">images</span><span class="p">)</span> <span class="c1">//&lt;6&gt;
-</span></span></span><span class="line"><span class="cl"><span class="p">.</span><span class="nx">kustomize</span><span class="p">()</span> <span class="c1">//&lt;7&gt;
-</span></span></span><span class="line"><span class="cl"><span class="p">.</span><span class="nx">waitForDeployment</span><span class="p">(</span><span class="nx">deployment</span><span class="p">,</span> <span class="nx">namespace</span><span class="p">)</span> <span class="c1">//&lt;8&gt;
-</span></span></span><span class="line"><span class="cl">
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="p">.</span><span class="nx">kustomize</span><span class="p">()</span> <span class="c1">//&lt;7&gt;
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="p">.</span><span class="nx">waitForDeployment</span><span class="p">(</span><span class="nx">deployment</span><span class="p">,</span> <span class="nx">namespace</span><span class="p">)</span> <span class="c1">//&lt;8&gt;
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span>
 </span></span><span class="line"><span class="cl"><span class="nx">easykube</span><span class="p">.</span><span class="nx">runCommand</span><span class="p">(</span><span class="nx">deployment</span><span class="p">,</span> <span class="nx">namespace</span><span class="p">,</span> <span class="s2">&#34;tctl&#34;</span><span class="p">,</span> <span class="p">[</span><span class="s2">&#34;--ns&#34;</span><span class="p">,</span> <span class="s2">&#34;namespace-a&#34;</span><span class="p">,</span> <span class="s2">&#34;n&#34;</span><span class="p">,</span> <span class="s2">&#34;re&#34;</span><span class="p">])</span> <span class="c1">//&lt;9&gt;
-</span></span></span><span class="line"><span class="cl"><span class="p">.</span><span class="nx">onSuccess</span><span class="p">((</span><span class="nx">r</span><span class="p">)=&gt;{</span><span class="nx">console</span><span class="p">.</span><span class="nx">info</span><span class="p">(</span><span class="nx">r</span><span class="p">)})</span>
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="p">.</span><span class="nx">onSuccess</span><span class="p">((</span><span class="nx">r</span><span class="p">)=&gt;{</span><span class="nx">console</span><span class="p">.</span><span class="nx">info</span><span class="p">(</span><span class="nx">r</span><span class="p">)})</span>
 </span></span><span class="line"><span class="cl"><span class="p">.</span><span class="nx">onFail</span><span class="p">((</span><span class="nx">e</span><span class="p">)=&gt;{</span><span class="nx">console</span><span class="p">.</span><span class="nx">warn</span><span class="p">(</span><span class="nx">e</span><span class="p">)})</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="nx">easykube</span><span class="p">.</span><span class="nx">runCommand</span><span class="p">(</span><span class="nx">deployment</span><span class="p">,</span> <span class="nx">namespace</span><span class="p">,</span> <span class="s2">&#34;tctl&#34;</span><span class="p">,</span> <span class="p">[</span><span class="s2">&#34;--ns&#34;</span><span class="p">,</span> <span class="s2">&#34;namespace-b&#34;</span><span class="p">,</span> <span class="s2">&#34;n&#34;</span><span class="p">,</span> <span class="s2">&#34;re&#34;</span><span class="p">])</span>
@@ -167,19 +167,19 @@
 <p>Easykube&rsquo;s public addon repository includes a Postgres database server. This instructs Postgres to create a database named temporal (if it doesn&rsquo;t already exist). Utility functions related to Postgres live in the file 2-postgres.js.</p>
 </li>
 <li>
-<p>A map of images defines a source and destination. 👁 <a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/easykube/#preload">preload</a></p>
+<p>A map of images defines a source and destination. 👁 <a href="../js_reference/easykube/#preload">preload</a></p>
 </li>
 <li>
-<p>Images are fetched from the internet, re-tagged, and pushed to the local Docker registry. Easykube will not pull images if they already exist in the registry, saving time (at the expense of disk usage). Local deployments refer to images stored in the registry. 👁 <a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/easykube/#preload">preload</a></p>
+<p>Images are fetched from the internet, re-tagged, and pushed to the local Docker registry. Easykube will not pull images if they already exist in the registry, saving time (at the expense of disk usage). Local deployments refer to images stored in the registry. 👁 <a href="../js_reference/easykube/#preload">preload</a></p>
 </li>
 <li>
-<p>Invoking kustomize renders the manifests to a file named .out.yaml and applies them using kubectl. 👁 <a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/easykube/#kustomize">kustomize</a></p>
+<p>Invoking kustomize renders the manifests to a file named .out.yaml and applies them using kubectl. 👁 <a href="../js_reference/easykube/#kustomize">kustomize</a></p>
 </li>
 <li>
-<p>waitForDeployment halts execution until the specified deployment becomes ready (with a 30-second timeout). This is useful in local scenarios where we may need to wait for a database to finish initializing. Real workloads should use better readiness strategies. 👁 <a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/easykube/#waitForDeployment">waitForDeployment</a></p>
+<p>waitForDeployment halts execution until the specified deployment becomes ready (with a 30-second timeout). This is useful in local scenarios where we may need to wait for a database to finish initializing. Real workloads should use better readiness strategies. 👁 <a href="../js_reference/easykube/#waitForDeployment">waitForDeployment</a></p>
 </li>
 <li>
-<p>Running arbitrary commands inside a container is a useful feature. In this example, the Temporal deployment requires namespace-a and namespace-b to exist. This mechanism can be used to load test data into a database, create a token inside a container and store it as a Kubernetes secret, and much more. 👁 <a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/easykube/#runCommand">runCommand</a></p>
+<p>Running arbitrary commands inside a container is a useful feature. In this example, the Temporal deployment requires namespace-a and namespace-b to exist. This mechanism can be used to load test data into a database, create a token inside a container and store it as a Kubernetes secret, and much more. 👁 <a href="../js_reference/easykube/#runCommand">runCommand</a></p>
 </li>
 </ol>
 <p><a id="addons-limitations"></a></p>
@@ -199,14 +199,14 @@
 <p>Apply kubernetes YAML and don&rsquo;t bother with image names and repositories at all. By default, this will not work because it requires the &ldquo;sync&rdquo; feature in the ZOT registry-config to be enabled.</p>
 <p>Sync is disabled by default, because ZOT can be agressive about it&rsquo;s sync policy and especially docker.io might hit you with a rate-limit, however with internal private registries, this feature can be enabled.</p>
 <h3 id="preload">Preload</h3>
-<p>The <a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/easykube/#preload">easykube.preload(..)</a> function is the default mode of getting images from the outside world into the local registry. It first pulls a source image, re-tags it before pushing to the local registry.</p>
+<p>The <a href="../js_reference/easykube/#preload">easykube.preload(..)</a> function is the default mode of getting images from the outside world into the local registry. It first pulls a source image, re-tags it before pushing to the local registry.</p>
 <p>If the images are not needed on your host machine (in the docker image cache <code>docker images -a</code>, then use the skopeo method described below)</p>
 <h3 id="skopeo">Skopeo</h3>
-<p>To load images directly local registry use <a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/easykube/#skopeoPreload">easykube.skopeoPreload(..)</a> - This requires the skoepo tool to be installed.</p>
+<p>To load images directly local registry use <a href="../js_reference/easykube/#skopeoPreload">easykube.skopeoPreload(..)</a> - This requires the skoepo tool to be installed.</p>
 <h2 id="what-happens-during-addon-installation">What happens during addon installation</h2>
 <p>The installation process of an addon is outlined in the diagram below. You tell easykube what to do, and it will orchestrate various tooling for you.</p>
 <p><em>outline of adding an addon</em></p>
-<p><img src="http://torloejborg.github.io/easykube/easykube/latest/images/addon-installation.svg" alt="Outline of adding an addon"></p>
+<p><img src="../images/addon-installation.svg" alt="Outline of adding an addon"></p>
 
 </article>
 		</main>

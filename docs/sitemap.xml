@@ -2,42 +2,42 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>http://torloejborg.github.io/easykube/easykube/latest/js_reference/easykube/</loc>
+    <loc>/js_reference/easykube/</loc>
   </url><url>
-    <loc>http://torloejborg.github.io/easykube/easykube/latest/about/</loc>
+    <loc>/about/</loc>
   </url><url>
-    <loc>http://torloejborg.github.io/easykube/easykube/latest/developing/newfunctionality/</loc>
+    <loc>/developing/newfunctionality/</loc>
   </url><url>
-    <loc>http://torloejborg.github.io/easykube/easykube/latest/addons/</loc>
+    <loc>/addons/</loc>
   </url><url>
-    <loc>http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/boot/</loc>
+    <loc>/gettingstarted/boot/</loc>
   </url><url>
-    <loc>http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/configure/</loc>
+    <loc>/gettingstarted/configure/</loc>
   </url><url>
-    <loc>http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/container_runtimes/</loc>
+    <loc>/gettingstarted/container_runtimes/</loc>
   </url><url>
-    <loc>http://torloejborg.github.io/easykube/easykube/latest/developing/contributing/</loc>
+    <loc>/developing/contributing/</loc>
   </url><url>
-    <loc>http://torloejborg.github.io/easykube/easykube/latest/developing/</loc>
+    <loc>/developing/</loc>
   </url><url>
-    <loc>http://torloejborg.github.io/easykube/easykube/latest/</loc>
+    <loc>/</loc>
   </url><url>
-    <loc>http://torloejborg.github.io/easykube/easykube/latest/about/faq/</loc>
+    <loc>/about/faq/</loc>
   </url><url>
-    <loc>http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/</loc>
+    <loc>/gettingstarted/</loc>
   </url><url>
-    <loc>http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/install/</loc>
+    <loc>/gettingstarted/install/</loc>
   </url><url>
-    <loc>http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/internals/</loc>
+    <loc>/gettingstarted/internals/</loc>
   </url><url>
-    <loc>http://torloejborg.github.io/easykube/easykube/latest/js_reference/</loc>
+    <loc>/js_reference/</loc>
   </url><url>
-    <loc>http://torloejborg.github.io/easykube/easykube/latest/js_reference/postgres/</loc>
+    <loc>/js_reference/postgres/</loc>
   </url><url>
-    <loc>http://torloejborg.github.io/easykube/easykube/latest/about/rationale/</loc>
+    <loc>/about/rationale/</loc>
   </url><url>
-    <loc>http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/using/</loc>
+    <loc>/gettingstarted/using/</loc>
   </url><url>
-    <loc>http://torloejborg.github.io/easykube/easykube/latest/js_reference/utils/</loc>
+    <loc>/js_reference/utils/</loc>
   </url>
 </urlset>

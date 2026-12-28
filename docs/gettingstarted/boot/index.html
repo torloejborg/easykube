@@ -5,80 +5,80 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description" content="A tool for learning kubernetes, run various stacks, develop complex applications locally">
 	<title>Boot · Easykube Documentation</title>
-	<link rel="stylesheet" href="http://torloejborg.github.io/easykube/easykube/latest/css/style.css">
+	<link rel="stylesheet" href="../../css/style.css">
 	<link rel="icon" href="data:,">
 </head>
 <body>
 	<div class="layout">
 		<aside class="sidebar">
-			<a class="brand" href="http://torloejborg.github.io/easykube/easykube/latest/">
+			<a class="brand" href="../../">
 				<span class="brand-name">Easykube</span>
 				<span class="brand-sub">documentation</span>
 			</a>
 			<nav class="menu">
 	<ul>
 		<li>
-			<a href="http://torloejborg.github.io/easykube/easykube/latest/">Home</a>
+			<a href="../../">Home</a>
 		</li>
 		<li class="group">
-			<a href="http://torloejborg.github.io/easykube/easykube/latest/about/" class="group-title">About</a>
+			<a href="../../about/" class="group-title">About</a>
 			<ul>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/rationale/">Why Easykube</a>
+					<a href="../../about/rationale/">Why Easykube</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/faq/">FAQ</a>
+					<a href="../../about/faq/">FAQ</a>
 				</li>
 			</ul>
 		</li>
 		<li class="group group-active">
-			<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/" class="group-title">Getting started</a>
+			<a href="../../gettingstarted/" class="group-title">Getting started</a>
 			<ul>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/using/">Using Easykube</a>
+					<a href="../../gettingstarted/using/">Using Easykube</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/install/">Install</a>
+					<a href="../../gettingstarted/install/">Install</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/configure/">Configure</a>
+					<a href="../../gettingstarted/configure/">Configure</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/boot/">Boot</a>
+					<a href="../../gettingstarted/boot/">Boot</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/container_runtimes/">Container Runtimes</a>
+					<a href="../../gettingstarted/container_runtimes/">Container Runtimes</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/addons/">Addons explained</a>
+					<a href="../../addons/">Addons explained</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/internals/">Internals</a>
+					<a href="../../gettingstarted/internals/">Internals</a>
 				</li>
 			</ul>
 		</li>
 		<li class="group">
-			<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/" class="group-title">Development</a>
+			<a href="../../developing/" class="group-title">Development</a>
 			<ul>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/contributing/">Contributing</a>
+					<a href="../../developing/contributing/">Contributing</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/newfunctionality/">Adding new functionality</a>
+					<a href="../../developing/newfunctionality/">Adding new functionality</a>
 				</li>
 			</ul>
 		</li>
 		<li class="group">
-			<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/" class="group-title">JS Reference</a>
+			<a href="../../js_reference/" class="group-title">JS Reference</a>
 			<ul>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/easykube/">Easykube API</a>
+					<a href="../../js_reference/easykube/">Easykube API</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/postgres/">Postgres API</a>
+					<a href="../../js_reference/postgres/">Postgres API</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/utils/">Utils API</a>
+					<a href="../../js_reference/utils/">Utils API</a>
 				</li>
 			</ul>
 		</li>
@@ -89,7 +89,7 @@
 			<article class="page">
 	<h1>Boot</h1>
 	<p><a id="boot"></a></p>
-<p>Prerequisite: ⬅️ <a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/configure/#configure">easykube configured</a></p>
+<p>Prerequisite: ⬅️ <a href="../configure/#configure">easykube configured</a></p>
 <p>Now you&rsquo;re ready to boot easykube</p>
 <p>🖥 <code>$ easykube boot</code> is the main command for operating easykube, try it out. You should see the following output</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">✔ ensure container runtime
@@ -139,7 +139,7 @@
 </span></span></code></pre></div><p>Some of the lines with beginning with ✔ might be greyed out, this is because we try to keep each step in the booting process idempotent.</p>
 <p>The cluster creation report tells us how each addon influenced the kind configuration. You can inspect the kind config by viewing the file <code>~/.config/easykube/easykube-cluster.yaml</code></p>
 <p><em>booting a new easykube cluster</em></p>
-<p><img src="http://torloejborg.github.io/easykube/easykube/latest/images/boot.svg" alt="Booting a new easykube cluster"></p>
+<p><img src="../../images/boot.svg" alt="Booting a new easykube cluster"></p>
 <h2 id="reloading-configuration-changes">Reloading configuration changes</h2>
 <p>There are some limitations on what can be reloaded, for instance, if you create an addon that expose a new port or defines storage, you will need to destroy and re-create the cluster (because docker containers are immutable)</p>
 <p>However, mirror registries can be configured at will. Simply add a new registry to the main configuration file <code>~/.config/easykube/config.yaml</code> and re-issue 🖥 <code>easykube boot</code> then you should see green lines like.</p>
@@ -155,8 +155,8 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl"><span class="nb">export</span> <span class="nv">KUBECONFIG</span><span class="o">=</span>/homedir/.kube/config:/homedir/.kube/easykube
 </span></span></code></pre></div><p>Next steps:</p>
 <ul>
-<li>Discover ➡️ <a href="http://torloejborg.github.io/easykube/easykube/latest/addons/">how to use addons</a></li>
-<li>Read about ➡️ <a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/internals/">the internals of easykube</a></li>
+<li>Discover ➡️ <a href="../../addons/">how to use addons</a></li>
+<li>Read about ➡️ <a href="../internals/">the internals of easykube</a></li>
 </ul>
 
 </article>

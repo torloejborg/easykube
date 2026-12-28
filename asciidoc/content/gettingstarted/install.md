@@ -87,4 +87,4 @@ Inspecting binary dependencies
 
 If the checks for the dependent binaries passed. Proceed to configuration. If you get a warning about version mismatches for binaries, rectify, or try your luck.
 
-Next: proceed to ➡️ [configure easykube](/gettingstarted/configure/#configure)
+Next: proceed to ➡️ [configure easykube](../configure/#configure)

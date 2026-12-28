@@ -5,80 +5,80 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description" content="A tool for learning kubernetes, run various stacks, develop complex applications locally">
 	<title>Using Easykube · Easykube Documentation</title>
-	<link rel="stylesheet" href="http://torloejborg.github.io/easykube/easykube/latest/css/style.css">
+	<link rel="stylesheet" href="../../css/style.css">
 	<link rel="icon" href="data:,">
 </head>
 <body>
 	<div class="layout">
 		<aside class="sidebar">
-			<a class="brand" href="http://torloejborg.github.io/easykube/easykube/latest/">
+			<a class="brand" href="../../">
 				<span class="brand-name">Easykube</span>
 				<span class="brand-sub">documentation</span>
 			</a>
 			<nav class="menu">
 	<ul>
 		<li>
-			<a href="http://torloejborg.github.io/easykube/easykube/latest/">Home</a>
+			<a href="../../">Home</a>
 		</li>
 		<li class="group">
-			<a href="http://torloejborg.github.io/easykube/easykube/latest/about/" class="group-title">About</a>
+			<a href="../../about/" class="group-title">About</a>
 			<ul>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/rationale/">Why Easykube</a>
+					<a href="../../about/rationale/">Why Easykube</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/faq/">FAQ</a>
+					<a href="../../about/faq/">FAQ</a>
 				</li>
 			</ul>
 		</li>
 		<li class="group group-active">
-			<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/" class="group-title">Getting started</a>
+			<a href="../../gettingstarted/" class="group-title">Getting started</a>
 			<ul>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/using/">Using Easykube</a>
+					<a href="../../gettingstarted/using/">Using Easykube</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/install/">Install</a>
+					<a href="../../gettingstarted/install/">Install</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/configure/">Configure</a>
+					<a href="../../gettingstarted/configure/">Configure</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/boot/">Boot</a>
+					<a href="../../gettingstarted/boot/">Boot</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/container_runtimes/">Container Runtimes</a>
+					<a href="../../gettingstarted/container_runtimes/">Container Runtimes</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/addons/">Addons explained</a>
+					<a href="../../addons/">Addons explained</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/internals/">Internals</a>
+					<a href="../../gettingstarted/internals/">Internals</a>
 				</li>
 			</ul>
 		</li>
 		<li class="group">
-			<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/" class="group-title">Development</a>
+			<a href="../../developing/" class="group-title">Development</a>
 			<ul>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/contributing/">Contributing</a>
+					<a href="../../developing/contributing/">Contributing</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/newfunctionality/">Adding new functionality</a>
+					<a href="../../developing/newfunctionality/">Adding new functionality</a>
 				</li>
 			</ul>
 		</li>
 		<li class="group">
-			<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/" class="group-title">JS Reference</a>
+			<a href="../../js_reference/" class="group-title">JS Reference</a>
 			<ul>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/easykube/">Easykube API</a>
+					<a href="../../js_reference/easykube/">Easykube API</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/postgres/">Postgres API</a>
+					<a href="../../js_reference/postgres/">Postgres API</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/utils/">Utils API</a>
+					<a href="../../js_reference/utils/">Utils API</a>
 				</li>
 			</ul>
 		</li>
@@ -89,7 +89,7 @@
 			<article class="page">
 	<h1>Using Easykube</h1>
 	<p><strong>Prerequisites</strong></p>
-<p>You have <a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/install/">installed</a>, <a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/configure/">configured</a>, and <a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/boot/">booted</a> easykube</p>
+<p>You have <a href="../install/">installed</a>, <a href="../configure/">configured</a>, and <a href="../boot/">booted</a> easykube</p>
 <h2 id="basic-usage">Basic Usage</h2>
 <p>To discover available addons, use 🖥 <code>easykube list</code> this tells you what can be installed, and what has previously been installed.</p>
 <p>🖥 <code>easykube add &lt;addon&gt;</code> install that addon including its dependencies</p>

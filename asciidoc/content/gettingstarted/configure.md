@@ -4,7 +4,7 @@ title: "Configuration"
 
 <a id="configure"></a>
 
-Prerequisite: ⬅️ [easykube installed](/gettingstarted/install/#install-install)
+Prerequisite: ⬅️ [easykube installed](../install/#install-install)
 
 You configure easykube with the 🖥 `config` command
 
@@ -95,4 +95,4 @@ To make a self-signed certificate which you explicitly trust, you will have to m
 
 (fork the repository and change the certificates in `pkg/resources/data/cert`, also make sure the ingress addon will use your own certificate)
 
-Next: proceed to ➡️ [booting easykube](/gettingstarted/boot/#boot)
+Next: proceed to ➡️ [booting easykube](../boot/#boot)

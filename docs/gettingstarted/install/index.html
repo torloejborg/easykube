@@ -5,80 +5,80 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description" content="A tool for learning kubernetes, run various stacks, develop complex applications locally">
 	<title>Install · Easykube Documentation</title>
-	<link rel="stylesheet" href="http://torloejborg.github.io/easykube/easykube/latest/css/style.css">
+	<link rel="stylesheet" href="../../css/style.css">
 	<link rel="icon" href="data:,">
 </head>
 <body>
 	<div class="layout">
 		<aside class="sidebar">
-			<a class="brand" href="http://torloejborg.github.io/easykube/easykube/latest/">
+			<a class="brand" href="../../">
 				<span class="brand-name">Easykube</span>
 				<span class="brand-sub">documentation</span>
 			</a>
 			<nav class="menu">
 	<ul>
 		<li>
-			<a href="http://torloejborg.github.io/easykube/easykube/latest/">Home</a>
+			<a href="../../">Home</a>
 		</li>
 		<li class="group">
-			<a href="http://torloejborg.github.io/easykube/easykube/latest/about/" class="group-title">About</a>
+			<a href="../../about/" class="group-title">About</a>
 			<ul>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/rationale/">Why Easykube</a>
+					<a href="../../about/rationale/">Why Easykube</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/about/faq/">FAQ</a>
+					<a href="../../about/faq/">FAQ</a>
 				</li>
 			</ul>
 		</li>
 		<li class="group group-active">
-			<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/" class="group-title">Getting started</a>
+			<a href="../../gettingstarted/" class="group-title">Getting started</a>
 			<ul>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/using/">Using Easykube</a>
+					<a href="../../gettingstarted/using/">Using Easykube</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/install/">Install</a>
+					<a href="../../gettingstarted/install/">Install</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/configure/">Configure</a>
+					<a href="../../gettingstarted/configure/">Configure</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/boot/">Boot</a>
+					<a href="../../gettingstarted/boot/">Boot</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/container_runtimes/">Container Runtimes</a>
+					<a href="../../gettingstarted/container_runtimes/">Container Runtimes</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/addons/">Addons explained</a>
+					<a href="../../addons/">Addons explained</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/internals/">Internals</a>
+					<a href="../../gettingstarted/internals/">Internals</a>
 				</li>
 			</ul>
 		</li>
 		<li class="group">
-			<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/" class="group-title">Development</a>
+			<a href="../../developing/" class="group-title">Development</a>
 			<ul>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/contributing/">Contributing</a>
+					<a href="../../developing/contributing/">Contributing</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/developing/newfunctionality/">Adding new functionality</a>
+					<a href="../../developing/newfunctionality/">Adding new functionality</a>
 				</li>
 			</ul>
 		</li>
 		<li class="group">
-			<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/" class="group-title">JS Reference</a>
+			<a href="../../js_reference/" class="group-title">JS Reference</a>
 			<ul>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/easykube/">Easykube API</a>
+					<a href="../../js_reference/easykube/">Easykube API</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/postgres/">Postgres API</a>
+					<a href="../../js_reference/postgres/">Postgres API</a>
 				</li>
 				<li>
-					<a href="http://torloejborg.github.io/easykube/easykube/latest/js_reference/utils/">Utils API</a>
+					<a href="../../js_reference/utils/">Utils API</a>
 				</li>
 			</ul>
 		</li>
@@ -107,8 +107,7 @@
 </span></span></code></pre></div><p>The Nix flake has three shells. The default <code>nix develop github:/torloejborg/easykube</code> will build easykube from source and run tests.</p>
 <p>If you cloned the repository, enter the directory and issue <code>nix develop .#light</code> This will drop you into a shell with supporting tools, no build test stage. Useful for development. Build with <code>go build</code></p>
 <p>To contribute documentation, invoke the third shell.
-<code>nix develop .#docs</code>. This installs the Hugo toolchain. Edit the Markdown files, render with <code>make hugo</code>.</p>
-</blockquote>
+<code>nix develop .#docs</code>. This installs the Hugo toolchain. Edit the Markdown files, render with <code>make hugo</code>.</p></blockquote>
 <p><a id="install-manual"></a></p>
 <h3 id="manual-installation">Manual Installation</h3>
 <p>Download the latest easykube binary for your platform <a href="https://github.com/torloejborg/easykube/releases">here</a>.
@@ -123,8 +122,7 @@ Extract the archive, rename the binary to <code>easykube</code>, <code>ek</code>
 <li><a href="https://github.com/containers/skopeo">skopeo</a> (optional, however some addons might require it)</li>
 </ul>
 <blockquote>
-<p><strong>Caution:</strong> On some Linux systems, installing the above packages via snap has proved troublesome for easykube. It may work for you; it may not.</p>
-</blockquote>
+<p><strong>Caution:</strong> On some Linux systems, installing the above packages via snap has proved troublesome for easykube. It may work for you; it may not.</p></blockquote>
 <p><a id="install-postcheck"></a></p>
 <h3 id="post-installation-check">Post-installation check</h3>
 <p>Typing <code>easykube</code> in your shell should show a warning and usage description.</p>
@@ -143,7 +141,7 @@ Extract the archive, rename the binary to <code>easykube</code>, <code>ek</code>
 </span></span><span class="line"><span class="cl">✓ kustomize 5.7.1 (~5.7)
 </span></span><span class="line"><span class="cl">...
 </span></span></code></pre></div><p>If the checks for the dependent binaries passed. Proceed to configuration. If you get a warning about version mismatches for binaries, rectify, or try your luck.</p>
-<p>Next: proceed to ➡️ <a href="http://torloejborg.github.io/easykube/easykube/latest/gettingstarted/configure/#configure">configure easykube</a></p>
+<p>Next: proceed to ➡️ <a href="../configure/#configure">configure easykube</a></p>
 
 </article>
 		</main>
