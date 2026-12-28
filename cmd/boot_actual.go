@@ -9,6 +9,7 @@ import (
 
 	"github.com/torloejborg/easykube/pkg/constants"
 	"github.com/torloejborg/easykube/pkg/core"
+	"github.com/torloejborg/easykube/pkg/textutils"
 )
 
 type BootOpts struct {
@@ -39,7 +40,9 @@ func createActualCmd(ek *core.Ek, currentConfig *core.EasykubeConfigData) error 
 	tasks.AddTask(patchCoreDNSTask(ek))
 	tasks.AddTask(ensureAddonConfigMapTask(ek))
 
-	core.ExecuteTasks(tasks)
+	if err := core.ExecuteTasks(tasks, textutils.NewSpinnerObserver()); err != nil {
+		return err
+	}
 
 	if clusterCreateReport != "" {
 		fmt.Println("")

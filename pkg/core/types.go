@@ -1,8 +1,6 @@
 package core
 
 import (
-	"sync"
-
 	"github.com/spf13/afero"
 	"github.com/spf13/cobra"
 )
@@ -52,20 +50,6 @@ type Addon struct {
 
 type CobraCommandHelperImpl struct {
 	Command *cobra.Command
-}
-
-type Task struct {
-	Name          string
-	Description   string
-	Dependencies  []string
-	SkipCondition func() bool
-	Execute       func() error
-	graph         *Graph[Task]
-}
-
-type TaskContainer struct {
-	graph *Graph[Task]
-	mu    sync.Mutex // Mutex to synchronize spinner access
 }
 
 type Graph[T EzNode] struct {
