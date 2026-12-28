@@ -28,7 +28,11 @@ func ConfigureEasykubeScript(ek *core.Ek, addon *AddonContext) {
 	check(easykubeObj.Set(Kustomize, e.Kustomize(isNoop)))
 	check(easykubeObj.Set(WaitForDeployment, e.WaitForDeployment(isNoop)))
 	check(easykubeObj.Set(AndThenApply, e.AndThenApply(isNoop)))
+
+	// TODO: runCommand and execInContainer is the same thing. Figure out how to migrate API changes into live addon repos
 	check(easykubeObj.Set(RunCommand, e.RunCommand(isNoop)))
+	check(easykubeObj.Set(ExecInContainer, e.RunCommand(isNoop)))
+
 	check(easykubeObj.Set(Preload, e.PreloadImages(isNoop)))
 	check(easykubeObj.Set(WaitForCrd, e.WaitForCRD(isNoop)))
 	check(easykubeObj.Set(CopyFile, e.CopyFile(isNoop)))
