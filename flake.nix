@@ -65,6 +65,7 @@
        shell = pkgs.zsh;
          impureEnv = true;
           shellHook = ''
+            unset GOROOT
             export LC_ALL=C.UTF-8
             export LANG=C.UTF-8
             export PS1="ek-dev $ "
@@ -83,6 +84,7 @@
           shell = pkgs.zsh;
           impureEnv = true;
           shellHook = ''
+            unset GOROOT
             export LC_ALL=C.UTF-8
             export LANG=C.UTF-8
             export PS1="ek-light $ "
