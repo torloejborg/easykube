@@ -6,7 +6,7 @@ import (
 )
 
 var NewUuidDoc = []DocumentedFunction{{
-	Name: UUID, Description: "generate a random v4 uuid", Returns: "string", ReturnsDoc: "the random uuid",
+	Name: UUID, Self: "utils", Description: "generate a random v4 uuid", Returns: "string", ReturnsDoc: "the random uuid",
 }}
 
 func (ctx *Easykube) NewUUID(noop bool) func(goja.FunctionCall) goja.Value {

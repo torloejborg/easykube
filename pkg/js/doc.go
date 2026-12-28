@@ -10,7 +10,7 @@ type DocumentedParam struct {
 
 type DocumentedFunction struct {
 	Name        string // qualified name, e.g. "ek.http.get"
-	Self        string // "" for top-level, "ek.http" makes it a namespace member
+	Self        string // "" for the _ek API, "utils" for the _utils API
 	Description string // becomes the JSDoc header
 	Params      []DocumentedParam
 	Returns     string
