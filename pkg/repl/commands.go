@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/spf13/afero"
+	"github.com/torloejborg/easykube/pkg/constants"
 	"github.com/torloejborg/easykube/pkg/core"
 	jsutils "github.com/torloejborg/easykube/pkg/js"
 	"gopkg.in/yaml.v3"
@@ -41,7 +42,7 @@ func buildCommands() []*Command {
 				for _, c := range s.commands {
 					fmt.Fprintf(s.out, "  :%-24s %s\n", c.Syntax, c.Help)
 				}
-				fmt.Fprintln(s.out, "\neasykube api (_ek), help <name> for details")
+				fmt.Fprintf(s.out, "\nthe %s api, help <name> for details\n", constants.EasykubeReplName)
 				for _, fn := range jsutils.AllDocumentedFunctions() {
 					fmt.Fprintf(s.out, "  %s.%-22s %s\n", namespaceOf(fn), fn.Name, firstLine(fn.Description))
 				}
@@ -220,9 +221,9 @@ func signatureOf(fn jsutils.DocumentedFunction) string {
 
 func namespaceOf(fn jsutils.DocumentedFunction) string {
 	if strings.EqualFold(fn.Self, "utils") {
-		return "_utils"
+		return constants.UtilsReplName
 	}
-	return "_ek"
+	return constants.EasykubeReplName
 }
 
 func firstLine(s string) string {

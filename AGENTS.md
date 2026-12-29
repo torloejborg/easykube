@@ -1,0 +1,33 @@
+# AGENTS.md
+
+Go CLI (cobra) that wraps Kind + Goja to run a local Kubernetes dev cluster with a
+zot pull-through cache. Module `github.com/torloejborg/easykube`. Entry: `main.go` -> `cmd.Execute()`.
+
+## Commands
+
+- Build: `go build` (binary `easykube` lands in repo root; gitignored). CI does `go build ./... && go test ./...` on Go 1.27.
+- Test: `go test ./...`; single package `go test ./pkg/ez/...`. Tests are offline: they use `afero.NewMemMapFs()` and gomock mocks, no docker/kind needed.
+- Regenerate mocks after editing `pkg/core/interfaces.go`: `make mock` (mockgen, output `mock/m_interfaces.go`).
+- Nix dev shells: `nix develop` (default, includes prebuilt binary + completion), `nix develop .#light` (toolchain only), `nix develop .#docs` (adds hugo/plantuml). After changing dependencies: `make gomod2nix` to refresh `gomod2nix.toml` — the flake build consumes it, so a stale file breaks `nix build`.
+
+## Code layout
+
+- `cmd/` — cobra commands. Pattern: `foo.go` holds the command + wires a `EasyKubeFactory` (`foo_actual.go` holds the real task implementations). Version comes from linker flag `-X .../pkg/vars.Version` (see Makefile).
+- `pkg/core` — interfaces (`interfaces.go` is the mockgen source), addon/stack model, dependency resolver, task manager.
+- `pkg/ez` — implementations: config, container runtime (docker/podman), k8s utils, addon reader.
+- `pkg/js` — goja scripting runtime; each `ek_*.go` exposes an addon API function *and* its `DocumentedFunction` doc entry. All doc entries are aggregated by `AllDocumentedFunctions()` in `pkg/js/all.go`.
+- `pkg/repl` — the interactive `easykube repl` session: readline loop over a long-lived goja runtime, multi-line completeness scanner, meta commands (`:help :load :addons :config :clear :run :quit`), tab completion built from the doc registry and addon names. `:load <addon>` runs whole addons through fresh `JsUtils` contexts like `add` does; the `_repl` JS global mirrors the meta commands.
+- `pkg/resources/data` — embedded templates (cluster/zot/skaffold configs, TS/markdown schema templates).
+- `test_addons/` — fixture addons (broken, circular, diamond, exec, portconfig, `__jslib`) used by tests; `test/` has shared mock helpers.
+
+## Generated artifacts (don't hand-edit)
+
+- `easykube.d.ts` (repo root, gitignored) and the JS API markdown reference are generated:
+  `go run . schema [-n easykube.d.ts | --format md]`. Adding a new `ek_*` function requires appending its doc entry to the list in `pkg/js/all.go` (the same list powers the REPL's `help` and tab completion).
+- Docs site: `make docs` (alias of `make hugo`) — runs `go run . schema --format md` into `documentation/markdown/content/js_reference/`, then builds hugo from `documentation/markdown` into `documentation/site` (`docs` is a symlink to it).
+
+## Runtime gotchas
+
+- Runtime prerequisites (for actually booting a cluster, not for build/test): docker or podman, kustomize, kubectl, helm on PATH. Cluster is named `easykube-kind`; kubeconfig goes to `~/.kube/easykube` (existing kubeconfigs untouched).
+- Config: `easykube config --use-defaults` to create; `easykube config --edit` opens `$VISUAL`. `boot`/`destroy` need config; `add`/`list` resolve addons from `addon-root` (companion repo `torloejborg/easykube-addons`).
+- Release: `./release.sh <version>` — requires the `gh` CLI, runs `make dist` (linux+windows zips, optional upx) then `gh release create`.

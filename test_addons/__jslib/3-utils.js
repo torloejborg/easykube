@@ -28,7 +28,7 @@ class Git {
      * @param {string} destination directory for checkout
      */
     sparseCheckout(repository, branch, directories,destination) {
-        _ek.sparseCheckout(repository,branch,directories,destination)
+        easykube.sparseCheckout(repository,branch,directories,destination)
     }
 
     /**
@@ -39,7 +39,7 @@ class Git {
      * @param {string} destination directory for checkout
      */
     checkout(repository, branch,destination) {
-        _ek.checkout(repository,branch,destination)
+        easykube.checkout(repository,branch,destination)
     }
 
 

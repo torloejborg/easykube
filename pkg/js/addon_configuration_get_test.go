@@ -26,14 +26,14 @@ func TestAddonConfigurationGet(t *testing.T) {
 			dependsOn:["foo","bar"]
 		}
 
-		if(easykube.kv("hello") === "world") {
+		if(easykube.keyValue("hello") === "world") {
 			console.info("hi!")
 		} else {
 			helloIsNotWorld
 		}
 
-		if(easykube.kv("foo") === "bar") {
-			console.info("foo=="+easykube.kv("foo"))
+		if(easykube.keyValue("foo") === "bar") {
+			console.info("foo=="+easykube.keyValue("foo"))
 		} else {
 			fooIsNotBar
 		}

@@ -3,11 +3,16 @@ package repl
 import (
 	"reflect"
 	"testing"
+
+	"github.com/torloejborg/easykube/pkg/constants"
 )
 
 func TestCompleter(t *testing.T) {
 	h := newTestRepl(t, "")
 	c := &completer{session: h.session}
+
+	apiLine := constants.EasykubeReplName + ".kus"
+	utilsLine := constants.UtilsReplName + ".u"
 
 	cases := []struct {
 		name   string
@@ -15,8 +20,8 @@ func TestCompleter(t *testing.T) {
 		want   [][]rune
 		shared int
 	}{
-		{"api function", "_ek.kus", [][]rune{[]rune("tomize")}, 7},
-		{"utils function", "_utils.u", [][]rune{[]rune("uid")}, 8},
+		{"api function", apiLine, [][]rune{[]rune("tomize")}, len([]rune(apiLine))},
+		{"utils function", utilsLine, [][]rune{[]rune("uid")}, len([]rune(utilsLine))},
 		{"meta command", ":loa", [][]rune{[]rune("d")}, 4},
 		{"no match", "zzz", nil, 0},
 	}
@@ -38,10 +43,11 @@ func TestCompleterMultipleCandidates(t *testing.T) {
 	h := newTestRepl(t, "")
 	c := &completer{session: h.session}
 
-	// every _ek function completes from the bare namespace
-	suffixes, shared := c.Do([]rune("_ek."), 4)
-	if shared != 4 {
-		t.Errorf("shared = %d, want 4", shared)
+	// every api function completes from the bare namespace
+	line := constants.EasykubeReplName + "."
+	suffixes, shared := c.Do([]rune(line), len([]rune(line)))
+	if shared != len([]rune(line)) {
+		t.Errorf("shared = %d, want %d", shared, len([]rune(line)))
 	}
 	if len(suffixes) < 20 {
 		t.Errorf("expected most of the api surface, got %d candidates", len(suffixes))
@@ -54,7 +60,7 @@ func TestSplitToken(t *testing.T) {
 		head     string
 		word     string
 	}{
-		{"_ek.kus", "_ek.", "kus"},
+		{"easykube.kus", "easykube.", "kus"},
 		{":loa", "", ":loa"},
 		{"f(", "f(", ""},
 		{"x = [1,", "x = [1,", ""},

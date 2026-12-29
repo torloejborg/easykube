@@ -3,6 +3,8 @@ package repl
 import (
 	"strings"
 	"testing"
+
+	"github.com/torloejborg/easykube/pkg/constants"
 )
 
 func TestEvalPrimitives(t *testing.T) {
@@ -46,12 +48,12 @@ func TestEvalObject(t *testing.T) {
 	}
 }
 
-// the _ek object is full of goja functions; rendering must collapse them to
-// ƒ name() instead of leaking *goja.Object pointers (map[addonDir:0x...])
+// the easykube api object is full of goja functions; rendering must collapse
+// them to ƒ name() instead of leaking *goja.Object pointers (map[addonDir:0x...])
 func TestEvalApiObjectRendering(t *testing.T) {
 	h := newTestRepl(t, "")
 
-	out, err := h.session.Eval("_ek")
+	out, err := h.session.Eval(constants.EasykubeReplName)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -82,7 +84,7 @@ func TestEvalArray(t *testing.T) {
 func TestEvalFunctionValue(t *testing.T) {
 	h := newTestRepl(t, "")
 
-	out, err := h.session.Eval("_ek.keyValue")
+	out, err := h.session.Eval(constants.EasykubeReplName + ".keyValue")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -122,7 +124,7 @@ func TestEvalRecoversNativePanics(t *testing.T) {
 	h := newTestRepl(t, "")
 	s := h.session
 
-	_, err := s.Eval("_ek.keyValue(undefined)")
+	_, err := s.Eval(constants.EasykubeReplName + ".keyValue(undefined)")
 	if err == nil {
 		t.Fatal("expected a recovered panic error")
 	}
@@ -150,10 +152,9 @@ func TestEvalSessionContext(t *testing.T) {
 	s := h.session
 
 	for _, src := range []string{
-		"typeof _ek !== 'undefined'",
-		"typeof _utils !== 'undefined'",
-		"typeof easykube !== 'undefined'", // from __jslib
-		"typeof registry_host !== 'undefined'",
+		"typeof " + constants.EasykubeReplName + " !== 'undefined'",
+		"typeof " + constants.UtilsReplName + " !== 'undefined'",
+		"typeof registry_host !== 'undefined'", // from __jslib
 		"typeof _repl !== 'undefined'",
 		"typeof console !== 'undefined'",
 	} {

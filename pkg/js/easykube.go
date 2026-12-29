@@ -5,6 +5,7 @@ import (
 	"reflect"
 
 	"github.com/dop251/goja"
+	"github.com/torloejborg/easykube/pkg/constants"
 	"github.com/torloejborg/easykube/pkg/core"
 )
 
@@ -50,11 +51,12 @@ func ConfigureEasykubeScript(ek *core.Ek, addon *AddonContext) {
 	check(easykubeObj.Set(RestartDeployment, e.RestartDeployment(isNoop)))
 	check(easykubeObj.Set(SkopeoPreload, e.SkopeoPreload(isNoop)))
 
-	addon.ExportFunction("_ek", easykubeObj)
+	addon.ExportFunction(constants.EasykubeReplName, easykubeObj)
 
 	utilsObj := addon.NewObject()
 	check(utilsObj.Set(UUID, e.NewUUID(isNoop)))
-	addon.ExportFunction("_utils", utilsObj)
+	addon.ExportFunction(constants.UtilsReplName, utilsObj)
+
 	// end::export[]
 }
 

@@ -15,6 +15,10 @@ const DefaultNs = "default"
 // JsLib Where to locate the companion javascript wrappers
 const JsLib = "__jslib"
 
+// JsLibGlobals The globals file inside the addon repository's __jslib; it
+// carries the binary compatibility constraint and the global constants
+const JsLibGlobals = "1-globals.js"
+
 // KindNetworkName How to name the docker/podman network connecting kind and the local registry
 const KindNetworkName = "kind"
 
@@ -35,3 +39,6 @@ const ZotCredentials = "zot-credentials.json"
 
 // ZotConfig Main configuration filename for the zot registry
 const ZotConfig = "zot-config.json"
+
+const EasykubeReplName = "easykube"
+const UtilsReplName = "utils"

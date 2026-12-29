@@ -4,6 +4,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/torloejborg/easykube/pkg/constants"
 )
 
 func TestHelpCommand(t *testing.T) {
@@ -32,7 +34,7 @@ func TestHelpFunctionCommand(t *testing.T) {
 	if !strings.Contains(out, "kustomize(") {
 		t.Errorf("missing signature:\n%s", out)
 	}
-	if !strings.Contains(out, "namespace: _ek") {
+	if !strings.Contains(out, "namespace: "+constants.EasykubeReplName) {
 		t.Errorf("missing namespace:\n%s", out)
 	}
 

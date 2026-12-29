@@ -8,7 +8,7 @@ import (
 	"github.com/torloejborg/easykube/pkg/core"
 )
 
-// regression: :load of an addon calling _ek.preload panicked with
+// regression: :load of an addon calling easykube.preload panicked with
 // "flag accessed but not defined: pull" - preload reads the pull flag from
 // the command context, but the flag is only defined on the add command, and
 // the read happens inside a waitgroup goroutine the session recover can
@@ -30,7 +30,7 @@ func TestLoadAddonReadingUndefinedFlags(t *testing.T) {
 	h.ek.ContainerRuntime = cri
 
 	writeAddonFile(t, h.ek, "preloady", `let configuration = { description: "preloads stuff" }
-_ek.preload({"docker.io/library/postgres:16": "registry.localtest.me:5001/postgres:16"})`)
+easykube.preload({"docker.io/library/postgres:16": "registry.localtest.me:5001/postgres:16"})`)
 
 	if err := s.dispatch("load", []string{"preloady"}); err != nil {
 		t.Fatal(err)

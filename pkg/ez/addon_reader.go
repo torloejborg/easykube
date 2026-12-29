@@ -36,8 +36,8 @@ func NewAddonReader(ek *core.Ek) core.IAddonReader {
 
 func (adr *AddonReader) CheckAddonCompatibility() (string, error) {
 
-	// extract version from 1_easykube.js
-	haystack, err := afero.ReadFile(adr.ek.Fs, filepath.Join(adr.Configuration.AddonDir, constants.JsLib, "1-easykube.js"))
+	// extract version from the globals script library file
+	haystack, err := afero.ReadFile(adr.ek.Fs, filepath.Join(adr.Configuration.AddonDir, constants.JsLib, constants.JsLibGlobals))
 	if err != nil {
 		return "", err
 	}

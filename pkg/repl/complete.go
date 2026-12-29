@@ -4,6 +4,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/torloejborg/easykube/pkg/constants"
 	jsutils "github.com/torloejborg/easykube/pkg/js"
 )
 
@@ -50,22 +51,22 @@ func (c *completer) Do(line []rune, pos int) ([][]rune, int) {
 }
 
 // pool returns the completion candidates for the context around the token.
-// head is everything before the token including its delimiter, e.g. "_ek."
+// head is everything before the token including its delimiter, e.g. "easykube."
 func (c *completer) pool(head, word string) []string {
 	switch {
-	case strings.HasSuffix(head, "_ek."):
+	case strings.HasSuffix(head, constants.EasykubeReplName+"."):
 		names := make([]string, 0)
 		for _, fn := range jsutils.AllDocumentedFunctions() {
-			if namespaceOf(fn) == "_ek" {
+			if namespaceOf(fn) == constants.EasykubeReplName {
 				names = append(names, fn.Name)
 			}
 		}
 		return names
 
-	case strings.HasSuffix(head, "_utils."):
+	case strings.HasSuffix(head, constants.UtilsReplName+"."):
 		names := make([]string, 0)
 		for _, fn := range jsutils.AllDocumentedFunctions() {
-			if namespaceOf(fn) == "_utils" {
+			if namespaceOf(fn) == constants.UtilsReplName {
 				names = append(names, fn.Name)
 			}
 		}
@@ -79,7 +80,7 @@ func (c *completer) pool(head, word string) []string {
 		return names
 
 	case head == "":
-		names := []string{"_ek", "_utils"}
+		names := []string{constants.EasykubeReplName, constants.UtilsReplName}
 		if addons, err := c.session.ek.AddonReader.GetAddons(); err == nil {
 			for name := range addons {
 				names = append(names, name)
@@ -93,7 +94,7 @@ func (c *completer) pool(head, word string) []string {
 }
 
 // splitToken splits the buffer into the part before the token (including the
-// delimiter, e.g. "_ek.") and the token itself
+// delimiter, e.g. "easykube.") and the token itself
 func splitToken(buf string) (string, string) {
 	rs := []rune(buf)
 	cut := 0

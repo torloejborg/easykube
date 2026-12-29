@@ -22,7 +22,7 @@ func TestCheckArgs_PanicsInsteadOfExiting(t *testing.T) {
 
 	ek.CommandContext = mockCommand
 
-	script := `_ek.keyValue(undefined)`
+	script := `easykube.keyValue(undefined)`
 
 	mockAddon := CreateSyntheticAddon(script, ctl)
 	jsu := jsutils.NewJsUtils(ek, mockAddon, false)
@@ -52,7 +52,7 @@ func TestCheckArgs_AcceptsCompleteCall(t *testing.T) {
 	ek.CommandContext = mockCommand
 
 	script := `
-		var v = _ek.keyValue("hello")
+		var v = easykube.keyValue("hello")
 		if (v !== "world") {
 			throw new Error("expected world, got " + v)
 		}
