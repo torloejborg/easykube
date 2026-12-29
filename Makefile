@@ -30,8 +30,8 @@ gomod2nix:
 
 .PHONY:docs hugo
 hugo:
-	go run . schema -n markdown/content/js_reference/easykube.md --format md
-	hugo -s markdown --cleanDestinationDir
-	touch docs/.nojekyll
+	go run . schema -n documentation/markdown/content/js_reference/easykube.md --format md
+	hugo -s documentation/markdown --cleanDestinationDir
+	touch documentation/site/.nojekyll
 
 docs: hugo

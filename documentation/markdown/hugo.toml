@@ -3,7 +3,7 @@ title = "Easykube Documentation"
 timeZone = "Europe/Stockholm"
 
 # relative urls throughout - the site is served from a subpath on github pages
-# (docs/ at torloejborg.github.io/easykube/) and relative links keep it working
+# (documention/site/ at torloejborg.github.io/easykube/) and relative links keep it working
 # under any base path, locally and on file://
 relativeURLs = true
 
@@ -12,9 +12,7 @@ theme = "easykube"
 # no taxonomies on a documentation site
 disableKinds = ["taxonomy", "term"]
 
-# antora wrote indexify urls into ./docs, which github pages serves from the
-# repository root; the redirect page at docs/index.html sends visitors here
-publishDir = "../docs"
+publishDir = "../site"
 
 [markup]
   [markup.goldmark.renderer]
@@ -31,7 +29,6 @@ publishDir = "../docs"
 [params]
   description = "A tool for learning kubernetes, run various stacks, develop complex applications locally"
 
-# mirrors asciidoc/modules/ROOT/nav.adoc from the antora days
 [[menus.main]]
   name = "Home"
   pageRef = "/"
