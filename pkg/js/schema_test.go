@@ -29,7 +29,7 @@ func TestNormalizeType(t *testing.T) {
 
 	for _, want := range []string{
 		"arrayArg(items: string[]): this;",
-		"mapArg(m: Map<string, string>): this;",
+		"mapArg(m: Record<string, string>): this;",
 		"noType(anything: any): void;",
 	} {
 		if !strings.Contains(out, want) {
@@ -50,11 +50,11 @@ func TestRenderTypeScript_Structure(t *testing.T) {
 	}
 
 	for _, want := range []string{
-		"export interface Ek {",
-		"export interface Utils {",
-		"export interface Result {",
-		"declare const _ek: Ek;",
-		"declare const _utils: Utils;",
+		"interface Easykube {",
+		"interface Utils {",
+		"interface Result {",
+		"declare const easykube: Easykube;",
+		"declare const utils: Utils;",
 		"kustomize(): this;",
 		"uuid(): string;",
 	} {
@@ -160,13 +160,13 @@ func TestRenderMarkdown(t *testing.T) {
 
 	for _, want := range []string{
 		"# Easykube API Reference",
-		"## Ek",
+		"## Easykube",
 		"## Utils",
 		"<a id=\"preload\"></a>",
 		"<a id=\"uuid\"></a>",
 		"### preload",
-		"```typescript\npreload(map: Map<string, string>, force?: boolean): this\n```",
-		"| `map` | `Map<string, string>` | key is source image |",
+		"```typescript\npreload(map: Record<string, string>, force?: boolean): this\n```",
+		"| `map` | `Record<string, string>` | key is source image |",
 		"| `force` (optional) | `boolean` | force reload |",
 		"**Returns** — this",
 	} {
@@ -230,9 +230,9 @@ func TestRenderTypeScript_AllDocumentedFunctions(t *testing.T) {
 	}
 
 	for _, want := range []string{
-		"declare const _ek: Ek;",
-		"declare const _utils: Utils;",
-		"processExternalSecrets(source: Map<string, Map<string, string>>, namespace: string, manifest: string): this;",
+		"declare const easykube: Easykube;",
+		"declare const utils: Utils;",
+		"processExternalSecrets(source: Record<string, Record<string, string>>, namespace: string, manifest: string): this;",
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("expected %q in output", want)

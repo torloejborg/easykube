@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="A tool for learning kubernetes, run various stacks, develop complex applications locally">
+	<meta name="description" content="A tool for learning Kubernetes, run various stacks, and develop complex applications locally">
 	<title> · Easykube Documentation</title>
 	<link rel="stylesheet" href="../../css/style.css">
 	<link rel="icon" href="data:,">
@@ -89,8 +89,8 @@
 			<article class="page">
 	<h1></h1>
 	<h1 id="easykube-api-reference">Easykube API Reference</h1>
-<h2 id="ek">Ek</h2>
-<p>the easykube addon API, available to addon scripts as the global _ek</p>
+<h2 id="easykube">Easykube</h2>
+<p>the easykube addon API, available to addon scripts and the REPL as the global easykube</p>
 <p><a id="addonDir"></a></p>
 <h3 id="addondir">addonDir</h3>
 <p>Gets the directory of the current addon being evaluated. When an addon name is supplied, the directory of that addon is returned instead, or an empty string if the addon does not exist</p>
@@ -183,7 +183,7 @@
 <p><a id="createSecret"></a></p>
 <h3 id="createsecret">createSecret</h3>
 <p>Creates a secret in a given namespace</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">createSecret</span><span class="p">(</span><span class="kr">namespace</span><span class="o">:</span> <span class="kt">string</span><span class="p">,</span> <span class="nx">name</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">data</span>: <span class="kt">Map</span><span class="p">&lt;</span><span class="nt">string</span><span class="p">,</span> <span class="na">string</span><span class="p">&gt;)</span><span class="o">:</span> <span class="k">this</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">createSecret</span><span class="p">(</span><span class="kr">namespace</span><span class="o">:</span> <span class="kt">string</span><span class="p">,</span> <span class="nx">name</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">data</span>: <span class="kt">Record</span><span class="p">&lt;</span><span class="nt">string</span><span class="p">,</span> <span class="na">string</span><span class="p">&gt;)</span><span class="o">:</span> <span class="k">this</span>
 </span></span></code></pre></div><p><strong>Parameters</strong></p>
 <table>
 	<thead>
@@ -206,7 +206,7 @@
 			</tr>
 			<tr>
 					<td><code>data</code></td>
-					<td><code>Map&lt;string, string&gt;</code></td>
+					<td><code>Record&lt;string, string&gt;</code></td>
 					<td>the secret as key/value pairs</td>
 			</tr>
 	</tbody>
@@ -267,7 +267,7 @@
 </span></span></code></pre></div><p><a id="getSecret"></a></p>
 <h3 id="getsecret">getSecret</h3>
 <p>Reads a secret by name in a given namespace</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">getSecret</span><span class="p">(</span><span class="kr">namespace</span><span class="o">:</span> <span class="kt">string</span><span class="p">,</span> <span class="nx">name</span>: <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="nx">Map</span><span class="p">&lt;</span><span class="nt">string</span><span class="p">,</span> <span class="na">string</span><span class="p">&gt;</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">getSecret</span><span class="p">(</span><span class="kr">namespace</span><span class="o">:</span> <span class="kt">string</span><span class="p">,</span> <span class="nx">name</span>: <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="nx">Record</span><span class="p">&lt;</span><span class="nt">string</span><span class="p">,</span> <span class="na">string</span><span class="p">&gt;</span>
 </span></span></code></pre></div><p><strong>Parameters</strong></p>
 <table>
 	<thead>
@@ -402,7 +402,7 @@
 <p><a id="http"></a></p>
 <h3 id="http">http</h3>
 <p>Performs an http request and returns a result object with onSuccess and onFail callbacks. onSuccess is invoked for 2xx responses, onFail for anything else or on transport errors</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">http</span><span class="p">(</span><span class="nx">url</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">method?</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">headers?</span>: <span class="kt">Map</span><span class="p">&lt;</span><span class="nt">string</span><span class="p">,</span> <span class="na">string</span><span class="p">&gt;,</span> <span class="nx">body?</span>: <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="k">this</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">http</span><span class="p">(</span><span class="nx">url</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">method?</span>: <span class="kt">string</span><span class="p">,</span> <span class="nx">headers?</span>: <span class="kt">Record</span><span class="p">&lt;</span><span class="nt">string</span><span class="p">,</span> <span class="na">string</span><span class="p">&gt;,</span> <span class="nx">body?</span>: <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="k">this</span>
 </span></span></code></pre></div><p><strong>Parameters</strong></p>
 <table>
 	<thead>
@@ -425,7 +425,7 @@
 			</tr>
 			<tr>
 					<td><code>headers</code> (optional)</td>
-					<td><code>Map&lt;string, string&gt;</code></td>
+					<td><code>Record&lt;string, string&gt;</code></td>
 					<td>request headers</td>
 			</tr>
 			<tr>
@@ -461,7 +461,7 @@
 <p><a id="preload"></a></p>
 <h3 id="preload">preload</h3>
 <p>preloads images</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">preload</span><span class="p">(</span><span class="nx">map</span>: <span class="kt">Map</span><span class="p">&lt;</span><span class="nt">string</span><span class="p">,</span> <span class="na">string</span><span class="p">&gt;)</span><span class="o">:</span> <span class="k">this</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">preload</span><span class="p">(</span><span class="nx">map</span>: <span class="kt">Record</span><span class="p">&lt;</span><span class="nt">string</span><span class="p">,</span> <span class="na">string</span><span class="p">&gt;)</span><span class="o">:</span> <span class="k">this</span>
 </span></span></code></pre></div><p><strong>Parameters</strong></p>
 <table>
 	<thead>
@@ -474,7 +474,7 @@
 	<tbody>
 			<tr>
 					<td><code>map</code></td>
-					<td><code>Map&lt;string, string&gt;</code></td>
+					<td><code>Record&lt;string, string&gt;</code></td>
 					<td>key is source image, value is destination to push to the local registry</td>
 			</tr>
 	</tbody>
@@ -482,7 +482,7 @@
 <p><a id="processExternalSecrets"></a></p>
 <h3 id="processexternalsecrets">processExternalSecrets</h3>
 <p>Post-processes external secrets from the External Secret Operator (ESO). The secret data is sourced from the source map, transformed and created as regular kubernetes secrets in the given namespace</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">processExternalSecrets</span><span class="p">(</span><span class="nx">source</span>: <span class="kt">Map</span><span class="p">&lt;</span><span class="nt">string</span><span class="p">,</span> <span class="na">Map</span><span class="p">&lt;</span><span class="nt">string</span><span class="p">,</span> <span class="na">string</span><span class="p">&gt;&gt;,</span> <span class="kr">namespace</span><span class="o">:</span> <span class="kt">string</span><span class="p">,</span> <span class="nx">manifest</span>: <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="k">this</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">processExternalSecrets</span><span class="p">(</span><span class="nx">source</span>: <span class="kt">Record</span><span class="p">&lt;</span><span class="nt">string</span><span class="p">,</span> <span class="na">Record</span><span class="p">&lt;</span><span class="nt">string</span><span class="p">,</span> <span class="na">string</span><span class="p">&gt;&gt;,</span> <span class="kr">namespace</span><span class="o">:</span> <span class="kt">string</span><span class="p">,</span> <span class="nx">manifest</span>: <span class="kt">string</span><span class="p">)</span><span class="o">:</span> <span class="k">this</span>
 </span></span></code></pre></div><p><strong>Parameters</strong></p>
 <table>
 	<thead>
@@ -495,7 +495,7 @@
 	<tbody>
 			<tr>
 					<td><code>source</code></td>
-					<td><code>Map&lt;string, Map&lt;string, string&gt;&gt;</code></td>
+					<td><code>Record&lt;string, Record&lt;string, string&gt;&gt;</code></td>
 					<td>a structure as a source for generated secrets, keyed by addon name</td>
 			</tr>
 			<tr>
@@ -578,7 +578,7 @@
 <p>Runs the skopeo tool to copy an image from source to destination, typically to the local registry</p>
 <p>this saves bandwidth, and will make subsequent installations faster, unlike preload, source images</p>
 <p>are not stored in your docker context, thus saving disk-space</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">skopeoPreload</span><span class="p">(</span><span class="nx">images</span>: <span class="kt">Map</span><span class="p">&lt;</span><span class="nt">string</span><span class="p">,</span> <span class="na">string</span><span class="p">&gt;)</span><span class="o">:</span> <span class="k">this</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">skopeoPreload</span><span class="p">(</span><span class="nx">images</span>: <span class="kt">Record</span><span class="p">&lt;</span><span class="nt">string</span><span class="p">,</span> <span class="na">string</span><span class="p">&gt;)</span><span class="o">:</span> <span class="k">this</span>
 </span></span></code></pre></div><p><strong>Parameters</strong></p>
 <table>
 	<thead>
@@ -591,7 +591,7 @@
 	<tbody>
 			<tr>
 					<td><code>images</code></td>
-					<td><code>Map&lt;string, string&gt;</code></td>
+					<td><code>Record&lt;string, string&gt;</code></td>
 					<td>map of images</td>
 			</tr>
 	</tbody>
@@ -659,7 +659,7 @@
 	</tbody>
 </table>
 <h2 id="utils">Utils</h2>
-<p>the easykube utility API, available to addon scripts as the global _utils</p>
+<p>the easykube utility API, available to addon scripts and the REPL as the global utils</p>
 <p><a id="uuid"></a></p>
 <h3 id="uuid">uuid</h3>
 <p>generate a random v4 uuid</p>
@@ -674,7 +674,7 @@
 				<span class="toc-title">On this page</span>
 				<nav id="TableOfContents">
   <ul>
-    <li><a href="#ek">Ek</a>
+    <li><a href="#easykube">Easykube</a>
       <ul>
         <li><a href="#addondir">addonDir</a></li>
         <li><a href="#thenapply">thenApply</a></li>

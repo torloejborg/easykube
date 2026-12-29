@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="A tool for learning kubernetes, run various stacks, develop complex applications locally">
+	<meta name="description" content="A tool for learning Kubernetes, run various stacks, and develop complex applications locally">
 	<title>Container Runtimes · Easykube Documentation</title>
 	<link rel="stylesheet" href="../../css/style.css">
 	<link rel="icon" href="data:,">
@@ -88,18 +88,18 @@
 		<main class="content">
 			<article class="page">
 	<h1>Container Runtimes</h1>
-	<p>Currently, easykube supports Docker and Podman container runtimes. Each has subtle differences and modes of operation.</p>
-<p>Choosing a runtime is done in the easykube configuration file:</p>
+	<p>Currently, Easykube supports Docker and Podman container runtimes. Each has subtle differences and modes of operation.</p>
+<p>Choosing a runtime is done in the Easykube configuration file:</p>
 <p><code>$ easykube config</code></p>
 <h2 id="docker">Docker</h2>
-<p>Docker is widely used and available on many platforms, often bundled with a desktop manager. In most cases Docker runs with permissive privileges (on default installations it runs as the superuser - root), which has both pros and cons.</p>
+<p>Docker is widely used and available on many platforms, often bundled with a desktop manager. In most cases Docker runs with permissive privileges (on default installations it runs as the superuser — root), which has both pros and cons.</p>
 <p>On a developer machine, elevated permissions are often acceptable. However, in some organizations Docker is banned due to security concerns.</p>
 <p>Easykube has not been tested with rootless Docker. For rootless operation, consider using Podman instead.</p>
-<p>However; Privileged Docker generally results in less friction.</p>
+<p>However, privileged Docker generally results in less friction.</p>
 <h2 id="podman">Podman</h2>
-<p>In constrained environments, it is possible to use easykube together with rootless Podman. If you are migrating from docker to Podman, there are a few subtle differences you should be aware of.</p>
+<p>In constrained environments, it is possible to use Easykube together with rootless Podman. If you are migrating from Docker to Podman, there are a few subtle differences you should be aware of.</p>
 <p>Image names are not automatically resolved.</p>
-<p>Also, you would need to change the ingress node ports to unprivileged ports, you cannot bind to 80 and 443 (unless explicitly configured on our host)</p>
+<p>Also, you would need to change the ingress NodePorts to unprivileged ports, since you cannot bind to 80 and 443 (unless explicitly configured on your host).</p>
 
 </article>
 		</main>

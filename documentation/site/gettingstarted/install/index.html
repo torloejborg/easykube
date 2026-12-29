@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="A tool for learning kubernetes, run various stacks, develop complex applications locally">
+	<meta name="description" content="A tool for learning Kubernetes, run various stacks, and develop complex applications locally">
 	<title>Install · Easykube Documentation</title>
 	<link rel="stylesheet" href="../../css/style.css">
 	<link rel="icon" href="data:,">
@@ -91,28 +91,28 @@
 	<p>Welcome! On these pages you will find guides on how to install, operate, and extend Easykube to suit your own use cases.</p>
 <p><a id="install-install"></a></p>
 <h2 id="installation">Installation</h2>
-<p>You can install Easykube in a few ways; here are some of the paths you can choose.</p>
-<p>Please note that pre-built easykube binaries do exist for Windows, Linux, and macOS (Binaries for macOS are not signed with Apple). Easykube can run on Windows, but it&rsquo;s recommended to run easykube in WSL2 or a pure Linux environment. Apple users should build from source.</p>
-<p>Starting clean, we recommended to use the Nix approach. (You can download a binary, but external binary dependencies must be explicitly managed by <strong>yourself</strong>)</p>
+<p>You can install Easykube in a few ways. Here are some of the paths you can choose.</p>
+<p>Please note that prebuilt Easykube binaries exist for Windows, Linux, and macOS (the macOS binaries are not signed by Apple). Easykube can run on Windows, but it is recommended to run it in WSL2 or a pure Linux environment. Apple users should build from source.</p>
+<p>Starting from scratch, we recommend using the Nix approach. (You can download a binary, but the external binary dependencies must then be managed <strong>yourself</strong>.)</p>
 <p><a id="install-nix"></a></p>
 <h3 id="nix">Nix</h3>
-<p>You can use <a href="https://nixos.org/download/#download-nix">nix</a> to speed up the process. This will build from source and grab the required dependent binaries.</p>
+<p>You can use <a href="https://nixos.org/download/#download-nix">nix</a> to speed up the process. This will build from source and grab the required dependency binaries.</p>
 <p><code>nix develop github:/torloejborg/easykube</code></p>
-<p>The Above command will fetch and build from sources, automatically make available the required binary dependencies (except Docker). Then, you will be dropped into a shell with all tooling available and can start using easykube.</p>
+<p>The command above will fetch and build from source, and automatically make the required binary dependencies available (except Docker). You will then be dropped into a shell with all the tooling available, ready to start using Easykube.</p>
 <blockquote>
 <p><strong>Tip: nix (~/.config/nix/nix.conf)</strong></p>
-<p>You may have to add the following to your nix.conf in order to silence Nix warnings:</p>
+<p>You may have to add the following to your nix.conf to silence the Nix warnings:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">extra-experimental-features = nix-command
 </span></span><span class="line"><span class="cl">extra-experimental-features = flakes
 </span></span></code></pre></div><p>The Nix flake has three shells. The default <code>nix develop github:/torloejborg/easykube</code> will build easykube from source and run tests.</p>
-<p>If you cloned the repository, enter the directory and issue <code>nix develop .#light</code> This will drop you into a shell with supporting tools, no build test stage. Useful for development. Build with <code>go build</code></p>
+<p>If you cloned the repository, enter the directory and issue <code>nix develop .#light</code>. This will drop you into a shell with the supporting tools, but no build or test stage. Useful for development. Build with <code>go build</code>.</p>
 <p>To contribute documentation, invoke the third shell.
 <code>nix develop .#docs</code>. This installs the Hugo toolchain. Edit the Markdown files, render with <code>make hugo</code>.</p>
 </blockquote>
 <p><a id="install-manual"></a></p>
 <h3 id="manual-installation">Manual Installation</h3>
 <p>Download the latest easykube binary for your platform <a href="https://github.com/torloejborg/easykube/releases">here</a>.
-Extract the archive, rename the binary to <code>easykube</code>, <code>ek</code>, or whatever you prefer, make sure it is on your system&rsquo;s PATH.</p>
+Extract the archive, rename the binary to <code>easykube</code>, <code>ek</code>, or whatever you prefer, and make sure it is on your system&rsquo;s PATH.</p>
 <p>Use a package manager or download the following software yourself:</p>
 <ul>
 <li><a href="https://www.docker.com/">docker</a> / <a href="https://podman.io/">podman</a></li>
@@ -123,7 +123,7 @@ Extract the archive, rename the binary to <code>easykube</code>, <code>ek</code>
 <li><a href="https://github.com/containers/skopeo">skopeo</a> (optional, however some addons might require it)</li>
 </ul>
 <blockquote>
-<p><strong>Caution:</strong> On some Linux systems, installing the above packages via snap has proved troublesome for easykube. It may work for you; it may not.</p>
+<p><strong>Caution:</strong> On some Linux systems, installing the above packages via snap has proved troublesome for Easykube. It may work for you; it may not.</p>
 </blockquote>
 <p><a id="install-postcheck"></a></p>
 <h3 id="post-installation-check">Post-installation check</h3>
@@ -142,8 +142,8 @@ Extract the archive, rename the binary to <code>easykube</code>, <code>ek</code>
 </span></span><span class="line"><span class="cl">✓ helm 3.19.0 (~3.19)
 </span></span><span class="line"><span class="cl">✓ kustomize 5.7.1 (~5.7)
 </span></span><span class="line"><span class="cl">...
-</span></span></code></pre></div><p>If the checks for the dependent binaries passed. Proceed to configuration. If you get a warning about version mismatches for binaries, rectify, or try your luck.</p>
-<p>Next: proceed to ➡️ <a href="../configure/#configure">configure easykube</a></p>
+</span></span></code></pre></div><p>If the checks for the dependency binaries passed, proceed to configuration. If you get a warning about version mismatches for binaries, rectify them, or try your luck.</p>
+<p>Next: proceed to ➡️ <a href="../configure/#configure">configure Easykube</a></p>
 
 </article>
 		</main>

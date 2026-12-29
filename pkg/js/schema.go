@@ -7,6 +7,7 @@ import (
 	"strings"
 	"text/template"
 
+	"github.com/torloejborg/easykube/pkg/constants"
 	"github.com/torloejborg/easykube/pkg/resources"
 )
 
@@ -19,8 +20,8 @@ type namespaceMeta struct {
 }
 
 var namespaces = []namespaceMeta{
-	{Name: "Ek", Description: "the easykube addon API, available to addon scripts as the global _ek", Global: "_ek"},
-	{Name: "Utils", Description: "the easykube utility API, available to addon scripts as the global _utils", Global: "_utils"},
+	{Name: "Easykube", Description: "the easykube addon API, available to addon scripts and the REPL as the global easykube", Global: constants.EasykubeReplName},
+	{Name: "Utils", Description: "the easykube utility API, available to addon scripts and the REPL as the global utils", Global: constants.UtilsReplName},
 }
 
 func metaFor(self string) namespaceMeta {
@@ -124,7 +125,7 @@ var (
 )
 
 // normalizeType tidies a typescript type annotation; Array<string> becomes string[],
-// Map<string,string> gets its comma spaced and stray whitespace is collapsed
+// Map<string, string> becomes Record<string, string> and stray whitespace is collapsed
 func normalizeType(t string) string {
 	t = spaceRe.ReplaceAllString(strings.TrimSpace(t), " ")
 	t = strings.ReplaceAll(t, ",", ", ")
@@ -132,7 +133,34 @@ func normalizeType(t string) string {
 	if m := arrayTypeRe.FindStringSubmatch(t); m != nil {
 		return normalizeType(m[1]) + "[]"
 	}
+	if key, val, ok := splitMapType(t); ok {
+		return "Record<" + normalizeType(key) + ", " + normalizeType(val) + ">"
+	}
 	return t
+}
+
+// splitMapType splits a Map<K, V> annotation into K and V, respecting nested generics
+func splitMapType(t string) (string, string, bool) {
+	const prefix = "Map<"
+	if !strings.HasPrefix(t, prefix) || !strings.HasSuffix(t, ">") {
+		return "", "", false
+	}
+
+	inner := t[len(prefix) : len(t)-1]
+	depth := 0
+	for i, r := range inner {
+		switch r {
+		case '<':
+			depth++
+		case '>':
+			depth--
+		case ',':
+			if depth == 0 {
+				return strings.TrimSpace(inner[:i]), strings.TrimSpace(inner[i+1:]), true
+			}
+		}
+	}
+	return "", "", false
 }
 
 func descriptionLines(description string) []string {

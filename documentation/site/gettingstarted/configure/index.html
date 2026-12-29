@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="A tool for learning kubernetes, run various stacks, develop complex applications locally">
+	<meta name="description" content="A tool for learning Kubernetes, run various stacks, and develop complex applications locally">
 	<title>Configuration · Easykube Documentation</title>
 	<link rel="stylesheet" href="../../css/style.css">
 	<link rel="icon" href="data:,">
@@ -89,8 +89,8 @@
 			<article class="page">
 	<h1>Configuration</h1>
 	<p><a id="configure"></a></p>
-<p>Prerequisite: ⬅️ <a href="../install/#install-install">easykube installed</a></p>
-<p>You configure easykube with the 🖥 <code>config</code> command</p>
+<p>Prerequisite: ⬅️ <a href="../install/#install-install">Easykube installed</a></p>
+<p>You configure Easykube with the 🖥 <code>config</code> command.</p>
 <p><em>easykube config &ndash;help</em></p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">editor is chosen via VISUAL or EDITOR environment variable
 </span></span><span class="line"><span class="cl">
@@ -134,32 +134,32 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">registry-url</span><span class="p">:</span><span class="w"> </span><span class="l">https://quay.io</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">registry-url</span><span class="p">:</span><span class="w"> </span><span class="l">https://registry.k8s.io</span><span class="w">
 </span></span></span></code></pre></div><ol>
-<li>This is where you cloned an addon repository, use the default repo as an inspiration for your own stack</li>
-<li>This where were your application stores data, cached images also live here</li>
-<li>It&rsquo;s possible to run easykube on podman, refer to the container runtimes page for details</li>
-<li>registries defined here automatically provide configuration for the zot container registry.</li>
+<li>This is where you cloned the addon repository. Use the default repo as inspiration for your own stack.</li>
+<li>This is where your application stores data. Cached images also live here.</li>
+<li>It is possible to run Easykube on Podman; refer to the container runtimes page for details.</li>
+<li>Registries defined here automatically provide configuration for the zot container registry.</li>
 <li>Username for your private registry</li>
 <li>Password / access token</li>
 </ol>
 <p>If you are in an organization with an internal registry, configure that and remove the defaults.</p>
 <p><a id="install-configuration"></a></p>
 <h2 id="addons">Addons</h2>
-<p>By itself, easykube is not very interesting — it cannot do anything without its companion addons. You will find addons <a href="https://github.com/torloejborg/easykube-addons">here</a>. Clone (or download) the repository to your local machine.</p>
+<p>By itself, Easykube is not very interesting — it cannot do anything without its companion addons. You will find addons <a href="https://github.com/torloejborg/easykube-addons">here</a>. Clone (or download) the repository to your local machine.</p>
 <blockquote>
 <p><strong>Note:</strong> The next sections assume the addon repository is placed in <code>/home/jane/code/easykube-addons</code> — adjust accordingly.</p>
 </blockquote>
-<p>When you have cloned an addon repository, proceed to configure easykube with 🖥 <code>easykube config --edit</code> - You might get an error complaining about the <code>VISUAL</code> environment variable not being set. Set it to something familiar; code, nano, vi, notepad.</p>
+<p>When you have cloned an addon repository, proceed to configure Easykube with 🖥 <code>easykube config --edit</code>. You might get an error complaining about the <code>VISUAL</code> environment variable not being set. Set it to something familiar, such as <code>code</code>, <code>nano</code>, <code>vi</code>, or <code>notepad</code>.</p>
 <blockquote>
-<p><strong>Note:</strong> It&rsquo;s possible to override the default configuration directory&rsquo;s location with the global argument 🖥 <code>easykube --config-dir &lt;command&gt;</code> or set the environment variable <code>EASYKUBE_CONFIG_DIR</code></p>
+<p><strong>Note:</strong> It&rsquo;s possible to override the default configuration directory&rsquo;s location with the global argument 🖥 <code>easykube --config-dir &lt;path&gt; &lt;command&gt;</code>, or set the environment variable <code>EASYKUBE_CONFIG_DIR</code>.</p>
 </blockquote>
 <h2 id="default-certificates">Default certificates</h2>
 <p>Easykube is configured to use a default SSL certificate. The <code>ingress</code> addon and the <code>zot-registry</code> container are wired to use this certificate.</p>
-<p>The certificate is self-signed and issued by &lsquo;UFST&rsquo; - to have a good out-of-the box experience, you can choose to trust the certificate found in <code>~/.config/easykube/localtest.me.ca.crt</code></p>
-<p>Install the certificate in your systems truststore</p>
+<p>The certificate is self-signed and issued by &lsquo;UFST&rsquo;. To have a good out-of-the-box experience, you can choose to trust the certificate found in <code>~/.config/easykube/localtest.me.ca.crt</code></p>
+<p>Install the certificate in your system&rsquo;s trust store.</p>
 <p><strong>Using your own certificates</strong></p>
-<p>To make a self-signed certificate which you explicitly trust, you will have to make a custom distribution of Easykube.</p>
-<p>(fork the repository and change the certificates in <code>pkg/resources/data/cert</code>, also make sure the ingress addon will use your own certificate)</p>
-<p>Next: proceed to ➡️ <a href="../boot/#boot">booting easykube</a></p>
+<p>To make a self-signed certificate that you explicitly trust, you will have to make a custom distribution of Easykube.</p>
+<p>(Fork the repository and change the certificates in <code>pkg/resources/data/cert</code>; also make sure the ingress addon uses your own certificate.)</p>
+<p>Next: proceed to ➡️ <a href="../boot/#boot">booting Easykube</a></p>
 
 </article>
 		</main>

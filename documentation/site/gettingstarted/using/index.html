@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="A tool for learning kubernetes, run various stacks, develop complex applications locally">
+	<meta name="description" content="A tool for learning Kubernetes, run various stacks, and develop complex applications locally">
 	<title>Using Easykube · Easykube Documentation</title>
 	<link rel="stylesheet" href="../../css/style.css">
 	<link rel="icon" href="data:,">
@@ -89,22 +89,21 @@
 			<article class="page">
 	<h1>Using Easykube</h1>
 	<p><strong>Prerequisites</strong></p>
-<p>You have <a href="../install/">installed</a>, <a href="../configure/">configured</a>, and <a href="../boot/">booted</a> easykube</p>
+<p>You have <a href="../install/">installed</a>, <a href="../configure/">configured</a>, and <a href="../boot/">booted</a> Easykube.</p>
 <h2 id="basic-usage">Basic Usage</h2>
-<p>To discover available addons, use 🖥 <code>easykube list</code> this tells you what can be installed, and what has previously been installed.</p>
-<p>🖥 <code>easykube add &lt;addon&gt;</code> install that addon including its dependencies</p>
-<p>To see what commands easykube orchestrates, you can use the flags
-<code>-v</code> verbose, or <code>-d</code> for dry-run</p>
-<p>A typical workflow involves changing some manifests, apply them, and observe the outcome. Do this with</p>
+<p>To discover available addons, use 🖥 <code>easykube list</code>; this tells you what can be installed and what has previously been installed.</p>
+<p>🖥 <code>easykube add &lt;addon&gt;</code> installs that addon, including its dependencies.</p>
+<p>To see what commands Easykube orchestrates, you can use the <code>-v</code> flag for verbose output or <code>-d</code> for a dry run.</p>
+<p>A typical workflow involves changing some manifests, applying them, and observing the outcome. Do this with:</p>
 <p>🖥 <code>easykube add &lt;addon&gt; -fn</code></p>
-<p>The flag <code>-f</code> or <code>--force</code>, installs the addon even if previously added. The <code>-n</code> or <code>--no-depends</code> flag adds only the target addon. If you need to update an image, use the <code>-p</code> or <code>--pull</code> flag.</p>
-<p>The addon system lets you design and experiment with intricate services and their dependencies all wrapped in one fire-and-forget command.</p>
+<p>The <code>-f</code> or <code>--force</code> flag installs the addon even if it was previously added. The <code>-n</code> or <code>--no-depends</code> flag adds only the target addon. If you need to update an image, use the <code>-p</code> or <code>--pull</code> flag.</p>
+<p>The addon system lets you design and experiment with intricate services and their dependencies, all wrapped in a single fire-and-forget command.</p>
 <p><a id="_a_near_optimal_workflow"></a></p>
 <h2 id="a-near-optimal-workflow">A near optimal workflow</h2>
-<p>There are some really neat tricks you can pull off. This involves third party tooling, some are open-source some closed and commercial.</p>
-<p>A personal favorite is <a href="https://github.com/metalbear-co/mirrord">Mirrord</a>, it currently sits in the intersection of between opensource and commercial tiers.</p>
-<p>With a tool like this, easykube establishes a base-line for all team members, install your application(s) locally - then use tooling to avoid container rebuilds and time-consuming ci pipelines.</p>
-<p>The initial runs with a toolchain like this, are truly amazing.</p>
+<p>There are some really neat tricks you can pull off. This involves third-party tooling — some open-source, some closed and commercial.</p>
+<p>A personal favorite is <a href="https://github.com/metalbear-co/mirrord">Mirrord</a>, which currently sits at the intersection of the open-source and commercial tiers.</p>
+<p>With a tool like this, Easykube establishes a baseline for all team members: install your application(s) locally, then use tooling to avoid container rebuilds and time-consuming CI pipelines.</p>
+<p>The initial runs with a toolchain like this are truly amazing.</p>
 
 </article>
 		</main>

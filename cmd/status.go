@@ -30,8 +30,6 @@ var statusCmd = &cobra.Command{
 		_ = status.DoBinaryCheck()
 		fmt.Println()
 		_ = status.DoContainerCheck()
-		fmt.Println()
-		_ = status.DoAddonRepositoryCheck()
 
 		return nil
 	},

@@ -242,7 +242,6 @@ type ISkaffold interface {
 type IStatusBuilder interface {
 	DoContainerCheck() error
 	DoBinaryCheck() error
-	DoAddonRepositoryCheck() error
 	GetDockerVersion() string
 	GetHelmVersion() string
 	GetKubectlVersion() string

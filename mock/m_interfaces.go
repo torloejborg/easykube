@@ -3587,44 +3587,6 @@ func (m *MockIStatusBuilder) EXPECT() *MockIStatusBuilderMockRecorder {
 	return m.recorder
 }
 
-// DoAddonRepositoryCheck mocks base method.
-func (m *MockIStatusBuilder) DoAddonRepositoryCheck() error {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "DoAddonRepositoryCheck")
-	ret0, _ := ret[0].(error)
-	return ret0
-}
-
-// DoAddonRepositoryCheck indicates an expected call of DoAddonRepositoryCheck.
-func (mr *MockIStatusBuilderMockRecorder) DoAddonRepositoryCheck() *MockIStatusBuilderDoAddonRepositoryCheckCall {
-	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DoAddonRepositoryCheck", reflect.TypeOf((*MockIStatusBuilder)(nil).DoAddonRepositoryCheck))
-	return &MockIStatusBuilderDoAddonRepositoryCheckCall{Call: call}
-}
-
-// MockIStatusBuilderDoAddonRepositoryCheckCall wrap *gomock.Call
-type MockIStatusBuilderDoAddonRepositoryCheckCall struct {
-	*gomock.Call
-}
-
-// Return rewrite *gomock.Call.Return
-func (c *MockIStatusBuilderDoAddonRepositoryCheckCall) Return(arg0 error) *MockIStatusBuilderDoAddonRepositoryCheckCall {
-	c.Call = c.Call.Return(arg0)
-	return c
-}
-
-// Do rewrite *gomock.Call.Do
-func (c *MockIStatusBuilderDoAddonRepositoryCheckCall) Do(f func() error) *MockIStatusBuilderDoAddonRepositoryCheckCall {
-	c.Call = c.Call.Do(f)
-	return c
-}
-
-// DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIStatusBuilderDoAddonRepositoryCheckCall) DoAndReturn(f func() error) *MockIStatusBuilderDoAddonRepositoryCheckCall {
-	c.Call = c.Call.DoAndReturn(f)
-	return c
-}
-
 // DoBinaryCheck mocks base method.
 func (m *MockIStatusBuilder) DoBinaryCheck() error {
 	m.ctrl.T.Helper()

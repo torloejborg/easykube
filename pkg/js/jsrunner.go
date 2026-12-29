@@ -101,7 +101,8 @@ func (jsu *JsUtils) ExecAddonScript(a core.IAddon) error {
 }
 
 // GetPseudoJsIncludes Concatenates all the library javascript functions found in the _jslib directory into
-// one string and returns it for loading in the JS vm.
+// one string and returns it for loading in the JS vm. Files are joined with a newline so a missing
+// trailing newline in one file cannot swallow the first line of the next.
 func (jsu *JsUtils) GetPseudoJsIncludes() string {
 	jsScriptDir := filepath.Join(jsu.AddonRoot, constants.JsLib)
 	data := make([]string, 0)
@@ -126,7 +127,7 @@ func (jsu *JsUtils) GetPseudoJsIncludes() string {
 			panic(err)
 		}
 
-		return strings.Join(data, "")
+		return strings.Join(data, "\n")
 	} else {
 		return ""
 	}

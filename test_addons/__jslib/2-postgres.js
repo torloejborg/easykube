@@ -77,7 +77,7 @@ class Postgres {
      *
      */
     runLocalScript(localSource, targetDatabase) {
-        const uuid = utils.newUUID();
+        const uuid = utils.uuid();
         const cmd = "psql";
         const args = [
             "-v", "ON_ERROR_STOP=1",
@@ -97,5 +97,3 @@ class Postgres {
 }
 
 const postgres = new Postgres();
-
-// newline at end-of-file is needed

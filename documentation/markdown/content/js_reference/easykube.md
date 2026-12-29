@@ -1,14 +1,14 @@
 # Easykube API Reference
 
-## Ek
+## Easykube
 
-The Easykube addon API, available to addon scripts as the global `_ek`.
+the easykube addon API, available to addon scripts and the REPL as the global easykube
 
 <a id="addonDir"></a>
 
 ### addonDir
 
-Returns the directory of the current addon being evaluated. When an addon name is supplied, the directory of that addon is returned instead, or an empty string if the addon does not exist.
+Gets the directory of the current addon being evaluated. When an addon name is supplied, the directory of that addon is returned instead, or an empty string if the addon does not exist
 
 ```typescript
 addonDir(addon?: string): string
@@ -26,7 +26,7 @@ addonDir(addon?: string): string
 
 ### thenApply
 
-Applies a single YAML resource with kubectl.
+Applies a single yaml resource with kubectl
 
 ```typescript
 thenApply(manifest: string): this
@@ -36,25 +36,25 @@ thenApply(manifest: string): this
 
 | Name | Type | Description |
 |---|---|---|
-| `manifest` | `string` | The YAML file to apply. The path must be relative to the executing addon script |
+| `manifest` | `string` | The yaml file to apply the path must be relative to the executing addon script |
 
 <a id="config"></a>
 
 ### config
 
-Returns the loaded Easykube configuration as a plain object — the same configuration used by the Easykube command line.
+Returns the loaded easykube configuration as a plain object, the same configuration used by the easykube commandline
 
 ```typescript
 config(): object
 ```
 
-**Returns** — the Easykube configuration, with keys such as addon-root, config-dir, persistence-dir, and mirror-registries
+**Returns** — the easykube configuration, keys such as addon-root, config-dir, persistence-dir and mirror-registries
 
 <a id="copyFile"></a>
 
 ### copyFile
 
-Copies a local file to a container in a pod. This is done on a best-effort basis. A pod can have many containers. If two (or more) containers exist that match the partial container name, the first becomes the target. Limitation: the destination MUST target a deployment — you cannot target a bare container. This is why you must specify a deployment name. Also, `tar` must be available in the container.
+Copies a local file to a container in a pod. This is done by best effort. A pod can have many containers. If two (or more) containers exist which matches the partial container name, the first becomes the target. Limitation; The destination MUST be aimed at a deployment, you cannot target a bare container. This is why you must specify a deployment name. Also tar must be available in the container.
 
 ```typescript
 copyFile(deployment: string, namespace: string, container: string, source: string, destination: string): this
@@ -68,16 +68,16 @@ copyFile(deployment: string, namespace: string, container: string, source: strin
 | `namespace` | `string` | Where the target deployment lives |
 | `container` | `string` | A partial name of the target container |
 | `source` | `string` | Source file, relative to the *.ek.js module definition |
-| `destination` | `string` | Destination file in container; the destination must be writable |
+| `destination` | `string` | Destination file in container, destination must be writeable |
 
 <a id="createSecret"></a>
 
 ### createSecret
 
-Creates a secret in a given namespace.
+Creates a secret in a given namespace
 
 ```typescript
-createSecret(namespace: string, name: string, data: Map<string, string>): this
+createSecret(namespace: string, name: string, data: Record<string, string>): this
 ```
 
 **Parameters**
@@ -86,13 +86,13 @@ createSecret(namespace: string, name: string, data: Map<string, string>): this
 |---|---|---|
 | `namespace` | `string` | target namespace for secret |
 | `name` | `string` | name of secret |
-| `data` | `Map<string, string>` | the secret as key/value pairs |
+| `data` | `Record<string, string>` | the secret as key/value pairs |
 
 <a id="exec"></a>
 
 ### exec
 
-Runs a command on the host OS and returns a result object with onSuccess and onFail callbacks. The command must be resolvable on the PATH.
+Runs a command on the host OS and returns a result object with onSuccess and onFail callbacks. The command must be resolvable on the PATH
 
 ```typescript
 exec(command: string, args: string[]): this
@@ -111,7 +111,7 @@ exec(command: string, args: string[]): this
 
 ### env
 
-Fetches the value of an environment variable
+Fetch the value of an environment variable
 
 ```typescript
 env(key: string): string
@@ -129,7 +129,7 @@ env(key: string): string
 
 ### kustomize
 
-Runs `kustomize build` for this addon. Its output is saved to .out.yaml in the addon directory.
+Runs kustomize build for this addon, its output is saved to .out.yaml in the addon directory
 
 ```typescript
 kustomize(): this
@@ -139,10 +139,10 @@ kustomize(): this
 
 ### getSecret
 
-Reads a secret by name in a given namespace.
+Reads a secret by name in a given namespace
 
 ```typescript
-getSecret(namespace: string, name: string): Map<string, string>
+getSecret(namespace: string, name: string): Record<string, string>
 ```
 
 **Parameters**
@@ -158,7 +158,7 @@ getSecret(namespace: string, name: string): Map<string, string>
 
 ### checkout
 
-Runs Git operations: clone, check out, and pull.
+Runs git operations; clone, check out and pull
 
 ```typescript
 checkout(repo: string, branch: string, destination: string): this
@@ -169,14 +169,14 @@ checkout(repo: string, branch: string, destination: string): this
 | Name | Type | Description |
 |---|---|---|
 | `repo` | `string` | source or remote repository |
-| `branch` | `string` | which branch to check out |
+| `branch` | `string` | which branch to checkout |
 | `destination` | `string` | target directory for checkout, relative to the current addon |
 
 <a id="sparseCheckout"></a>
 
 ### sparseCheckout
 
-Sparse-clones a Git repository.
+sparse clones a git repo
 
 ```typescript
 sparseCheckout(repo: string, branch: string, source: string[], destination: string): this
@@ -195,7 +195,7 @@ sparseCheckout(repo: string, branch: string, source: string[], destination: stri
 
 ### helmTemplate
 
-Renders a Helm chart and writes the output to a file.
+Renders a Helm chart and writes the output to file
 
 ```typescript
 helmTemplate(chart: string, values: string, destination: string, namespace?: string, releaseName?: string): this
@@ -215,10 +215,10 @@ helmTemplate(chart: string, values: string, destination: string, namespace?: str
 
 ### http
 
-Performs an HTTP request and returns a result object with onSuccess and onFail callbacks. onSuccess is invoked for 2xx responses, onFail for anything else or on transport errors.
+Performs an http request and returns a result object with onSuccess and onFail callbacks. onSuccess is invoked for 2xx responses, onFail for anything else or on transport errors
 
 ```typescript
-http(url: string, method?: string, headers?: Map<string, string>, body?: string): this
+http(url: string, method?: string, headers?: Record<string, string>, body?: string): this
 ```
 
 **Parameters**
@@ -226,8 +226,8 @@ http(url: string, method?: string, headers?: Map<string, string>, body?: string)
 | Name | Type | Description |
 |---|---|---|
 | `url` | `string` | the url to request |
-| `method` (optional) | `string` | the HTTP method, defaults to GET |
-| `headers` (optional) | `Map<string, string>` | request headers |
+| `method` (optional) | `string` | the http method, defaults to GET |
+| `headers` (optional) | `Record<string, string>` | request headers |
 | `body` (optional) | `string` | the request body |
 
 **Returns** — the result object with onSuccess(fn) and onFail(fn) callbacks, the response body is passed to the callback
@@ -236,7 +236,7 @@ http(url: string, method?: string, headers?: Map<string, string>, body?: string)
 
 ### keyValue
 
-Use in conjunction with the command-line `-kv` argument(s).
+Use in conjunction with the commandline -kv argument(s)
 
 ```typescript
 keyValue(key: string): string
@@ -246,7 +246,7 @@ keyValue(key: string): string
 
 | Name | Type | Description |
 |---|---|---|
-| `key` | `string` | The key specified on the command line |
+| `key` | `string` | The key specified on the commandline |
 
 **Returns** — the value of the key, or undefined when the key is not present in the -kv input
 
@@ -254,33 +254,33 @@ keyValue(key: string): string
 
 ### preload
 
-Preloads images.
+preloads images
 
 ```typescript
-preload(map: Map<string, string>): this
+preload(map: Record<string, string>): this
 ```
 
 **Parameters**
 
 | Name | Type | Description |
 |---|---|---|
-| `map` | `Map<string, string>` | key is source image, value is destination to push to the local registry |
+| `map` | `Record<string, string>` | key is source image, value is destination to push to the local registry |
 
 <a id="processExternalSecrets"></a>
 
 ### processExternalSecrets
 
-Post-processes external secrets from the External Secret Operator (ESO). The secret data is sourced from the source map, transformed, and created as regular Kubernetes secrets in the given namespace.
+Post-processes external secrets from the External Secret Operator (ESO). The secret data is sourced from the source map, transformed and created as regular kubernetes secrets in the given namespace
 
 ```typescript
-processExternalSecrets(source: Map<string, Map<string, string>>, namespace: string, manifest: string): this
+processExternalSecrets(source: Record<string, Record<string, string>>, namespace: string, manifest: string): this
 ```
 
 **Parameters**
 
 | Name | Type | Description |
 |---|---|---|
-| `source` | `Map<string, Map<string, string>>` | a structure as a source for generated secrets, keyed by addon name |
+| `source` | `Record<string, Record<string, string>>` | a structure as a source for generated secrets, keyed by addon name |
 | `namespace` | `string` | the namespace where the generated secrets are created |
 | `manifest` | `string` | a specific rendered manifest to process, relative to the addon directory, defaults to .out.yaml |
 
@@ -288,7 +288,7 @@ processExternalSecrets(source: Map<string, Map<string, string>>, namespace: stri
 
 ### restartDeployment
 
-Restarts a given deployment.
+restarts a given deployment
 
 ```typescript
 restartDeployment(name: string, namespace: string): this
@@ -305,7 +305,7 @@ restartDeployment(name: string, namespace: string): this
 
 ### runCommand
 
-Runs a command in a container.
+runs a command in a container
 
 ```typescript
 runCommand(deployment: string, namespace: string, command: string, args: string[]): this
@@ -326,25 +326,27 @@ runCommand(deployment: string, namespace: string, command: string, args: string[
 
 ### skopeoPreload
 
-Runs the `skopeo` tool to copy an image from a source to a destination, typically to the local registry.
+Runs the skopeo tool to copy an image from source to destination, typically to the local registry
 
-This saves bandwidth and makes subsequent installations faster. Unlike `preload`, source images are not stored in your Docker context, thus saving disk space.
+this saves bandwidth, and will make subsequent installations faster, unlike preload, source images
+
+are not stored in your docker context, thus saving disk-space
 
 ```typescript
-skopeoPreload(images: Map<string, string>): this
+skopeoPreload(images: Record<string, string>): this
 ```
 
 **Parameters**
 
 | Name | Type | Description |
 |---|---|---|
-| `images` | `Map<string, string>` | map of images |
+| `images` | `Record<string, string>` | map of images |
 
 <a id="waitForCRD"></a>
 
 ### waitForCRD
 
-Waits until a custom resource definition appears in the cluster. (Operators exemplify this issue: it can take some time for an operator to apply its own resources.)
+Waits until a custom resource definition appears in the cluster. (Operators exemplifies this issue, it can take some time for an operator to apply its own resources)
 
 ```typescript
 waitForCRD(group: string, version: string, kind: string, timeout: number): this
@@ -354,16 +356,16 @@ waitForCRD(group: string, version: string, kind: string, timeout: number): this
 
 | Name | Type | Description |
 |---|---|---|
-| `group` | `string` | group name of the CRD |
-| `version` | `string` | version of the CRD |
-| `kind` | `string` | type of the CRD |
+| `group` | `string` | group name of crd |
+| `version` | `string` | version of the crd |
+| `kind` | `string` | type of crd |
 | `timeout` | `number` | seconds to wait before timeout |
 
 <a id="waitForDeployment"></a>
 
 ### waitForDeployment
 
-Waits for a deployment to become ready. Times out after 1 minute.
+Wait for some deployment to become ready, times out after 1 minute
 
 ```typescript
 waitForDeployment(deployment: string, namespace: string): this
@@ -378,16 +380,16 @@ waitForDeployment(deployment: string, namespace: string): this
 
 ## Utils
 
-The Easykube utility API, available to addon scripts as the global `_utils`.
+the easykube utility API, available to addon scripts and the REPL as the global utils
 
 <a id="uuid"></a>
 
 ### uuid
 
-Generates a random v4 UUID.
+generate a random v4 uuid
 
 ```typescript
 uuid(): string
 ```
 
-**Returns** — the random UUID
+**Returns** — the random uuid

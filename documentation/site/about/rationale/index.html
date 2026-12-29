@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="A tool for learning kubernetes, run various stacks, develop complex applications locally">
+	<meta name="description" content="A tool for learning Kubernetes, run various stacks, and develop complex applications locally">
 	<title>Rationale · Easykube Documentation</title>
 	<link rel="stylesheet" href="../../css/style.css">
 	<link rel="icon" href="data:,">
@@ -92,18 +92,18 @@
 <p class="admonition"><em>
 Easykube aims to enable shared development "platforms" via its companion addon repositories.
 </em></p>
-<p>If Kubernetes are used for workloads, why not re-use the stuff already written? The devops team must have produced something you can reuse. Experiment, develop locally. Break stuff, try again.</p>
-<p>Easykube is designed to be a team and individual enabler: Everyone can install and work with a cloud-native application&rsquo;s particular stack locally, all without causing trouble in shared environments.</p>
+<p>If Kubernetes is used for workloads, why not reuse the stuff already written? The DevOps team must have produced something you can reuse. Experiment, develop locally. Break stuff, try again.</p>
+<p>Easykube is designed to be a team and individual enabler: everyone can install and work with the particular stack of a cloud-native application locally, all without causing trouble in shared environments.</p>
 <p><a id="rationale-easykube"></a></p>
 <p><strong>What is it?</strong></p>
 <p>Easykube is built using the <a href="https://kind.sigs.k8s.io/">Kind</a> project (Kubernetes in Docker) and the <a href="https://github.com/dop251/goja">Goja</a> JavaScript runtime Go library.</p>
 <p>It bootstraps a single-node Kind cluster with opinionated modifications.</p>
-<p>It automatically sets up a local <a href="https://zotregistry.dev/v2.1.15/">zot</a> docker registry for the cluster and connects it.</p>
+<p>It automatically sets up a local <a href="https://zotregistry.dev/v2.1.15/">zot</a> Docker registry for the cluster and connects it.</p>
 <p>Based on available addons, a Kind cluster configuration is generated for the particular addon repository&rsquo;s shape. Port forwarding and storage requirements are handled automatically.</p>
-<p>Persistent data (if used) survives cluster deletion and recreation. Databases files and downloaded images remain intact.</p>
-<p>Addon installation is programmable via the embedded JavaScript library. Highly customizable and extensible; Provision databases, caches, inject secrets, patch deployments - It&rsquo;s local, do things not possible on the real cluster.</p>
+<p>Persistent data (if used) survives cluster deletion and recreation. Database files and downloaded images remain intact.</p>
+<p>Addon installation is programmable via the embedded JavaScript library. Highly customizable and extensible: provision databases and caches, inject secrets, and patch deployments — it&rsquo;s local, so you can do things that are not possible on the real cluster.</p>
 <p>Easykube has built-in dependency resolution. Addons can depend on other addons. If you have a large-ish system, with some planning, you can choose to install only the parts you need.</p>
-<p>A CoreDNS hack lets you access everything from &ldquo;localtest.me&rdquo; — never touch the /etc/hosts (or c:\windows\system32\drivers\etc\hosts) file again. If your addon workloads define many ingresses, you can still make everything work locally.</p>
+<p>A CoreDNS hack lets you access everything via &ldquo;localtest.me&rdquo; — you never touch the /etc/hosts (or c:\windows\system32\drivers\etc\hosts) file again. If your addon workloads define many ingresses, you can still make everything work locally.</p>
 <p><a id="rationale-dowith"></a></p>
 <h2 id="easykube-can-help-you-with">Easykube can help you with</h2>
 <ul>
@@ -111,34 +111,34 @@ Easykube aims to enable shared development "platforms" via its companion addon r
 <p>Enabling your team to install and run your cloud-native application(s) locally.</p>
 </li>
 <li>
-<p>Break things; it&rsquo;s OK. Just start over - We learn every day!</p>
+<p>Break things; it&rsquo;s OK. Just start over — we learn every day!</p>
 </li>
 <li>
-<p>Effortlessly spin up local development stacks: Databases, Web servers, Caches, Workflow engines, OAuth servers, S3-compatible storage - If it runs in kubernetes (or Docker/Podman) - It runs on Easykube.</p>
+<p>Effortlessly spin up local development stacks: databases, web servers, caches, workflow engines, OAuth servers, S3-compatible storage — if it runs in Kubernetes (or Docker/Podman), it runs on Easykube.</p>
 </li>
 <li>
-<p>Kubernetes can be complicated, use Easykube as a gateway-drug for new team members - Let them experience the challenges of distributed systems firsthand, on their own machines first.</p>
+<p>Kubernetes can be complicated — use Easykube as a gateway drug for new team members, and let them experience the challenges of distributed systems firsthand, on their own machines first.</p>
 </li>
 </ul>
 <p><a id="rationale-donot"></a></p>
 <h2 id="when-not-to-use-easykube">When not to use Easykube</h2>
 <ul>
 <li>
-<p>Not using kubernetes, and don&rsquo;t care about it.</p>
+<p>You are not using Kubernetes and don&rsquo;t care about it.</p>
 </li>
 <li>
-<p>If you have a multitude of microservices (say, 20+) - Easykube might not be the thing you are looking for (unless developers are issued powerful machines). Continue putting credits in the cloud providers slot machine.</p>
+<p>If you have a multitude of microservices (say, 20+), Easykube might not be the tool you are looking for (unless your developers are issued powerful machines). Then keep putting credits into the cloud providers&rsquo; slot machine.</p>
 </li>
 <li>
-<p>Never, ever, spin up easykube in a production setting, or use it for something really important. It&rsquo;s meant for trashing; Try, fail, start over. Run your real workloads on a secured cluster. Easykube is built for local development only.</p>
+<p>Never, ever, spin up Easykube in a production setting, or use it for something really important. It&rsquo;s meant for trashing: try, fail, start over. Run your real workloads on a secured cluster. Easykube is built for local development only.</p>
 </li>
 </ul>
 <h2 id="when-to-use-easykube">When to use Easykube</h2>
-<p>Starting some pods in a cluster is nice, but easykube is a developer tool, so how can a local cluster help? Everything (almost) Easykube do, could be done with a docker compose-file without all the kubernetes stuff.</p>
+<p>Starting some pods in a cluster is nice, but Easykube is a developer tool, so how can a local cluster help? Almost everything Easykube does could be done with a Docker Compose file, without all the Kubernetes stuff.</p>
 <p>True.</p>
-<p>However, once you are familiar with installing addons and juggling kubernetes manifests, and your production environment is on Kubernetes anyway, the real power of Easykube is revealed - You gain logical parity.</p>
-<p>Containerized applications have the disadvantage that containers (in many ecosystems) must be rebuilt and re-started / redeployed for every change made - when a CI pipeline is involved, this becomes especially troublesome.</p>
-<p>Read about a near optimal workflow <a href="../../gettingstarted/using/#_a_near_optimal_workflow">here</a>.</p>
+<p>However, once you are familiar with installing addons and juggling Kubernetes manifests, and your production environment is on Kubernetes anyway, the real power of Easykube is revealed: you gain logical parity.</p>
+<p>Containerized applications have the disadvantage that containers (in many ecosystems) must be rebuilt and restarted or redeployed for every change — when a CI pipeline is involved, this becomes especially troublesome.</p>
+<p>Read about a near-optimal workflow <a href="../../gettingstarted/using/#_a_near_optimal_workflow">here</a>.</p>
 
 </article>
 		</main>

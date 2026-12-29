@@ -3,6 +3,7 @@
 .idea
 .vscode
 .continue
+.opencode
 /build
 /dist
 vendor

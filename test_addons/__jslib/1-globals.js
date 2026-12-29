@@ -6,5 +6,3 @@
 EASYKUBE_BINARY_COMPAT="~3.0";
 
 const registry_host = "registry.localtest.me:5001";
-
-// newline at end-of-file is needed
