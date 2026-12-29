@@ -7,5 +7,5 @@ Easykube->Docker : pull registry image
 Easykube->Kind: create cluster
 note right: Kind configuration dynamically\ncreated based on the entire set of addons
 Easykube->Docker: create local registry
-Easykube->Kubernetes: patch coredns
+Easykube->Kubernetes: patch CoreDNS
 @enduml

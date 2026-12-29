@@ -4,23 +4,23 @@ title: "Internals"
 
 <a id="internals-internals"></a>
 
-On this page we describe some of the internals, and how easykube differs from a plain Kind instance.
+On this page we describe some of the internals, and how Easykube differs from a plain Kind instance.
 
 ## Local image registry
 
-The local registry is a [zot](https://zotregistry.dev) instance, the local image cache. You can use the registry as a pull through registry (if enabled), or push images directly into it (default behavior)
+The local registry is a [zot](https://zotregistry.dev) instance — the local image cache. You can use the registry as a pull-through registry (if enabled), or push images directly into it (default behavior).
 
-> **Caution:** By default, zot is not configured for sync (it will not check upstream images), depending on your use-case this can be enabled. However, we recommend enabling this feature if you primarily use private registries - otherwise Zot can be aggressive in its communication with upstreams, and incur rate-limits, this is especially true for dockerhub without a personal access token.
+> **Caution:** By default, zot is not configured for sync (it will not check upstream images), but depending on your use case this can be enabled. We recommend enabling this feature if you primarily use private registries; otherwise zot can be aggressive in its communication with upstreams and incur rate limits — this is especially true for Docker Hub without a personal access token.
 
 `easykube stop` will stop the registry and kind-control plane.
 
 `easykube start` will attempt to start the registry and kind-control plane.
 
-Whenever your easykube cluster is recreated, there is no need to pull images from the internet. The images are cached, and will be pulled from the local registry.
+Whenever your Easykube cluster is recreated, there is no need to pull images from the internet. The images are cached, and will be pulled from the local registry.
 
-The registry is configured to use HTTPS, this is because Podman refuses to use insecure registries. To make SSL errors go away generate new certificates, or install the `localtest.me.ca.crt` found in `~/.config/easykube` to your trust store.
+The registry is configured to use HTTPS, because Podman refuses to use insecure registries. To make the SSL errors go away, generate new certificates, or install the `localtest.me.ca.crt` found in `~/.config/easykube` into your trust store.
 
-> **Tip:** To enable Zot's image sync feature, edit the `~/.config/easykube/zot-config.json` file, look for the "sync->enable" section, and change to true - then restart the zot-registry docker container.
+> **Tip:** To enable zot's image sync feature, edit the `~/.config/easykube/zot-config.json` file, look for the "sync->enable" section, and change it to true — then restart the zot-registry Docker container.
 
 <a id="internals-dns"></a>
 
@@ -32,11 +32,11 @@ Easykube takes advantage of this by configuring ingresses to use this hostname. 
 
 In the past, we would have had to manually create a virtual host and add an entry in our hosts file.
 
-Sometimes services inside easykube need to resolve names like something.localtest.me. This won't work because 127.0.0.1 does not point to any [ClusterIP](https://kubernetes.io/docs/concepts/services-networking/service/#type-clusterip).
+Sometimes services inside Easykube need to resolve names like something.localtest.me. This won't work because 127.0.0.1 does not point to any [ClusterIP](https://kubernetes.io/docs/concepts/services-networking/service/#type-clusterip).
 
-We can get around this by emulating something called split-DNS. Depending on which network you originate from, a different IP address is resolved.
+We can get around this by emulating something called split-DNS: depending on which network you originate from, a different IP address is resolved.
 
-When easykube is created, the Kubernetes CoreDNS service is patched to intercept addresses from *.localtest.me. Below is an excerpt from the CoreDNS config that accomplishes this:
+When Easykube is created, the Kubernetes CoreDNS service is patched to intercept addresses from *.localtest.me. Below is an excerpt from the CoreDNS config that accomplishes this:
 
 ```text
 rewrite stop {

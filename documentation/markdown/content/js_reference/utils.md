@@ -8,7 +8,7 @@ title: "Utils API Reference"
 
 ### newUUID
 
-Generates a new UUID
+Generates a new UUID.
 
 ```javascript
 newUUID()
@@ -18,7 +18,7 @@ newUUID()
 
 ### sparseCheckout
 
-Downloads a particular directory in a git repository
+Downloads a particular directory from a Git repository.
 
 ```javascript
 sparseCheckout(repository, branch, directories, destination)
@@ -37,7 +37,7 @@ sparseCheckout(repository, branch, directories, destination)
 
 ### checkout
 
-Downloads a particular directory in a git repository
+Downloads particular directories from a Git repository.
 
 ```javascript
 checkout(repository, branch, directories, destination)

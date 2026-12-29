@@ -2,7 +2,7 @@
 title: "Contributing"
 ---
 
-This is an open-source project, pull requests are welcome.
+This is an open-source project; pull requests are welcome.
 
 Use Nix to get all the tools you need for development.
 A Nix flake provides three shell variants:

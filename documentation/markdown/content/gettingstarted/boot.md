@@ -4,11 +4,11 @@ title: "Boot"
 
 <a id="boot"></a>
 
-Prerequisite: ⬅️ [easykube configured](../configure/#configure)
+Prerequisite: ⬅️ [Easykube configured](../configure/#configure)
 
-Now you're ready to boot easykube
+Now you're ready to boot Easykube.
 
-🖥 `$ easykube boot` is the main command for operating easykube, try it out. You should see the following output
+🖥 `$ easykube boot` is the main command for operating Easykube — try it out. You should see the following output:
 
 ```text
 ✔ ensure container runtime
@@ -57,19 +57,19 @@ Addon: "postgres.ek.js"
         - /home/jane/.config/easykube/persistence/postgres-data -> /storage/pg-data
 ```
 
-Some of the lines with beginning with ✔ might be greyed out, this is because we try to keep each step in the booting process idempotent.
+Some of the lines beginning with ✔ might be grayed out. This is because we try to keep each step in the boot process idempotent.
 
-The cluster creation report tells us how each addon influenced the kind configuration. You can inspect the kind config by viewing the file `~/.config/easykube/easykube-cluster.yaml`
+The cluster creation report tells us how each addon influenced the Kind configuration. You can inspect the Kind config by viewing the file `~/.config/easykube/easykube-cluster.yaml`
 
-*booting a new easykube cluster*
+*booting a new Easykube cluster*
 
-![Booting a new easykube cluster](../../images/boot.svg)
+![Booting a new Easykube cluster](../../images/boot.svg)
 
 ## Reloading configuration changes
 
-There are some limitations on what can be reloaded, for instance, if you create an addon that expose a new port or defines storage, you will need to destroy and re-create the cluster (because docker containers are immutable)
+There are some limitations on what can be reloaded. For instance, if you create an addon that exposes a new port or defines storage, you will need to destroy and re-create the cluster (because Docker containers are immutable).
 
-However, mirror registries can be configured at will. Simply add a new registry to the main configuration file `~/.config/easykube/config.yaml` and re-issue 🖥 `easykube boot` then you should see green lines like.
+However, mirror registries can be configured at will. Simply add a new registry to the main configuration file `~/.config/easykube/config.yaml` and re-issue 🖥 `easykube boot`, and you should see green lines like:
 
 ```text
 ✔ re-configure zot registry
@@ -81,11 +81,11 @@ Easykube manages the zot configuration files whenever the boot command is invoke
 
 <a id="interact-with-easykube"></a>
 
-## Interacting with easykube
+## Interacting with Easykube
 
-Whenever we use kubectl to interact with a cluster, kubectl expects a `context` to be available, normally contexts lives in the `~/.kube/config` file. However, easykube will not interact with that config file. It creates its own `~/.kube/easykube` file.
+Whenever we use kubectl to interact with a cluster, kubectl expects a `context` to be available; normally, contexts live in the `~/.kube/config` file. However, Easykube will not interact with that config file — it creates its own `~/.kube/easykube` file.
 
-If you get warning about not being able to interact with the cluster when running easykube, then You should set the KUBECONFIG environment variable to include the easykube file.
+If you get a warning about not being able to interact with the cluster when running Easykube, then you should set the KUBECONFIG environment variable to include the Easykube file.
 
 *setting the KUBECONFIG environment variable*
 
@@ -96,4 +96,4 @@ export KUBECONFIG=/homedir/.kube/config:/homedir/.kube/easykube
 Next steps:
 
 * Discover ➡️ [how to use addons](../../addons/)
-* Read about ➡️ [the internals of easykube](../internals/)
+* Read about ➡️ [the internals of Easykube](../internals/)

@@ -8,7 +8,7 @@ title: "Postgres API Reference"
 
 ### create
 
-Creates a new database in Postgres, the database will only be created if not exists
+Creates a new database in Postgres. The database will only be created if it does not already exist.
 
 ```javascript
 create(database, schema, force)
@@ -18,9 +18,9 @@ create(database, schema, force)
 
 | Name | Type | Description |
 |---|---|---|
-| `database` | string | Database name. Owner will the same as database, e.g. mydb, will yield a user mydb. |
+| `database` | string | Database name. The owner will be the same as the database, e.g. `mydb` will yield a user `mydb` |
 | `schema` | `Array<string>` | An optional list of schemas to create, schemas will be owned by the database user |
-| `force` | boolean | if true, the existing database will be dropped and recreated |
+| `force` | boolean | If true, the existing database will be dropped and recreated. |
 
 **Returns**
 
@@ -30,7 +30,7 @@ create(database, schema, force)
 
 ### runLocalScript
 
-Applies a local sql script to a target database
+Applies a local SQL script to a target database.
 
 ```javascript
 runLocalScript(localSource, targetDatabase)
@@ -40,7 +40,7 @@ runLocalScript(localSource, targetDatabase)
 
 | Name | Type | Description |
 |---|---|---|
-| `localSource` | string | Filename of your local SQL script, filename must be relative to the addon *.ek.js file |
+| `localSource` | string | Filename of your local SQL script; the filename must be relative to the addon's *.ek.js file |
 | `targetDatabase` | string | The database in which to apply the SQL script |
 
 **Returns**

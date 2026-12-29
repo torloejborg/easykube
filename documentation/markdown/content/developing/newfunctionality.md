@@ -85,4 +85,4 @@ Run:
 ## Keeping up-to-date
 
 If you forked the repository, bought into the Nix philosophy, and think things
-should be stable and reproducible. Just remember, after each new depencney added you should run `make gomod2nix`. This will sync go-packages to a known, reproducible state.
+should be stable and reproducible, just remember: after each new dependency is added, you should run `make gomod2nix`. This will sync the Go packages to a known, reproducible state.

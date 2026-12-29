@@ -8,25 +8,25 @@ Welcome! On these pages you will find guides on how to install, operate, and ext
 
 ## Installation
 
-You can install Easykube in a few ways; here are some of the paths you can choose.
+You can install Easykube in a few ways. Here are some of the paths you can choose.
 
-Please note that pre-built easykube binaries do exist for Windows, Linux, and macOS (Binaries for macOS are not signed with Apple). Easykube can run on Windows, but it's recommended to run easykube in WSL2 or a pure Linux environment. Apple users should build from source.
+Please note that prebuilt Easykube binaries exist for Windows, Linux, and macOS (the macOS binaries are not signed by Apple). Easykube can run on Windows, but it is recommended to run it in WSL2 or a pure Linux environment. Apple users should build from source.
 
-Starting clean, we recommended to use the Nix approach. (You can download a binary, but external binary dependencies must be explicitly managed by **yourself**)
+Starting from scratch, we recommend using the Nix approach. (You can download a binary, but the external binary dependencies must then be managed **yourself**.)
 
 <a id="install-nix"></a>
 
 ### Nix
 
-You can use [nix](https://nixos.org/download/#download-nix) to speed up the process. This will build from source and grab the required dependent binaries.
+You can use [nix](https://nixos.org/download/#download-nix) to speed up the process. This will build from source and grab the required dependency binaries.
 
 `nix develop github:/torloejborg/easykube`
 
-The Above command will fetch and build from sources, automatically make available the required binary dependencies (except Docker). Then, you will be dropped into a shell with all tooling available and can start using easykube.
+The command above will fetch and build from source, and automatically make the required binary dependencies available (except Docker). You will then be dropped into a shell with all the tooling available, ready to start using Easykube.
 
 > **Tip: nix (~/.config/nix/nix.conf)**
 >
-> You may have to add the following to your nix.conf in order to silence Nix warnings:
+> You may have to add the following to your nix.conf to silence the Nix warnings:
 >
 > ```text
 > extra-experimental-features = nix-command
@@ -35,7 +35,7 @@ The Above command will fetch and build from sources, automatically make availabl
 >
 > The Nix flake has three shells. The default `nix develop github:/torloejborg/easykube` will build easykube from source and run tests.
 >
-> If you cloned the repository, enter the directory and issue `nix develop .#light` This will drop you into a shell with supporting tools, no build test stage. Useful for development. Build with `go build`
+> If you cloned the repository, enter the directory and issue `nix develop .#light`. This will drop you into a shell with the supporting tools, but no build or test stage. Useful for development. Build with `go build`.
 >
 > To contribute documentation, invoke the third shell.
 > `nix develop .#docs`. This installs the Hugo toolchain. Edit the Markdown files, render with `make hugo`.
@@ -45,7 +45,7 @@ The Above command will fetch and build from sources, automatically make availabl
 ### Manual Installation
 
 Download the latest easykube binary for your platform [here](https://github.com/torloejborg/easykube/releases).
-Extract the archive, rename the binary to `easykube`, `ek`, or whatever you prefer, make sure it is on your system's PATH.
+Extract the archive, rename the binary to `easykube`, `ek`, or whatever you prefer, and make sure it is on your system's PATH.
 
 Use a package manager or download the following software yourself:
 
@@ -56,7 +56,7 @@ Use a package manager or download the following software yourself:
 * [k9s](https://k9scli.io/topics/install/) (optional)
 * [skopeo](https://github.com/containers/skopeo) (optional, however some addons might require it)
 
-> **Caution:** On some Linux systems, installing the above packages via snap has proved troublesome for easykube. It may work for you; it may not.
+> **Caution:** On some Linux systems, installing the above packages via snap has proved troublesome for Easykube. It may work for you; it may not.
 
 <a id="install-postcheck"></a>
 
@@ -85,6 +85,6 @@ Inspecting binary dependencies
 ...
 ```
 
-If the checks for the dependent binaries passed. Proceed to configuration. If you get a warning about version mismatches for binaries, rectify, or try your luck.
+If the checks for the dependency binaries passed, proceed to configuration. If you get a warning about version mismatches for binaries, rectify them, or try your luck.
 
-Next: proceed to ➡️ [configure easykube](../configure/#configure)
+Next: proceed to ➡️ [configure Easykube](../configure/#configure)

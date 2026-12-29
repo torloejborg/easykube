@@ -4,9 +4,9 @@ title: "Configuration"
 
 <a id="configure"></a>
 
-Prerequisite: ⬅️ [easykube installed](../install/#install-install)
+Prerequisite: ⬅️ [Easykube installed](../install/#install-install)
 
-You configure easykube with the 🖥 `config` command
+You configure Easykube with the 🖥 `config` command.
 
 *easykube config --help*
 
@@ -60,10 +60,10 @@ mirror-registries:
   - registry-url: https://registry.k8s.io
 ```
 
-1. This is where you cloned an addon repository, use the default repo as an inspiration for your own stack
-2. This where were your application stores data, cached images also live here
-3. It's possible to run easykube on podman, refer to the container runtimes page for details
-4. registries defined here automatically provide configuration for the zot container registry.
+1. This is where you cloned the addon repository. Use the default repo as inspiration for your own stack.
+2. This is where your application stores data. Cached images also live here.
+3. It is possible to run Easykube on Podman; refer to the container runtimes page for details.
+4. Registries defined here automatically provide configuration for the zot container registry.
 5. Username for your private registry
 6. Password / access token
 
@@ -73,26 +73,26 @@ If you are in an organization with an internal registry, configure that and remo
 
 ## Addons
 
-By itself, easykube is not very interesting — it cannot do anything without its companion addons. You will find addons [here](https://github.com/torloejborg/easykube-addons). Clone (or download) the repository to your local machine.
+By itself, Easykube is not very interesting — it cannot do anything without its companion addons. You will find addons [here](https://github.com/torloejborg/easykube-addons). Clone (or download) the repository to your local machine.
 
 > **Note:** The next sections assume the addon repository is placed in `/home/jane/code/easykube-addons` — adjust accordingly.
 
-When you have cloned an addon repository, proceed to configure easykube with 🖥 `easykube config --edit` - You might get an error complaining about the `VISUAL` environment variable not being set. Set it to something familiar; code, nano, vi, notepad.
+When you have cloned an addon repository, proceed to configure Easykube with 🖥 `easykube config --edit`. You might get an error complaining about the `VISUAL` environment variable not being set. Set it to something familiar, such as `code`, `nano`, `vi`, or `notepad`.
 
-> **Note:** It's possible to override the default configuration directory's location with the global argument 🖥 `easykube --config-dir <command>` or set the environment variable `EASYKUBE_CONFIG_DIR`
+> **Note:** It's possible to override the default configuration directory's location with the global argument 🖥 `easykube --config-dir <path> <command>`, or set the environment variable `EASYKUBE_CONFIG_DIR`.
 
 ## Default certificates
 
 Easykube is configured to use a default SSL certificate. The `ingress` addon and the `zot-registry` container are wired to use this certificate.
 
-The certificate is self-signed and issued by 'UFST' - to have a good out-of-the box experience, you can choose to trust the certificate found in `~/.config/easykube/localtest.me.ca.crt`
+The certificate is self-signed and issued by 'UFST'. To have a good out-of-the-box experience, you can choose to trust the certificate found in `~/.config/easykube/localtest.me.ca.crt`
 
-Install the certificate in your systems truststore
+Install the certificate in your system's trust store.
 
 **Using your own certificates**
 
-To make a self-signed certificate which you explicitly trust, you will have to make a custom distribution of Easykube.
+To make a self-signed certificate that you explicitly trust, you will have to make a custom distribution of Easykube.
 
-(fork the repository and change the certificates in `pkg/resources/data/cert`, also make sure the ingress addon will use your own certificate)
+(Fork the repository and change the certificates in `pkg/resources/data/cert`; also make sure the ingress addon uses your own certificate.)
 
-Next: proceed to ➡️ [booting easykube](../boot/#boot)
+Next: proceed to ➡️ [booting Easykube](../boot/#boot)

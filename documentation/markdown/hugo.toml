@@ -3,7 +3,7 @@ title = "Easykube Documentation"
 timeZone = "Europe/Stockholm"
 
 # relative urls throughout - the site is served from a subpath on github pages
-# (documention/site/ at torloejborg.github.io/easykube/) and relative links keep it working
+# (documentation/site/ at torloejborg.github.io/easykube/) and relative links keep it working
 # under any base path, locally and on file://
 relativeURLs = true
 
@@ -27,7 +27,7 @@ publishDir = "../site"
     ordered = false
 
 [params]
-  description = "A tool for learning kubernetes, run various stacks, develop complex applications locally"
+  description = "A tool for learning Kubernetes, run various stacks, and develop complex applications locally"
 
 [[menus.main]]
   name = "Home"
