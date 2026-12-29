@@ -36,6 +36,7 @@ api functions, meta commands and addon names.`,
 	}
 
 	cmd.Flags().String(constants.FlagKeyValue, "", "pass key/value pairs into script context")
+	cmd.Flags().BoolP(constants.FlagPull, "p", false, "Download newer local images")
 
 	rootCmd.AddCommand(cmd)
 	return cmd

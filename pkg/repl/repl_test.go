@@ -21,6 +21,7 @@ type harness struct {
 	session *Session
 	ek      *core.Ek
 	out     *bytes.Buffer
+	ctl     *gomock.Controller
 }
 
 // newTestRepl wires a session over a memory filesystem with the diamond fixture
@@ -57,7 +58,7 @@ func newTestRepl(t *testing.T, in string) *harness {
 		t.Fatal(err)
 	}
 
-	return &harness{session: session, ek: ek, out: out}
+	return &harness{session: session, ek: ek, out: out, ctl: ctl}
 }
 
 func writeAddonFile(t *testing.T, ek *core.Ek, name, script string) {
