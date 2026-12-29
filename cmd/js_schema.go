@@ -3,7 +3,6 @@ package cmd
 import (
 	"fmt"
 	"os"
-	"slices"
 
 	"github.com/spf13/cobra"
 	jsutils "github.com/torloejborg/easykube/pkg/js"
@@ -20,29 +19,7 @@ var jsDocCmd = &cobra.Command{
 		name, _ := cmd.Flags().GetString("name")
 		format, _ := cmd.Flags().GetString("format")
 
-		documented := slices.Concat(
-			jsutils.AddonDirDoc,
-			jsutils.AndThenApplyDoc,
-			jsutils.ConfigDoc,
-			jsutils.CopyFileDoc,
-			jsutils.CreateSecretDoc,
-			jsutils.ExecDoc,
-			jsutils.EkDocEnv,
-			jsutils.EkDocKustomize,
-			jsutils.GetSecretDoc,
-			jsutils.GitCheckoutDoc,
-			jsutils.GitSparseCheckoutDoc,
-			jsutils.HelmTemplateDoc,
-			jsutils.HttpDoc,
-			jsutils.KeyValueDoc,
-			jsutils.NewUuidDoc,
-			jsutils.PreloadImagesDoc,
-			jsutils.ProcessExternalSecretsDoc,
-			jsutils.RestartDeploymentDoc,
-			jsutils.RunCommandDoc,
-			jsutils.SkopeoPreloadDoc,
-			jsutils.WaitForCRDDoc,
-			jsutils.WaitForDeploymentDoc)
+		documented := jsutils.AllDocumentedFunctions()
 
 		var definitions string
 		var err error

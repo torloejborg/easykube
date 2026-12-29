@@ -2,7 +2,6 @@ package jsutils
 
 import (
 	"fmt"
-	"os"
 	"reflect"
 
 	"github.com/dop251/goja"
@@ -69,13 +68,10 @@ func (e *Easykube) checkArgs(f goja.FunctionCall, jsName string) {
 	}
 
 	if undef != 0 {
-		e.ek.Printer.FmtRed("check addon %s, Call to %s expected %d arguments, %d is missing",
-			e.AddonCtx.addon.GetName(),
-			jsName,
-			argLen,
-			undef)
-
-		os.Exit(-1)
+		// panic rather than os.Exit so a missing argument is recoverable by the
+		// addon executor (and the REPL) instead of tearing down the process
+		panic(fmt.Sprintf("call to %s in addon %s expected %d arguments, %d is missing",
+			jsName, e.AddonCtx.addon.GetName(), argLen, undef))
 	}
 }
 

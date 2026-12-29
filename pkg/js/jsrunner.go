@@ -40,7 +40,7 @@ func (ac *AddonContext) NewObject() *goja.Object {
 	return ac.vm.NewObject()
 }
 
-func NewJsUtils(ek *core.Ek, source core.IAddon, isNoop bool) core.IJsUtils {
+func NewJsUtils(ek *core.Ek, source core.IAddon, isNoop bool) *JsUtils {
 	vm := goja.New()
 
 	ac := &AddonContext{
@@ -66,6 +66,12 @@ func NewJsUtils(ek *core.Ek, source core.IAddon, isNoop bool) core.IJsUtils {
 		AddonRoot: source.GetRootDir(),
 		ek:        ek,
 	}
+}
+
+// Runtime exposes the underlying goja runtime so long-lived consumers, such as
+// the interactive REPL, can evaluate statements against a configured addon context
+func (jsu *JsUtils) Runtime() *goja.Runtime {
+	return jsu.vm
 }
 
 func (jsu *JsUtils) ExecAddonScript(a core.IAddon) error {
