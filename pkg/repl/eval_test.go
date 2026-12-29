@@ -35,14 +35,84 @@ func TestEvalPrimitives(t *testing.T) {
 func TestEvalObject(t *testing.T) {
 	h := newTestRepl(t, "")
 
-	out, err := h.session.Eval("({a: 1, b: [true]})")
+	out, err := h.session.Eval("({a: 1, b: [true], c: {d: 'x'}})")
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{`"a": 1`, `"b"`, "true"} {
+	for _, want := range []string{`"a": 1`, `"b"`, "true", `"d": "x"`} {
 		if !strings.Contains(out, want) {
 			t.Errorf("object rendering missing %q:\n%s", want, out)
 		}
+	}
+}
+
+// the _ek object is full of goja functions; rendering must collapse them to
+// ƒ name() instead of leaking *goja.Object pointers (map[addonDir:0x...])
+func TestEvalApiObjectRendering(t *testing.T) {
+	h := newTestRepl(t, "")
+
+	out, err := h.session.Eval("_ek")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{`"addonDir": "ƒ addonDir()"`, `"kustomize": "ƒ kustomize()"`} {
+		if !strings.Contains(out, want) {
+			t.Errorf("_ek rendering missing %q:\n%s", want, out)
+		}
+	}
+	if strings.Contains(out, "0x") {
+		t.Errorf("raw pointers leaked into the rendering:\n%s", out)
+	}
+}
+
+func TestEvalArray(t *testing.T) {
+	h := newTestRepl(t, "")
+
+	out, err := h.session.Eval("[1, 'a', {b: 2}]")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"1,", `"a"`, `"b": 2`} {
+		if !strings.Contains(out, want) {
+			t.Errorf("array rendering missing %q:\n%s", want, out)
+		}
+	}
+}
+
+func TestEvalFunctionValue(t *testing.T) {
+	h := newTestRepl(t, "")
+
+	out, err := h.session.Eval("_ek.keyValue")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if out != "ƒ keyValue()" {
+		t.Errorf("function value = %q, want ƒ keyValue()", out)
+	}
+}
+
+func TestCleanFunctionName(t *testing.T) {
+	cases := map[string]string{
+		"github.com/torloejborg/easykube/pkg/js.(*Easykube).keyValue.func1": "keyValue",
+		"github.com/torloejborg/easykube/pkg/js.(*Easykube).preloadImages.func2": "preloadImages",
+		"myJsFunction": "myJsFunction",
+	}
+	for in, want := range cases {
+		if got := cleanFunctionName(in); got != want {
+			t.Errorf("cleanFunctionName(%q) = %q, want %q", in, got, want)
+		}
+	}
+}
+
+func TestEvalEmptyObject(t *testing.T) {
+	h := newTestRepl(t, "")
+
+	out, err := h.session.Eval("({})")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if out != "{}" {
+		t.Errorf("empty object = %q, want {}", out)
 	}
 }
 
