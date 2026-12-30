@@ -2,8 +2,6 @@ package jsutils
 
 import (
 	"fmt"
-
-	"github.com/torloejborg/easykube/pkg/textutils"
 )
 
 // spinnerMessage formats a spinner message and truncates it so that it
@@ -17,5 +15,6 @@ import (
 // terminal. From that point every frame is painted top-down over the
 // existing console output.
 func spinnerMessage(format string, a ...any) string {
-	return textutils.TruncateToTerminalWidth(fmt.Sprintf(format, a...))
+	//return textutils.TruncateToTerminalWidth(fmt.Sprintf(format, a...))
+	return fmt.Sprintf(format, a...)
 }

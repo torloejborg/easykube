@@ -42,7 +42,8 @@ func colorize(col color.Color, out string, args ...any) {
 	}
 
 	defer func() {
-		fmt.Println(fmt.Sprintf(TruncateToTerminalWidth(out), args...))
+		//fmt.Println(fmt.Sprintf(TruncateToTerminalWidth(out), args...))
+		fmt.Println(fmt.Sprintf(out, args...))
 		_, err := color.Reset()
 		if err != nil {
 			panic(err)

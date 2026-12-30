@@ -47,6 +47,7 @@ func ConfigureEasykubeScript(ek *core.Ek, addon *AddonContext) {
 	check(easykubeObj.Set(Http, e.Http(isNoop)))
 	check(easykubeObj.Set(Exec, e.Exec(isNoop)))
 	check(easykubeObj.Set(AddonDir, e.AddonDir(isNoop)))
+	check(easykubeObj.Set(AddonDirForName, e.AddonDirForName(isNoop)))
 	check(easykubeObj.Set(Config, e.Config(isNoop)))
 	check(easykubeObj.Set(RestartDeployment, e.RestartDeployment(isNoop)))
 	check(easykubeObj.Set(SkopeoPreload, e.SkopeoPreload(isNoop)))
@@ -56,6 +57,10 @@ func ConfigureEasykubeScript(ek *core.Ek, addon *AddonContext) {
 	utilsObj := addon.NewObject()
 	check(utilsObj.Set(UUID, e.NewUUID(isNoop)))
 	addon.ExportFunction(constants.UtilsReplName, utilsObj)
+
+	gitobj := addon.NewObject()
+	check(gitobj.Set(GitCheckout, e.GitCheckout(isNoop)))
+	addon.ExportFunction("git", gitobj)
 
 	// end::export[]
 }

@@ -1,6 +1,7 @@
 package jsutils
 
 const AddonDir = "addonDir"
+const AddonDirForName = "addonDirForName"
 const AndThenApply = "thenApply"
 const Config = "config"
 const CopyFile = "copyFile"
@@ -14,7 +15,7 @@ const GitSparseCheckout = "sparseCheckout"
 const HelmTemplate = "helmTemplate"
 const Http = "http"
 const KeyEnv = "env"
-const KeyValue = "keyValue"
+const KeyValue = "kv"
 const Kustomize = "kustomize"
 const Preload = "preload"
 const ProcessSecrets = "processExternalSecrets"

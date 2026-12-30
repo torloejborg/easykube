@@ -9,6 +9,7 @@ import "slices"
 func AllDocumentedFunctions() []DocumentedFunction {
 	return slices.Concat(
 		AddonDirDoc,
+		AddonDirForNameDoc,
 		AndThenApplyDoc,
 		ConfigDoc,
 		CopyFileDoc,
@@ -28,6 +29,7 @@ func AllDocumentedFunctions() []DocumentedFunction {
 		RestartDeploymentDoc,
 		RunCommandDoc,
 		SkopeoPreloadDoc,
+		KeyValueDoc,
 		WaitForCRDDoc,
 		WaitForDeploymentDoc)
 }
