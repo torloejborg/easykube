@@ -42,7 +42,7 @@ func (p *PrinterImpl) FmtRed(out string, args ...any) {
 }
 
 func (p *PrinterImpl) FmtYellow(out string, args ...any) {
-	p.colorize(color.Yellow, fmt.Sprintf("⚠ "+out, args...))
+	p.colorize(color.Yellow, fmt.Sprintf(GlyphWarning+" "+out, args...))
 }
 
 func (p *PrinterImpl) FmtVerbose(out string, args ...any) {
@@ -51,6 +51,31 @@ func (p *PrinterImpl) FmtVerbose(out string, args ...any) {
 
 func (p *PrinterImpl) FmtDryRun(out string, args ...any) {
 	p.colorize(color.LightMagenta, fmt.Sprintf("(dry) "+out, args...))
+}
+
+// Success, Error and Warn are the semantic face of the printer - use these
+// for confirmations, failures and warnings; the Fmt* methods are the raw
+// color primitives underneath them.
+
+// Success prints a confirmation in green
+func (p *PrinterImpl) Success(out string, args ...any) {
+	p.colorize(color.Green, fmt.Sprintf(out, args...))
+}
+
+// Error prints a failure in red
+func (p *PrinterImpl) Error(out string, args ...any) {
+	p.colorize(color.Red, fmt.Sprintf(out, args...))
+}
+
+// Warn prints a warning in yellow with a warning glyph
+func (p *PrinterImpl) Warn(out string, args ...any) {
+	p.colorize(color.Yellow, fmt.Sprintf(GlyphWarning+" "+out, args...))
+}
+
+// Info prints a neutral line without color; the javascript console maps log
+// and info onto it
+func (p *PrinterImpl) Info(out string, args ...any) {
+	p.gate.Print(fmt.Sprintf(out, args...) + "\n")
 }
 
 // ConsoleWriter exposes the shared console writer. Spinner managers render

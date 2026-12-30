@@ -34,9 +34,9 @@ func (s *StatusBuilderImpl) DoContainerCheck() error {
 	running := func(containerID string) {
 
 		if running, _ := s.ek.ContainerRuntime.IsContainerRunning(containerID); running {
-			s.ek.Printer.FmtGreen("✓ %s container", containerID)
+			s.ek.Printer.Success("%s %s container", textutils.GlyphSuccess, containerID)
 		} else {
-			s.ek.Printer.FmtRed("⚠ %s container not running", containerID)
+			s.ek.Printer.Error("%s %s container not running", textutils.GlyphWarning, containerID)
 		}
 	}
 
@@ -45,9 +45,9 @@ func (s *StatusBuilderImpl) DoContainerCheck() error {
 	running(constants.KindContainer)
 
 	if connected, _ := s.ek.ContainerRuntime.IsNetworkConnectedToContainer(constants.RegistryContainer, "kind"); connected {
-		s.ek.Printer.FmtGreen("✓ %s connected to kind network", constants.RegistryContainer)
+		s.ek.Printer.Success("%s %s connected to kind network", textutils.GlyphSuccess, constants.RegistryContainer)
 	} else {
-		s.ek.Printer.FmtRed("⚠ %s not connected to kind network", constants.RegistryContainer)
+		s.ek.Printer.Error("%s %s not connected to kind network", textutils.GlyphWarning, constants.RegistryContainer)
 	}
 
 	return nil
@@ -58,20 +58,20 @@ func (s *StatusBuilderImpl) checkBinary(name string, vFunc func() string, option
 	if err != nil {
 
 		if optional {
-			s.ek.Printer.FmtYellow("%s (optional)", name)
+			s.ek.Printer.Warn("%s (optional)", name)
 			return binaryCheckStatus{HasVersionMismatch: false}
 		}
 
-		s.ek.Printer.FmtRed("⚠ " + name)
+		s.ek.Printer.Error("%s %s", textutils.GlyphWarning, name)
 		return binaryCheckStatus{HasVersionMismatch: false}
 	}
 
 	version := vFunc()
 	if strings.Contains(version, "easykube") {
-		s.ek.Printer.FmtYellow("%s %s", name, version)
+		s.ek.Printer.Warn("%s %s", name, version)
 		return binaryCheckStatus{HasVersionMismatch: true}
 	} else {
-		s.ek.Printer.FmtGreen("✓ %s %s", name, version)
+		s.ek.Printer.Success("%s %s %s", textutils.GlyphSuccess, name, version)
 		return binaryCheckStatus{HasVersionMismatch: false}
 	}
 }
@@ -117,7 +117,7 @@ func (s *StatusBuilderImpl) DoBinaryCheck() error {
 			|
   			|  Your mileage may vary :)
 			`
-			s.ek.Printer.FmtYellow(textutils.TrimMargin(msg, "|"))
+			s.ek.Printer.Warn(textutils.TrimMargin(msg, "|"))
 			break
 		}
 	}
@@ -131,7 +131,7 @@ func (s *StatusBuilderImpl) DoAddonRepositoryCheck() error {
 
 	addons, aerr := s.ek.AddonReader.GetAddons()
 	if aerr != nil {
-		s.ek.Printer.FmtRed(aerr.Error())
+		s.ek.Printer.Error("%s", aerr.Error())
 	}
 
 	cfg, _ := s.ek.Config.LoadConfig()
@@ -139,21 +139,21 @@ func (s *StatusBuilderImpl) DoAddonRepositoryCheck() error {
 	na := len(addons)
 	if _, err := os.Stat(cfg.AddonDir); err == nil {
 		if na == 0 {
-			s.ek.Printer.FmtYellow("⚠ %d addons discovered, check if '%s' is an addon repository", na, cfg.AddonDir)
+			s.ek.Printer.Warn("%d addons discovered, check if '%s' is an addon repository", na, cfg.AddonDir)
 		} else {
-			s.ek.Printer.FmtGreen("✓ %d addons discovered at '%s'", na, cfg.AddonDir)
+			s.ek.Printer.Success("%s %d addons discovered at '%s'", textutils.GlyphSuccess, na, cfg.AddonDir)
 		}
 
 		msg, err := s.ek.AddonReader.CheckAddonCompatibility()
 		if err != nil {
-			s.ek.Printer.FmtRed("⚠ %s", err.Error())
+			s.ek.Printer.Error("%s %s", textutils.GlyphWarning, err.Error())
 		}
 		if msg != "" {
-			s.ek.Printer.FmtGreen("✓ %s", msg)
+			s.ek.Printer.Success("%s %s", textutils.GlyphSuccess, msg)
 		}
 
 	} else {
-		s.ek.Printer.FmtRed("⚠ addon directory '%s' does not exist, check your config", cfg.AddonDir)
+		s.ek.Printer.Error("%s addon directory '%s' does not exist, check your config", textutils.GlyphWarning, cfg.AddonDir)
 	}
 
 	return nil

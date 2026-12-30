@@ -110,6 +110,16 @@ func TestExecuteTasks_FailFast(t *testing.T) {
 		t.Errorf("expected the task description in the error, got %v", err)
 	}
 
+	// the TaskError marker lets the CLI tell a task failure - already
+	// reported inline by an observer - from any other error
+	var taskErr *TaskError
+	if !errors.As(err, &taskErr) {
+		t.Fatalf("expected a *TaskError, got %T", err)
+	}
+	if taskErr.Description != "second" || !errors.Is(taskErr.Unwrap(), boom) {
+		t.Errorf("task error = %+v", taskErr)
+	}
+
 	want := []TaskState{
 		TaskRunning, TaskSucceeded,
 		TaskRunning, TaskFailed,

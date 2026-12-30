@@ -47,27 +47,30 @@ func (cons *ConsImpl) Console(noop bool) map[string]func(goja.FunctionCall) goja
 func (cons *ConsImpl) console() map[string]func(goja.FunctionCall) goja.Value {
 	printer := cons.ek.Printer
 
+	// the javascript console maps onto the semantic printer: log and info
+	// are neutral, warn carries the warning glyph, error is red
 	return map[string]func(goja.FunctionCall) goja.Value{
 		"log": func(call goja.FunctionCall) goja.Value {
 			for _, arg := range call.Arguments {
-				printer.FmtGreen(arg.String())
+				printer.Info("%s", arg.String())
 			}
 			return goja.Undefined()
 		},
 		"info": func(call goja.FunctionCall) goja.Value {
 			for _, arg := range call.Arguments {
-				printer.FmtGreen(arg.String())
+				printer.Info("%s", arg.String())
 			}
 			return goja.Undefined()
 		},
 		"warn": func(call goja.FunctionCall) goja.Value {
 			for _, arg := range call.Arguments {
-				printer.FmtYellow(arg.String())
+				printer.Warn("%s", arg.String())
 			}
 			return goja.Undefined()
-		}, "error": func(call goja.FunctionCall) goja.Value {
+		},
+		"error": func(call goja.FunctionCall) goja.Value {
 			for _, arg := range call.Arguments {
-				printer.FmtRed(arg.String())
+				printer.Error("%s", arg.String())
 			}
 			return goja.Undefined()
 		},

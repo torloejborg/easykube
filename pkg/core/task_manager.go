@@ -1,8 +1,6 @@
 package core
 
 import (
-	"errors"
-	"fmt"
 	"slices"
 	"time"
 
@@ -117,10 +115,30 @@ func NewTaskWithSkip(description string, execute func() error, skip func() bool)
 	}
 }
 
+// TaskError is what ExecuteTasks returns when a task failed. It carries the
+// task description alongside the error so renderers can tell the failure was
+// already reported inline by a TaskObserver (the spinner observer prints the
+// error block under the failed task) and skip printing it a second time; the
+// CLI's root error handler does exactly that check.
+type TaskError struct {
+	// Description is the human readable description of the failing task
+	Description string
+	// Err is the error the task returned
+	Err error
+}
+
+func (e *TaskError) Error() string {
+	return e.Description + "\n" + e.Err.Error()
+}
+
+func (e *TaskError) Unwrap() error {
+	return e.Err
+}
+
 // ExecuteTasks runs the tasks of the container in insertion order, emitting a
 // TaskEvent stream to every observer. Execution is fail-fast; the first task
-// that returns an error emits a TaskFailed event and its error is returned,
-// wrapped with the task description.
+// that returns an error emits a TaskFailed event and its error is returned
+// wrapped in a TaskError carrying the task description.
 func ExecuteTasks(taskContainer *TaskContainer, observers ...TaskObserver) error {
 
 	emit := func(seq int, task Task, state TaskState, elapsed time.Duration, err error) {
@@ -152,7 +170,7 @@ func ExecuteTasks(taskContainer *TaskContainer, observers ...TaskObserver) error
 
 		if err := task.Execute(); err != nil {
 			emit(seq, task, TaskFailed, time.Since(start), err)
-			return errors.Join(fmt.Errorf("%s", task.Description), err)
+			return &TaskError{Description: task.Description, Err: err}
 		}
 
 		emit(seq, task, TaskSucceeded, time.Since(start), nil)

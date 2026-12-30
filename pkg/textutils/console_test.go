@@ -100,6 +100,28 @@ func TestPrinterSpinnerSection(t *testing.T) {
 	}
 }
 
+// the semantic methods map onto the color primitives: warn carries the
+// warning glyph, info stays neutral
+func TestPrinterSemanticMethods(t *testing.T) {
+	var buf bytes.Buffer
+	printer := NewPrinter(&buf)
+
+	printer.Success("done %s", "x")
+	printer.Error("bad %s", "y")
+	printer.Warn("careful")
+	printer.Info("just info")
+
+	out := buf.String()
+	for _, want := range []string{"done x", "bad y", "⚠ careful", "just info"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("missing %q:\n%s", want, out)
+		}
+	}
+	if strings.Count(out, "\n") != 4 {
+		t.Errorf("expected four lines:\n%s", out)
+	}
+}
+
 func TestTruncateToTerminalWidth(t *testing.T) {
 	cases := []struct {
 		name string

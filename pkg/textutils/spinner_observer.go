@@ -13,11 +13,13 @@ import (
 	"github.com/torloejborg/easykube/pkg/core"
 )
 
-// Glyph vocabulary shared by the task observer and the console layers
+// Glyph vocabulary shared by the task observer, the printer and the console
+// layers
 const (
 	GlyphSuccess = "✓"
 	GlyphSkipped = "✔"
 	GlyphFailed  = "✗"
+	GlyphWarning = "⚠"
 )
 
 // elapsedField is the width the duration column is right-aligned into
@@ -30,6 +32,13 @@ const elapsedField = 7
 // also where multi-line SourceError excerpts render. The tasks handed to the
 // constructor only size the description column; the writer is the shared
 // console writer so the lines serialize with any spinner manager.
+//
+// Tasks run one at a time, which is why this observer animates with
+// briandowns/spinner while the parallel addon spinners (preload, skopeo) use
+// ysmrr: briandowns erases its line on Stop, leaving room for the settled
+// line with the duration column and the error block, and it carries a Suffix.
+// ysmrr persists final frames instead of erasing, which is exactly right for
+// a block of concurrent spinners but would duplicate the settled lines here.
 type SpinnerObserver struct {
 	lw        *LockedWriter
 	descWidth int

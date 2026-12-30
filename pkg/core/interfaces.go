@@ -234,6 +234,14 @@ type IPrinter interface {
 	FmtYellow(out string, args ...any)
 	FmtVerbose(out string, args ...any)
 	FmtDryRun(out string, args ...any)
+	// Success prints a confirmation in green
+	Success(out string, args ...any)
+	// Error prints a failure in red
+	Error(out string, args ...any)
+	// Warn prints a warning in yellow with a warning glyph
+	Warn(out string, args ...any)
+	// Info prints a neutral line without color
+	Info(out string, args ...any)
 	// ConsoleWriter is the shared console writer; spinner managers render
 	// through it (ysmrr.WithWriter) so their frames and console output
 	// serialize on the same lock

@@ -2,11 +2,13 @@ package cmd
 
 import (
 	"context"
+	"errors"
 	"os"
 	"path/filepath"
 
 	"github.com/spf13/cobra"
 	"github.com/torloejborg/easykube/pkg/core"
+	"github.com/torloejborg/easykube/pkg/textutils"
 )
 
 func WithAppContext(ctx context.Context, appCtx *core.CobraCommandHelperImpl) context.Context {
@@ -33,17 +35,39 @@ hint: start with 'easykube config'`,
 
 // Execute adds all child commands to the root command and sets flags appropriately.
 // This is called by main.main(). It only needs to happen once to the rootCmd.
+//
+// The root command silences cobra's error and usage printing: Execute is the
+// single error printer, marking failures with the ✗ glyph. Task failures are
+// the exception - the spinner observer reported them inline under the failed
+// task line, so a TaskError is only counted for its exit status.
 func Execute() {
-	err := rootCmd.Execute()
-	if err != nil {
+	if err := rootCmd.Execute(); err != nil {
+		reportRootError(err, textutils.NewPrinter(os.Stderr))
 		os.Exit(1)
 	}
+}
+
+func reportRootError(err error, printer core.IPrinter) {
+	var taskErr *core.TaskError
+	if errors.As(err, &taskErr) {
+		return
+	}
+	printer.Error("%s", err.Error())
 }
 
 func init() {
 
 	userConfDir, _ := os.UserConfigDir()
 	configDir := filepath.Join(userConfDir, "easykube")
+
+	rootCmd.SilenceErrors = true
+	rootCmd.SilenceUsage = true
+	// flag errors are user mistakes with the command line itself, they still
+	// deserve the usage text
+	rootCmd.SetFlagErrorFunc(func(cmd *cobra.Command, err error) error {
+		_ = cmd.Usage()
+		return err
+	})
 
 	rootCmd.PersistentFlags().BoolP("verbose", "v", false, "verbose output")
 	rootCmd.PersistentFlags().BoolP("dry-run", "d", false, "dry-run")

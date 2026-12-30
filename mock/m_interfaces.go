@@ -3409,6 +3409,47 @@ func (c *MockIPrinterEndSpinnerCall) DoAndReturn(f func()) *MockIPrinterEndSpinn
 	return c
 }
 
+// Error mocks base method.
+func (m *MockIPrinter) Error(out string, args ...any) {
+	m.ctrl.T.Helper()
+	varargs := []any{out}
+	for _, a := range args {
+		varargs = append(varargs, a)
+	}
+	m.ctrl.Call(m, "Error", varargs...)
+}
+
+// Error indicates an expected call of Error.
+func (mr *MockIPrinterMockRecorder) Error(out any, args ...any) *MockIPrinterErrorCall {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{out}, args...)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Error", reflect.TypeOf((*MockIPrinter)(nil).Error), varargs...)
+	return &MockIPrinterErrorCall{Call: call}
+}
+
+// MockIPrinterErrorCall wrap *gomock.Call
+type MockIPrinterErrorCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockIPrinterErrorCall) Return() *MockIPrinterErrorCall {
+	c.Call = c.Call.Return()
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockIPrinterErrorCall) Do(f func(string, ...any)) *MockIPrinterErrorCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockIPrinterErrorCall) DoAndReturn(f func(string, ...any)) *MockIPrinterErrorCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
 // FmtDryRun mocks base method.
 func (m *MockIPrinter) FmtDryRun(out string, args ...any) {
 	m.ctrl.T.Helper()
@@ -3610,6 +3651,129 @@ func (c *MockIPrinterFmtYellowCall) Do(f func(string, ...any)) *MockIPrinterFmtY
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
 func (c *MockIPrinterFmtYellowCall) DoAndReturn(f func(string, ...any)) *MockIPrinterFmtYellowCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// Info mocks base method.
+func (m *MockIPrinter) Info(out string, args ...any) {
+	m.ctrl.T.Helper()
+	varargs := []any{out}
+	for _, a := range args {
+		varargs = append(varargs, a)
+	}
+	m.ctrl.Call(m, "Info", varargs...)
+}
+
+// Info indicates an expected call of Info.
+func (mr *MockIPrinterMockRecorder) Info(out any, args ...any) *MockIPrinterInfoCall {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{out}, args...)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Info", reflect.TypeOf((*MockIPrinter)(nil).Info), varargs...)
+	return &MockIPrinterInfoCall{Call: call}
+}
+
+// MockIPrinterInfoCall wrap *gomock.Call
+type MockIPrinterInfoCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockIPrinterInfoCall) Return() *MockIPrinterInfoCall {
+	c.Call = c.Call.Return()
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockIPrinterInfoCall) Do(f func(string, ...any)) *MockIPrinterInfoCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockIPrinterInfoCall) DoAndReturn(f func(string, ...any)) *MockIPrinterInfoCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// Success mocks base method.
+func (m *MockIPrinter) Success(out string, args ...any) {
+	m.ctrl.T.Helper()
+	varargs := []any{out}
+	for _, a := range args {
+		varargs = append(varargs, a)
+	}
+	m.ctrl.Call(m, "Success", varargs...)
+}
+
+// Success indicates an expected call of Success.
+func (mr *MockIPrinterMockRecorder) Success(out any, args ...any) *MockIPrinterSuccessCall {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{out}, args...)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Success", reflect.TypeOf((*MockIPrinter)(nil).Success), varargs...)
+	return &MockIPrinterSuccessCall{Call: call}
+}
+
+// MockIPrinterSuccessCall wrap *gomock.Call
+type MockIPrinterSuccessCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockIPrinterSuccessCall) Return() *MockIPrinterSuccessCall {
+	c.Call = c.Call.Return()
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockIPrinterSuccessCall) Do(f func(string, ...any)) *MockIPrinterSuccessCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockIPrinterSuccessCall) DoAndReturn(f func(string, ...any)) *MockIPrinterSuccessCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// Warn mocks base method.
+func (m *MockIPrinter) Warn(out string, args ...any) {
+	m.ctrl.T.Helper()
+	varargs := []any{out}
+	for _, a := range args {
+		varargs = append(varargs, a)
+	}
+	m.ctrl.Call(m, "Warn", varargs...)
+}
+
+// Warn indicates an expected call of Warn.
+func (mr *MockIPrinterMockRecorder) Warn(out any, args ...any) *MockIPrinterWarnCall {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{out}, args...)
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Warn", reflect.TypeOf((*MockIPrinter)(nil).Warn), varargs...)
+	return &MockIPrinterWarnCall{Call: call}
+}
+
+// MockIPrinterWarnCall wrap *gomock.Call
+type MockIPrinterWarnCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockIPrinterWarnCall) Return() *MockIPrinterWarnCall {
+	c.Call = c.Call.Return()
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockIPrinterWarnCall) Do(f func(string, ...any)) *MockIPrinterWarnCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockIPrinterWarnCall) DoAndReturn(f func(string, ...any)) *MockIPrinterWarnCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
