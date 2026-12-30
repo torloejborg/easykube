@@ -177,6 +177,18 @@ func TestSpinnerObserverRendering(t *testing.T) {
 
 	out := buf.String()
 
+	// static mode (non-terminal under test) emits a marker line per task
+	// start before the settled line
+	for _, want := range []string{
+		"  → check container runtime",
+		"  → create easykube-kind cluster",
+		"  → patch coreDNS",
+	} {
+		if !strings.Contains(out, want) {
+			t.Errorf("missing the running marker %q:\n%s", want, out)
+		}
+	}
+
 	succeeded := findLine(t, out, "check container runtime")
 	if !strings.Contains(succeeded, "✓") || !strings.Contains(succeeded, "0.4s") {
 		t.Errorf("succeeded line wrong:\n%s", succeeded)
@@ -212,11 +224,16 @@ func TestSpinnerObserverRendering(t *testing.T) {
 func findLine(t *testing.T, out, contains string) string {
 	t.Helper()
 	for _, l := range strings.Split(out, "\n") {
-		if strings.Contains(l, contains) && !strings.HasPrefix(strings.TrimSpace(l), "└") {
+		trimmed := strings.TrimSpace(l)
+		// skip the running markers and the error block continuations
+		if strings.HasPrefix(trimmed, GlyphRunning) || strings.HasPrefix(trimmed, "└") {
+			continue
+		}
+		if strings.Contains(l, contains) {
 			return l
 		}
 	}
-	t.Fatalf("no line containing %q in:\n%s", contains, out)
+	t.Fatalf("no settled line containing %q in:\n%s", contains, out)
 	return ""
 }
 

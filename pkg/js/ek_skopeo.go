@@ -45,6 +45,7 @@ func (ctx *Easykube) skopeoPreload() func(goja.FunctionCall) goja.Value {
 		wg *sync.WaitGroup,
 		sem chan struct{},
 		sm ysmrr.SpinnerManager,
+		rendering bool,
 		errs *[]error,
 		errsMu *sync.Mutex) {
 
@@ -56,11 +57,11 @@ func (ctx *Easykube) skopeoPreload() func(goja.FunctionCall) goja.Value {
 		if ctx.ek.CommandContext.IsDryRun() {
 			ctx.ek.Printer.FmtDryRun(cmdStr)
 		} else {
-			spinner := sm.AddSpinner(spinnerMessage("%s", dest))
+			spinner := newWorkSpinner(ctx.ek.Printer, sm, rendering, dest)
 
 			_, stderr, err := ctx.ek.ExternalTools.RunCommand(constants.SkopeoBinary, args...)
 			if err != nil {
-				spinner.ErrorWithMessage(spinnerMessage("skopeo copy failed: %s", stderr))
+				spinner.fail(spinnerMessage("skopeo copy failed: %s", stderr))
 				errsMu.Lock()
 				*errs = append(*errs, err)
 				errsMu.Unlock()
@@ -68,7 +69,7 @@ func (ctx *Easykube) skopeoPreload() func(goja.FunctionCall) goja.Value {
 				if ctx.ek.CommandContext.IsVerbose() {
 					ctx.ek.Printer.FmtVerbose("%s", cmdStr)
 				}
-				spinner.Complete()
+				spinner.complete(dest)
 			}
 		}
 
@@ -91,10 +92,11 @@ func (ctx *Easykube) skopeoPreload() func(goja.FunctionCall) goja.Value {
 		errs := make([]error, 0, len(input))
 		var errsMu sync.Mutex
 
-		sm := ysmrr.NewSpinnerManager(ysmrr.WithWriter(ctx.ek.Printer.ConsoleWriter()))
-		// in dry-run mode every worker prints to stdout, so the spinner
-		// manager must not render at all.
-		rendering := !ctx.ek.CommandContext.IsDryRun()
+		// in dry-run mode every worker prints to stdout, and --no-spinner
+		// settles to static lines, so the manager must not render at all
+		rendering := !ctx.ek.CommandContext.IsDryRun() && !noSpinner(ctx.ek)
+
+		sm := newAddonSpinnerManager(ctx.ek)
 		if rendering {
 			ctx.ek.Printer.BeginSpinner()
 			sm.Start()
@@ -111,7 +113,7 @@ func (ctx *Easykube) skopeoPreload() func(goja.FunctionCall) goja.Value {
 			if !exists || mustPull {
 				wg.Add(1)
 				sem <- struct{}{}
-				wg.Go(func() { skopeoExec(src, dest, &wg, sem, sm, &errs, &errsMu) })
+				wg.Go(func() { skopeoExec(src, dest, &wg, sem, sm, rendering, &errs, &errsMu) })
 			}
 		}
 

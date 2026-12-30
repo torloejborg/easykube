@@ -11,6 +11,7 @@ import (
 	"github.com/gookit/color"
 	"github.com/mattn/go-runewidth"
 	"github.com/torloejborg/easykube/pkg/core"
+	"golang.org/x/term"
 )
 
 // Glyph vocabulary shared by the task observer, the printer and the console
@@ -20,6 +21,7 @@ const (
 	GlyphSkipped = "✔"
 	GlyphFailed  = "✗"
 	GlyphWarning = "⚠"
+	GlyphRunning = "→"
 )
 
 // elapsedField is the width the duration column is right-aligned into
@@ -43,6 +45,7 @@ type SpinnerObserver struct {
 	lw        *LockedWriter
 	descWidth int
 	current   *spinner.Spinner
+	noSpinner bool
 	startedAt time.Time
 	succeeded int
 	skipped   int
@@ -98,12 +101,32 @@ func (o *SpinnerObserver) OnTaskEvent(e core.TaskEvent) {
 }
 
 func (o *SpinnerObserver) start(description string) {
+	if o.static() {
+		// no animation: a marker line per task start, the settled line still
+		// follows once the task completes
+		fmt.Fprintf(o.lw, "  %s %s\n", GlyphRunning, TruncateToTerminalWidth(description))
+		return
+	}
+
 	s := spinner.New(spinner.CharSets[9], 100*time.Millisecond,
 		spinner.WithWriter(o.lw),
 		spinner.WithSuffix(" "+TruncateToTerminalWidth(description)))
 	s.Prefix = "  "
 	s.Start()
 	o.current = s
+}
+
+// static reports whether the observer settles to lines instead of animating:
+// the --no-spinner flag, or output that is not a terminal in the first place
+// (piped logs and CI), where a render loop would only produce escape noise
+func (o *SpinnerObserver) static() bool {
+	return o.noSpinner || !term.IsTerminal(int(os.Stdout.Fd()))
+}
+
+// DisableSpinner switches the observer to static output: a marker line per
+// task start, settled lines only, no animation
+func (o *SpinnerObserver) DisableSpinner() {
+	o.noSpinner = true
 }
 
 func (o *SpinnerObserver) finishSpinner() {

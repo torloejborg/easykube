@@ -41,6 +41,9 @@ func createActualCmd(ek *core.Ek, currentConfig *core.EasykubeConfigData) error 
 	tasks.AddTask(ensureAddonConfigMapTask(ek))
 
 	obs := textutils.NewSpinnerObserver(tasks.Tasks(), ek.Printer.ConsoleWriter())
+	if ek.CommandContext.GetBoolFlag(constants.FlagNoSpinner) {
+		obs.DisableSpinner()
+	}
 	defer obs.Finish()
 
 	if err := core.ExecuteTasks(tasks, obs); err != nil {

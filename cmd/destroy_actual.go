@@ -18,6 +18,9 @@ func destroyActual(ek *core.Ek) error {
 	tasks.AddTask(purgeData(ek))
 
 	obs := textutils.NewSpinnerObserver(tasks.Tasks(), ek.Printer.ConsoleWriter())
+	if ek.CommandContext.GetBoolFlag(constants.FlagNoSpinner) {
+		obs.DisableSpinner()
+	}
 	defer obs.Finish()
 
 	if err := core.ExecuteTasks(tasks, obs); err != nil {

@@ -6,6 +6,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/torloejborg/easykube/pkg/constants"
 	"github.com/torloejborg/easykube/pkg/core"
 	"github.com/torloejborg/easykube/pkg/textutils"
 )
@@ -26,5 +27,13 @@ func TestReportRootError(t *testing.T) {
 	reportRootError(errors.New("no configuration detected"), printer)
 	if !strings.Contains(buf.String(), "no configuration detected") {
 		t.Errorf("missing the plain error:\n%s", buf.String())
+	}
+}
+
+func TestRootConsoleFlags(t *testing.T) {
+	for _, name := range []string{constants.FlagNoColor, constants.FlagNoSpinner} {
+		if rootCmd.PersistentFlags().Lookup(name) == nil {
+			t.Errorf("persistent flag --%s is not registered", name)
+		}
 	}
 }

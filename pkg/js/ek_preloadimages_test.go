@@ -15,7 +15,7 @@ func TestPreloadImages(t *testing.T) {
 
 	mockCommand := mock.NewMockICobraCommandHelper(ctl)
 	mockCommand.EXPECT().IsDryRun().Return(false).AnyTimes()
-	mockCommand.EXPECT().GetBoolFlag(gomock.AnyOf("pull")).Return(true).AnyTimes()
+	mockCommand.EXPECT().GetBoolFlag(gomock.AnyOf("pull", "no-spinner", "no-color")).Return(false).AnyTimes()
 
 	ek.CommandContext = mockCommand
 

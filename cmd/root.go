@@ -6,7 +6,9 @@ import (
 	"os"
 	"path/filepath"
 
+	"github.com/gookit/color"
 	"github.com/spf13/cobra"
+	"github.com/torloejborg/easykube/pkg/constants"
 	"github.com/torloejborg/easykube/pkg/core"
 	"github.com/torloejborg/easykube/pkg/textutils"
 )
@@ -30,6 +32,12 @@ hint: start with 'easykube config'`,
 
 		cmd.SetContext(WithAppContext(cmd.Context(), &ctx))
 
+		// --no-color reaches the gookit printer, the observer and the REPL;
+		// NO_COLOR does the same through the color libraries. ysmrr colors
+		// through fatih/color and gets its NoColor options separately.
+		if ctx.GetBoolFlag(constants.FlagNoColor) {
+			color.Disable()
+		}
 	},
 }
 
@@ -71,5 +79,7 @@ func init() {
 
 	rootCmd.PersistentFlags().BoolP("verbose", "v", false, "verbose output")
 	rootCmd.PersistentFlags().BoolP("dry-run", "d", false, "dry-run")
+	rootCmd.PersistentFlags().Bool(constants.FlagNoColor, false, "disable colored console output")
+	rootCmd.PersistentFlags().Bool(constants.FlagNoSpinner, false, "disable spinner animation, static lines only")
 	rootCmd.PersistentFlags().String("config-dir", configDir, "override the config dir")
 }

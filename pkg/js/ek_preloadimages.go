@@ -36,6 +36,7 @@ func (ctx *Easykube) preloadImages() func(goja.FunctionCall) goja.Value {
 		config *core.EasykubeConfigData,
 		group *sync.WaitGroup,
 		sm ysmrr.SpinnerManager,
+		rendering bool,
 		sem chan struct{}) error {
 
 		defer group.Done()
@@ -45,39 +46,39 @@ func (ctx *Easykube) preloadImages() func(goja.FunctionCall) goja.Value {
 		if hasImage, err := ctx.ek.ContainerRuntime.HasImageInKindRegistry(destination); err != nil {
 			panic(err)
 		} else if !hasImage || mustPull {
-			spinner := sm.AddSpinner("")
+			spinner := newWorkSpinner(ctx.ek.Printer, sm, rendering, "")
 			if registryCredentials != nil {
-				spinner.UpdateMessage(spinnerMessage("pull %s from private registry using credentials (%s,%s)", source,
+				spinner.update(spinnerMessage("pull %s from private registry using credentials (%s,%s)", source,
 					registryCredentials.Username,
 					"[redacted]"))
 
 				if err := ctx.ek.ContainerRuntime.PullImage(source, registryCredentials); err != nil {
-					spinner.ErrorWithMessage(spinnerMessage("pull %s from private registry failed: %s", source, err))
+					spinner.fail(spinnerMessage("pull %s from private registry failed: %s", source, err))
 					<-sem
 					return err
 				}
 
 			} else {
-				spinner.UpdateMessage(spinnerMessage("pull %s", source))
+				spinner.update(spinnerMessage("pull %s", source))
 				if err := ctx.ek.ContainerRuntime.PullImage(source, nil); err != nil {
-					spinner.ErrorWithMessage(spinnerMessage("pull %s failed: %s", source, err))
+					spinner.fail(spinnerMessage("pull %s failed: %s", source, err))
 					<-sem
 					return err
 				}
 			}
 
 			if err := ctx.ek.ContainerRuntime.TagImage(source, destination); err != nil {
-				spinner.ErrorWithMessage(spinnerMessage("tag %s to %s failed: %s", source, destination, err))
+				spinner.fail(spinnerMessage("tag %s to %s failed: %s", source, destination, err))
 				<-sem
 				return err
 			}
 
 			if err := ctx.ek.ContainerRuntime.PushImage(source, destination); err != nil {
-				spinner.ErrorWithMessage(spinnerMessage("push %s to %s failed: %s", source, destination, err))
+				spinner.fail(spinnerMessage("push %s to %s failed: %s", source, destination, err))
 				<-sem
 				return err
 			}
-			spinner.CompleteWithMessage(spinnerMessage("pushed %s", destination))
+			spinner.complete(spinnerMessage("pushed %s", destination))
 		}
 
 		<-sem
@@ -102,14 +103,19 @@ func (ctx *Easykube) preloadImages() func(goja.FunctionCall) goja.Value {
 
 		// the spinner manager renders through the shared console writer and
 		// opens a spinner section, so console output from the workers queues
-		// instead of painting over the frames
-		sm := ysmrr.NewSpinnerManager(ysmrr.WithWriter(ctx.ek.Printer.ConsoleWriter()))
-		ctx.ek.Printer.BeginSpinner()
-		sm.Start()
-		defer func() {
-			sm.Stop()
-			ctx.ek.Printer.EndSpinner()
-		}()
+		// instead of painting over the frames; dry-run and --no-spinner keep
+		// the manager stopped and settle to static lines
+		rendering := !ctx.ek.CommandContext.IsDryRun() && !noSpinner(ctx.ek)
+
+		sm := newAddonSpinnerManager(ctx.ek)
+		if rendering {
+			ctx.ek.Printer.BeginSpinner()
+			sm.Start()
+			defer func() {
+				sm.Stop()
+				ctx.ek.Printer.EndSpinner()
+			}()
+		}
 
 		errs := make([]error, 0, len(result))
 		var errsMu sync.Mutex
@@ -118,7 +124,7 @@ func (ctx *Easykube) preloadImages() func(goja.FunctionCall) goja.Value {
 			wg.Add(1)
 			sem <- struct{}{}
 			wg.Go(func() {
-				if err := pullAndTag(source, dest, config, &wg, sm, sem); err != nil {
+				if err := pullAndTag(source, dest, config, &wg, sm, rendering, sem); err != nil {
 					errsMu.Lock()
 					errs = append(errs, err)
 					errsMu.Unlock()

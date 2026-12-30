@@ -15,6 +15,14 @@ const FlagNoDepends = "nodepends"
 // FlagPull when installing addons, force pull of fresh images
 const FlagPull = "pull"
 
+// FlagNoColor disables colored console output; NO_COLOR works the same way
+// through the color libraries, this is the explicit switch for scripts and CI
+const FlagNoColor = "no-color"
+
+// FlagNoSpinner disables spinner animation: tasks and addon spinners settle
+// to static lines, which keeps piped and CI output clean
+const FlagNoSpinner = "no-spinner"
+
 // FlagEdit for configuration, opens the config in an editor
 const FlagEdit = "edit"
 
