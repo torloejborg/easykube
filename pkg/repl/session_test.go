@@ -3,6 +3,8 @@ package repl
 import (
 	"strings"
 	"testing"
+
+	"github.com/torloejborg/easykube/pkg/constants"
 )
 
 func TestRunLoop(t *testing.T) {
@@ -47,5 +49,45 @@ func TestRunLoopMetaCommandAfterEval(t *testing.T) {
 	out := h.out.String()
 	if !strings.Contains(out, "meta commands") {
 		t.Errorf("missing :help output:\n%s", out)
+	}
+}
+
+// a failing statement must render with an excerpt of the evaluated source and
+// carets under the offending position; the expression spans multiple lines so
+// the whole thing is one program
+func TestRunLoopErrorExcerpt(t *testing.T) {
+	h := newTestRepl(t, "var x = [\n  1,\n  nope.missing\n];\n:quit\n")
+
+	if err := h.session.Run(); err != nil {
+		t.Fatal(err)
+	}
+
+	out := h.out.String()
+	for _, want := range []string{
+		"ReferenceError: nope is not defined",
+		"at <anonymous> (<eval>:3:",
+		"  nope.missing",
+		"~~~",
+	} {
+		if !strings.Contains(out, want) {
+			t.Errorf("error rendering missing %q:\n%s", want, out)
+		}
+	}
+}
+
+// a recovered native panic carries no position; the plain message is printed
+func TestRunLoopNativePanicMessage(t *testing.T) {
+	h := newTestRepl(t, constants.EasykubeReplName+".keyValue(undefined)\n:quit\n")
+
+	if err := h.session.Run(); err != nil {
+		t.Fatal(err)
+	}
+
+	out := h.out.String()
+	if !strings.Contains(out, "expected 1 arguments") {
+		t.Errorf("missing the panic message:\n%s", out)
+	}
+	if strings.Contains(out, "~~~") {
+		t.Errorf("a positionless panic should not render carets:\n%s", out)
 	}
 }

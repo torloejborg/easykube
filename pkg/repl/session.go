@@ -156,11 +156,7 @@ func (s *Session) Eval(src string) (string, error) {
 	err := func() (err error) {
 		defer func() {
 			if r := recover(); r != nil {
-				if e, ok := r.(error); ok {
-					err = e
-				} else {
-					err = fmt.Errorf("%v", r)
-				}
+				err = jsutils.AsError(r)
 			}
 		}()
 
@@ -180,7 +176,9 @@ func (s *Session) printEval(src string) {
 		fmt.Fprintln(s.out, out)
 	}
 	if err != nil {
-		fmt.Fprintf(s.out, "%v\n", err)
+		// render the failure with an excerpt of the evaluated source and
+		// carets under the offending position when goja reported one
+		fmt.Fprintln(s.out, jsutils.RenderJsError(err, src, 0, ""))
 	}
 }
 

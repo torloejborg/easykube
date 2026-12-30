@@ -26,7 +26,7 @@ This is ideal for team based local development, no more fighting over that dev c
 \* osx binaries remain unsigned as I'm not paying for the privilege of building free software for apple.  
 
 ## Build from source
-Go version 1.22.3 or newer should work.
+Go v1.27.5 or newer should work.
 
 Compile with ```go build```, go will pull in dependencies from github, and a binary ```easykube``` should appear in the project directory.
 
@@ -45,7 +45,7 @@ for the prerequisites. Easykube will create a kind cluster called `easykube-kind
 Once all dependencies are in place, a little configuration is required.
 
 ![Tip](https://img.shields.io/badge/💡_Tip-green?style=for-the-badge)
-> Easykube will not touch your existing kubeconfigs, it will
+> Easykube will never touch your existing kubeconfigs, it will
 create a new configuration file in ~/.kube/easykube - Refer to [here](https://torloejborg.github.io/easykube/easykube/latest/install/#install-create) for more information.
 
 
@@ -93,8 +93,6 @@ The important part being the path to the `addon-root` dir, change to match the l
 `easykube config` starts an interactive configuration session
 
 5. Once a configuration is created `easykube boot` will bootstrap a kind cluster and a companion zot container registry. The registry is configured as a pull through cache for kubernetes. Configuring private registries are easy, just add username and password keys under registry-url
-
-
 
 
 ## Certificates

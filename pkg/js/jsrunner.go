@@ -3,7 +3,6 @@ package jsutils
 import (
 	"encoding/json"
 	"errors"
-	"fmt"
 	"io/fs"
 	"path/filepath"
 	"strings"
@@ -76,25 +75,31 @@ func (jsu *JsUtils) Runtime() *goja.Runtime {
 
 func (jsu *JsUtils) ExecAddonScript(a core.IAddon) error {
 	script := a.ReadScriptFile(jsu.ek.Fs)
+	includes := jsu.GetPseudoJsIncludes()
 
 	jsu.ek.Printer.FmtGreen("🔧 Processing %s", a.GetName())
+
+	// the script library is prepended so addon scripts see its helpers; the
+	// line offset lets error rendering map positions back into the addon script
+	source, offset := JoinSource(includes, script)
 
 	// Wrap the JavaScript execution in a deferred function
 	err := func() (err error) {
 		defer func() {
 			if r := recover(); r != nil {
-				err = fmt.Errorf("caught JavaScript panic: %v", r)
+				// the native addon functions panic rather than throw, so the
+				// concrete panic type is preserved for the renderer
+				err = AsError(r)
 			}
 		}()
 
-		_, err = jsu.vm.RunString(jsu.GetPseudoJsIncludes() + script)
+		_, err = jsu.vm.RunString(source)
 
 		return
 	}()
 
 	if err != nil {
-		e := errors.New("in addon " + a.GetName())
-		return errors.Join(e, err)
+		return &SourceError{Err: err, Source: source, Offset: offset, Origin: a.GetName()}
 	}
 
 	return nil
