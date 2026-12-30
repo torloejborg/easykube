@@ -2,63 +2,96 @@ package textutils
 
 import (
 	"fmt"
+	"io"
 	"os"
 
 	"github.com/gookit/color"
+	"github.com/mattn/go-runewidth"
 	"github.com/torloejborg/easykube/pkg/core"
 	"golang.org/x/term"
 )
 
-func NewPrinter() core.IPrinter {
-	return &PrinterImpl{}
+// NewPrinter builds the console printer. All console output funnels through
+// a LockedWriter and the OutputGate, so spinner managers and the printer can
+// share the writer and never paint over each other. An optional writer
+// redirects the console, which the tests use to capture output.
+func NewPrinter(w ...io.Writer) core.IPrinter {
+	target := io.Writer(os.Stdout)
+	if len(w) > 0 && w[0] != nil {
+		target = w[0]
+	}
+
+	lw := NewLockedWriter(target)
+	return &PrinterImpl{
+		lw:   lw,
+		gate: NewOutputGate(lw),
+	}
 }
 
 type PrinterImpl struct {
+	lw   *LockedWriter
+	gate *OutputGate
 }
 
 func (p *PrinterImpl) FmtGreen(out string, args ...any) {
-	colorize(color.Green, ""+out, args...)
+	p.colorize(color.Green, fmt.Sprintf(out, args...))
 }
 
 func (p *PrinterImpl) FmtRed(out string, args ...any) {
-	colorize(color.Red, ""+out, args...)
+	p.colorize(color.Red, fmt.Sprintf(out, args...))
 }
 
 func (p *PrinterImpl) FmtYellow(out string, args ...any) {
-	colorize(color.Yellow, "⚠ "+out, args...)
+	p.colorize(color.Yellow, fmt.Sprintf("⚠ "+out, args...))
 }
 
 func (p *PrinterImpl) FmtVerbose(out string, args ...any) {
-	colorize(color.LightBlue, "(ver) "+out, args...)
+	p.colorize(color.LightBlue, fmt.Sprintf("(ver) "+out, args...))
 }
 
 func (p *PrinterImpl) FmtDryRun(out string, args ...any) {
-	colorize(color.LightMagenta, "(dry) "+out, args...)
-}
-func colorize(col color.Color, out string, args ...any) {
-	_, err := color.Set(col)
-	if err != nil {
-		panic(err)
-	}
-
-	defer func() {
-		//fmt.Println(fmt.Sprintf(TruncateToTerminalWidth(out), args...))
-		fmt.Println(fmt.Sprintf(out, args...))
-		_, err := color.Reset()
-		if err != nil {
-			panic(err)
-		}
-	}()
+	p.colorize(color.LightMagenta, fmt.Sprintf("(dry) "+out, args...))
 }
 
-// spinnerMessageReserve is the number of terminal columns reserved for the
+// ConsoleWriter exposes the shared console writer. Spinner managers render
+// through it (ysmrr.WithWriter) so their frames and console lines serialize
+// on the same lock.
+func (p *PrinterImpl) ConsoleWriter() io.Writer {
+	return p.lw
+}
+
+// BeginSpinner opens a spinner section: console output queues until the
+// matching EndSpinner
+func (p *PrinterImpl) BeginSpinner() {
+	p.gate.Begin()
+}
+
+// EndSpinner closes a spinner section and flushes the queued console output
+func (p *PrinterImpl) EndSpinner() {
+	p.gate.End()
+}
+
+func (p *PrinterImpl) colorize(col color.Color, line string) {
+	p.gate.Print(col.Sprint(line) + "\n")
+}
+
+// SpinnerMessageReserve is the number of terminal columns reserved for the
 // spinner character, its separating space and a column of slack, so that
 // the spinner glyph plus its message always fit on a single terminal line.
 const SpinnerMessageReserve = 4
 
-// truncateToTerminalWidth shortens msg so that it fits on a single terminal
-// line, falling back to a width of 80 columns when the terminal size cannot
-// be determined (for example when output is piped or in tests).
+// TruncateToTerminalWidth shortens msg so that it fits on a single terminal
+// line, measured in display width rather than runes - wide glyphs count
+// twice - with an ellipsis marking the cut. It falls back to a width of 80
+// columns when the terminal size cannot be determined (for example when
+// output is piped or in tests).
+//
+// A single-line spinner message is a hard requirement of the render loops:
+// ysmrr counts every spinner as exactly one line, so a message that wraps
+// makes the rendered block taller than its bookkeeping expects and the
+// cursor-up sequence under-counts. Once the block scrolls off-screen the
+// cursor clamps to the top of the terminal and every frame paints top-down
+// over existing output.
 func TruncateToTerminalWidth(msg string) string {
 	width := 0
 	if w, _, err := term.GetSize(int(os.Stdout.Fd())); err == nil {
@@ -70,14 +103,13 @@ func TruncateToTerminalWidth(msg string) string {
 
 	maxWidth := max(width-SpinnerMessageReserve, 10)
 
-	runes := []rune(msg)
-	if len(runes) <= maxWidth {
-		return msg
+	used := 0
+	for i, r := range msg {
+		rw := runewidth.RuneWidth(r)
+		if used+rw > maxWidth-1 {
+			return msg[:i] + "…"
+		}
+		used += rw
 	}
-
-	if maxWidth <= 1 {
-		return string(runes[:1])
-	}
-
-	return string(runes[:maxWidth-1]) + "…"
+	return msg
 }

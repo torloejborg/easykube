@@ -80,8 +80,17 @@ console.info("hello from greet")`)
 	if err := s.dispatch("load", []string{"greet"}); err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(h.out.String(), "greets things") {
-		t.Errorf("load output missing the addon description:\n%s", h.out.String())
+	out := h.out.String()
+	if !strings.Contains(out, "greets things") {
+		t.Errorf("load output missing the addon description:\n%s", out)
+	}
+	// the session owns the console: the processing line and the addon's own
+	// console.info land in the session output instead of raw stdout
+	if !strings.Contains(out, "Processing greet") {
+		t.Errorf("load output missing the routed processing line:\n%s", out)
+	}
+	if !strings.Contains(out, "hello from greet") {
+		t.Errorf("load output missing the routed console.info:\n%s", out)
 	}
 
 	// unknown addon

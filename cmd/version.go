@@ -13,8 +13,8 @@ var versionCmd = &cobra.Command{
 	Long:  `shows the version of easykube CLI`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 
-		printer := textutils.PrinterImpl{}
-		printer.FmtGreen(vars.Version)
+		printer := textutils.NewPrinter()
+		printer.FmtGreen("%s", vars.Version)
 		return nil
 	},
 }

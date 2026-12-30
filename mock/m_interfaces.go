@@ -10,6 +10,7 @@
 package mock_core
 
 import (
+	io "io"
 	reflect "reflect"
 	time "time"
 
@@ -3296,6 +3297,116 @@ func NewMockIPrinter(ctrl *gomock.Controller) *MockIPrinter {
 // EXPECT returns an object that allows the caller to indicate expected use.
 func (m *MockIPrinter) EXPECT() *MockIPrinterMockRecorder {
 	return m.recorder
+}
+
+// BeginSpinner mocks base method.
+func (m *MockIPrinter) BeginSpinner() {
+	m.ctrl.T.Helper()
+	m.ctrl.Call(m, "BeginSpinner")
+}
+
+// BeginSpinner indicates an expected call of BeginSpinner.
+func (mr *MockIPrinterMockRecorder) BeginSpinner() *MockIPrinterBeginSpinnerCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "BeginSpinner", reflect.TypeOf((*MockIPrinter)(nil).BeginSpinner))
+	return &MockIPrinterBeginSpinnerCall{Call: call}
+}
+
+// MockIPrinterBeginSpinnerCall wrap *gomock.Call
+type MockIPrinterBeginSpinnerCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockIPrinterBeginSpinnerCall) Return() *MockIPrinterBeginSpinnerCall {
+	c.Call = c.Call.Return()
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockIPrinterBeginSpinnerCall) Do(f func()) *MockIPrinterBeginSpinnerCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockIPrinterBeginSpinnerCall) DoAndReturn(f func()) *MockIPrinterBeginSpinnerCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// ConsoleWriter mocks base method.
+func (m *MockIPrinter) ConsoleWriter() io.Writer {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ConsoleWriter")
+	ret0, _ := ret[0].(io.Writer)
+	return ret0
+}
+
+// ConsoleWriter indicates an expected call of ConsoleWriter.
+func (mr *MockIPrinterMockRecorder) ConsoleWriter() *MockIPrinterConsoleWriterCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ConsoleWriter", reflect.TypeOf((*MockIPrinter)(nil).ConsoleWriter))
+	return &MockIPrinterConsoleWriterCall{Call: call}
+}
+
+// MockIPrinterConsoleWriterCall wrap *gomock.Call
+type MockIPrinterConsoleWriterCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockIPrinterConsoleWriterCall) Return(arg0 io.Writer) *MockIPrinterConsoleWriterCall {
+	c.Call = c.Call.Return(arg0)
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockIPrinterConsoleWriterCall) Do(f func() io.Writer) *MockIPrinterConsoleWriterCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockIPrinterConsoleWriterCall) DoAndReturn(f func() io.Writer) *MockIPrinterConsoleWriterCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
+// EndSpinner mocks base method.
+func (m *MockIPrinter) EndSpinner() {
+	m.ctrl.T.Helper()
+	m.ctrl.Call(m, "EndSpinner")
+}
+
+// EndSpinner indicates an expected call of EndSpinner.
+func (mr *MockIPrinterMockRecorder) EndSpinner() *MockIPrinterEndSpinnerCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "EndSpinner", reflect.TypeOf((*MockIPrinter)(nil).EndSpinner))
+	return &MockIPrinterEndSpinnerCall{Call: call}
+}
+
+// MockIPrinterEndSpinnerCall wrap *gomock.Call
+type MockIPrinterEndSpinnerCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockIPrinterEndSpinnerCall) Return() *MockIPrinterEndSpinnerCall {
+	c.Call = c.Call.Return()
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockIPrinterEndSpinnerCall) Do(f func()) *MockIPrinterEndSpinnerCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockIPrinterEndSpinnerCall) DoAndReturn(f func()) *MockIPrinterEndSpinnerCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
 }
 
 // FmtDryRun mocks base method.

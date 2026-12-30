@@ -4,6 +4,7 @@
 package core
 
 import (
+	"io"
 	"time"
 
 	"github.com/spf13/afero"
@@ -233,6 +234,15 @@ type IPrinter interface {
 	FmtYellow(out string, args ...any)
 	FmtVerbose(out string, args ...any)
 	FmtDryRun(out string, args ...any)
+	// ConsoleWriter is the shared console writer; spinner managers render
+	// through it (ysmrr.WithWriter) so their frames and console output
+	// serialize on the same lock
+	ConsoleWriter() io.Writer
+	// BeginSpinner opens a spinner section: console output queues until the
+	// matching EndSpinner
+	BeginSpinner()
+	// EndSpinner closes a spinner section and flushes the queued console output
+	EndSpinner()
 }
 
 type ISkaffold interface {

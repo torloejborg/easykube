@@ -17,7 +17,10 @@ func destroyActual(ek *core.Ek) error {
 	tasks.AddTask(stopAndDeleteRegistry(ek))
 	tasks.AddTask(purgeData(ek))
 
-	if err := core.ExecuteTasks(tasks, textutils.NewSpinnerObserver()); err != nil {
+	obs := textutils.NewSpinnerObserver(tasks.Tasks(), ek.Printer.ConsoleWriter())
+	defer obs.Finish()
+
+	if err := core.ExecuteTasks(tasks, obs); err != nil {
 		return err
 	}
 

@@ -29,7 +29,6 @@ func AllDocumentedFunctions() []DocumentedFunction {
 		RestartDeploymentDoc,
 		RunCommandDoc,
 		SkopeoPreloadDoc,
-		KeyValueDoc,
 		WaitForCRDDoc,
 		WaitForDeploymentDoc)
 }

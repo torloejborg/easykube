@@ -10,9 +10,11 @@ import (
 
 	"github.com/dop251/goja"
 	"github.com/ergochat/readline"
+	"github.com/gookit/color"
 	"github.com/torloejborg/easykube/pkg/constants"
 	"github.com/torloejborg/easykube/pkg/core"
 	jsutils "github.com/torloejborg/easykube/pkg/js"
+	"github.com/torloejborg/easykube/pkg/textutils"
 	"github.com/torloejborg/easykube/pkg/vars"
 )
 
@@ -27,8 +29,12 @@ const (
 
 // Options tunes a Session; zero values fall back to sensible defaults
 type Options struct {
-	In          io.Reader
-	Out         io.Writer
+	In  io.Reader
+	Out io.Writer
+	// Printer routes the session console; by default the session builds one
+	// over Out, so addon output, console.log and spinner sections from :load
+	// land in the session instead of raw stdout
+	Printer     core.IPrinter
 	HistoryFile string
 	Prompt      string
 }
@@ -42,6 +48,7 @@ type Session struct {
 	vm          *goja.Runtime
 	in          io.Reader
 	out         io.Writer
+	printer     core.IPrinter
 	historyFile string
 	prompt      string
 	commands    []*Command
@@ -63,6 +70,17 @@ func New(ek *core.Ek, opts Options) (*Session, error) {
 	if s.out == nil {
 		s.out = os.Stdout
 	}
+
+	// the session owns the console from here on: swapping the ek printer
+	// routes everything addon code emits - the processing line, console.log,
+	// verbose output and spinner sections - into the session output
+	if opts.Printer != nil {
+		s.printer = opts.Printer
+	} else {
+		s.printer = textutils.NewPrinter(s.out)
+	}
+	ek.Printer = s.printer
+
 	if opts.Prompt != "" {
 		s.prompt = opts.Prompt
 	} else {
@@ -145,7 +163,7 @@ func (s *Session) bridge() *goja.Object {
 // invoke runs a meta command and reports its error to the session output
 func (s *Session) invoke(name string, args []string) {
 	if err := s.dispatch(name, args); err != nil {
-		fmt.Fprintf(s.out, "%v\n", err)
+		s.printError(err.Error())
 	}
 }
 
@@ -178,7 +196,21 @@ func (s *Session) printEval(src string) {
 	if err != nil {
 		// render the failure with an excerpt of the evaluated source and
 		// carets under the offending position when goja reported one
-		fmt.Fprintln(s.out, jsutils.RenderJsError(err, src, 0, ""))
+		s.printError(jsutils.RenderJsError(err, src, 0, ""))
+	}
+}
+
+// printError marks a session failure with a red ✗ glyph: the header - the
+// message and the frame line, everything before the first blank line - is
+// tinted red while a source excerpt below stays plain
+func (s *Session) printError(rendered string) {
+	glyph := color.FgRed.Sprint(textutils.GlyphFailed)
+
+	header, excerpt, hasExcerpt := strings.Cut(rendered, "\n\n")
+	if hasExcerpt {
+		fmt.Fprintf(s.out, "%s %s\n\n%s\n", glyph, color.FgRed.Sprint(header), excerpt)
+	} else {
+		fmt.Fprintf(s.out, "%s %s\n", glyph, rendered)
 	}
 }
 
@@ -204,7 +236,7 @@ func (s *Session) Run() error {
 		if len(s.buffer) > 0 {
 			prompt = continuationPrompt
 		}
-		rl.SetPrompt(prompt)
+		rl.SetPrompt(s.stylePrompt(prompt))
 
 		line, err := rl.ReadLine()
 		switch {
@@ -250,9 +282,28 @@ func (s *Session) banner() {
 		addonRoot = cfg.AddonDir
 	}
 
-	fmt.Fprintf(s.out, "easykube repl v%s\n", vars.Version)
-	fmt.Fprintf(s.out, "addon root %s, cluster %s (context %s)\n", addonRoot, constants.ClusterName, constants.ClusterContext)
-	fmt.Fprintf(s.out, ":help for commands, _repl.help() in js, tab completes, ctrl-d exits\n\n")
+	// labels are padded before coloring so the escape sequences never count
+	// toward the alignment
+	dimLabel := func(label string) string {
+		return color.FgDarkGray.Sprint(fmt.Sprintf("%-12s", label))
+	}
+
+	fmt.Fprintf(s.out, "%s\n", color.New(color.Bold).Sprint("easykube repl v"+vars.Version))
+	fmt.Fprintf(s.out, "%s %s\n", dimLabel("addon root"), addonRoot)
+	fmt.Fprintf(s.out, "%s %s\n", dimLabel("cluster"),
+		fmt.Sprintf("%s (context %s)", constants.ClusterName, constants.ClusterContext))
+	fmt.Fprintf(s.out, "\n%s\n\n", color.FgDarkGray.Sprint(
+		":help commands · _repl.help() in js · tab completes · ctrl-r history · ctrl-d exits"))
+}
+
+// stylePrompt colors the primary prompt and dims the continuation prompt;
+// gookit strips the escapes when the output is not a terminal, and readline
+// measures the prompt by display width, so the styling is cursor-safe
+func (s *Session) stylePrompt(prompt string) string {
+	if prompt == continuationPrompt {
+		return color.FgDarkGray.Sprint(prompt)
+	}
+	return color.New(color.Bold, color.FgBlue).Sprint(prompt)
 }
 
 // parseCommand splits ":load greet" into ("load", ["greet"])

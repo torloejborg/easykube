@@ -20,14 +20,14 @@ func TestEasykube_KeyValue(t *testing.T) {
 	ek.CommandContext = mockCommand
 
 	script := `
-		if(easykube.keyValue("hello") === "world") {
+		if(easykube.kv("hello") === "world") {
 			console.info("hi!")
 		} else {
 			helloIsNotWorld
 		}
 
-		if(easykube.keyValue("foo") === "bar") {
-			console.info("foo=="+easykube.keyValue("foo"))
+		if(easykube.kv("foo") === "bar") {
+			console.info("foo=="+easykube.kv("foo"))
 		} else {
 			fooIsNotBar
 		}

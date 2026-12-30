@@ -84,18 +84,18 @@ func TestEvalArray(t *testing.T) {
 func TestEvalFunctionValue(t *testing.T) {
 	h := newTestRepl(t, "")
 
-	out, err := h.session.Eval(constants.EasykubeReplName + ".keyValue")
+	out, err := h.session.Eval(constants.EasykubeReplName + ".kv")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if out != "ƒ keyValue()" {
-		t.Errorf("function value = %q, want ƒ keyValue()", out)
+	if out != "ƒ kv()" {
+		t.Errorf("function value = %q, want ƒ kv()", out)
 	}
 }
 
 func TestCleanFunctionName(t *testing.T) {
 	cases := map[string]string{
-		"github.com/torloejborg/easykube/pkg/js.(*Easykube).keyValue.func1": "keyValue",
+		"github.com/torloejborg/easykube/pkg/js.(*Easykube).KeyValue.func1":      "KeyValue",
 		"github.com/torloejborg/easykube/pkg/js.(*Easykube).preloadImages.func2": "preloadImages",
 		"myJsFunction": "myJsFunction",
 	}
@@ -124,7 +124,7 @@ func TestEvalRecoversNativePanics(t *testing.T) {
 	h := newTestRepl(t, "")
 	s := h.session
 
-	_, err := s.Eval(constants.EasykubeReplName + ".keyValue(undefined)")
+	_, err := s.Eval(constants.EasykubeReplName + ".kv(undefined)")
 	if err == nil {
 		t.Fatal("expected a recovered panic error")
 	}

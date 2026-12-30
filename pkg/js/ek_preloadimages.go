@@ -1,6 +1,7 @@
 package jsutils
 
 import (
+	"errors"
 	"strings"
 	"sync"
 
@@ -52,6 +53,8 @@ func (ctx *Easykube) preloadImages() func(goja.FunctionCall) goja.Value {
 
 				if err := ctx.ek.ContainerRuntime.PullImage(source, registryCredentials); err != nil {
 					spinner.ErrorWithMessage(spinnerMessage("pull %s from private registry failed: %s", source, err))
+					<-sem
+					return err
 				}
 
 			} else {
@@ -96,18 +99,40 @@ func (ctx *Easykube) preloadImages() func(goja.FunctionCall) goja.Value {
 
 		var wg sync.WaitGroup
 		sem := make(chan struct{}, 3)
-		sm := ysmrr.NewSpinnerManager()
-		defer sm.Stop()
+
+		// the spinner manager renders through the shared console writer and
+		// opens a spinner section, so console output from the workers queues
+		// instead of painting over the frames
+		sm := ysmrr.NewSpinnerManager(ysmrr.WithWriter(ctx.ek.Printer.ConsoleWriter()))
+		ctx.ek.Printer.BeginSpinner()
 		sm.Start()
+		defer func() {
+			sm.Stop()
+			ctx.ek.Printer.EndSpinner()
+		}()
+
+		errs := make([]error, 0, len(result))
+		var errsMu sync.Mutex
 
 		for source, dest := range result {
 			wg.Add(1)
 			sem <- struct{}{}
 			wg.Go(func() {
-				_ = pullAndTag(source, dest, config, &wg, sm, sem)
+				if err := pullAndTag(source, dest, config, &wg, sm, sem); err != nil {
+					errsMu.Lock()
+					errs = append(errs, err)
+					errsMu.Unlock()
+				}
 			})
 		}
 		wg.Wait()
+
+		// the deferred Stop/EndSpinner runs while this panic unwinds, so the
+		// error frames are persisted and the queued console output flushed
+		// before the addon executor sees it
+		if len(errs) > 0 {
+			panic(errors.Join(errs...))
+		}
 		return call.This
 	}
 }

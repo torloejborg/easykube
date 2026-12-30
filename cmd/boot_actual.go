@@ -40,7 +40,10 @@ func createActualCmd(ek *core.Ek, currentConfig *core.EasykubeConfigData) error 
 	tasks.AddTask(patchCoreDNSTask(ek))
 	tasks.AddTask(ensureAddonConfigMapTask(ek))
 
-	if err := core.ExecuteTasks(tasks, textutils.NewSpinnerObserver()); err != nil {
+	obs := textutils.NewSpinnerObserver(tasks.Tasks(), ek.Printer.ConsoleWriter())
+	defer obs.Finish()
+
+	if err := core.ExecuteTasks(tasks, obs); err != nil {
 		return err
 	}
 

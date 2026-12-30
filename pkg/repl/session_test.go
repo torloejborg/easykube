@@ -77,7 +77,7 @@ func TestRunLoopErrorExcerpt(t *testing.T) {
 
 // a recovered native panic carries no position; the plain message is printed
 func TestRunLoopNativePanicMessage(t *testing.T) {
-	h := newTestRepl(t, constants.EasykubeReplName+".keyValue(undefined)\n:quit\n")
+	h := newTestRepl(t, constants.EasykubeReplName+".kv(undefined)\n:quit\n")
 
 	if err := h.session.Run(); err != nil {
 		t.Fatal(err)
@@ -89,5 +89,49 @@ func TestRunLoopNativePanicMessage(t *testing.T) {
 	}
 	if strings.Contains(out, "~~~") {
 		t.Errorf("a positionless panic should not render carets:\n%s", out)
+	}
+}
+
+func TestRunLoopBanner(t *testing.T) {
+	h := newTestRepl(t, ":quit\n")
+
+	if err := h.session.Run(); err != nil {
+		t.Fatal(err)
+	}
+
+	out := h.out.String()
+	for _, want := range []string{"easykube repl v", "addon root", "cluster", "ctrl-r history"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("banner missing %q:\n%s", want, out)
+		}
+	}
+}
+
+// session failures are marked with the ✗ glyph, meta command errors included
+func TestRunLoopErrorGlyph(t *testing.T) {
+	h := newTestRepl(t, "nope.missing\n:load nope\n:quit\n")
+
+	if err := h.session.Run(); err != nil {
+		t.Fatal(err)
+	}
+
+	out := h.out.String()
+	for _, want := range []string{"✗ ReferenceError: nope is not defined", "✗ unknown addon"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("missing %q:\n%s", want, out)
+		}
+	}
+}
+
+// gookit strips the escapes when color is disabled (not a terminal), which
+// is the case under test; the prompts must survive that intact
+func TestStylePrompt(t *testing.T) {
+	h := newTestRepl(t, "")
+
+	if got := h.session.stylePrompt(DefaultPrompt); got != DefaultPrompt {
+		t.Errorf("primary prompt = %q, want %q", got, DefaultPrompt)
+	}
+	if got := h.session.stylePrompt(continuationPrompt); got != continuationPrompt {
+		t.Errorf("continuation prompt = %q, want %q", got, continuationPrompt)
 	}
 }

@@ -10,10 +10,10 @@ require (
 	github.com/docker/go-connections v0.8.2
 	github.com/dop251/goja v0.0.0-20250630131328-58d95d85e994
 	github.com/ergochat/readline v0.1.3
-	github.com/fatih/color v1.19.0
 	github.com/google/uuid v1.6.0
 	github.com/gookit/color v1.6.3
 	github.com/gookit/config/v2 v2.2.11
+	github.com/mattn/go-runewidth v0.0.19
 	github.com/olekukonko/errors v1.3.0
 	github.com/olekukonko/tablewriter v1.1.5
 	github.com/spf13/afero v1.16.1
@@ -44,6 +44,7 @@ require (
 	github.com/dlclark/regexp2 v1.11.5 // indirect
 	github.com/docker/go-units v0.5.0 // indirect
 	github.com/evanphx/json-patch/v5 v5.9.11 // indirect
+	github.com/fatih/color v1.19.0 // indirect
 	github.com/felixge/httpsnoop v1.0.4 // indirect
 	github.com/fxamacker/cbor/v2 v2.9.4 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
@@ -64,7 +65,6 @@ require (
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
 	github.com/mattn/go-colorable v0.1.14 // indirect
 	github.com/mattn/go-isatty v0.0.20 // indirect
-	github.com/mattn/go-runewidth v0.0.19 // indirect
 	github.com/moby/docker-image-spec v1.3.1 // indirect
 	github.com/moby/spdystream v0.5.1 // indirect
 	github.com/moby/sys/atomicwriter v0.1.0 // indirect

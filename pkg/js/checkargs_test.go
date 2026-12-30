@@ -22,7 +22,7 @@ func TestCheckArgs_PanicsInsteadOfExiting(t *testing.T) {
 
 	ek.CommandContext = mockCommand
 
-	script := `easykube.keyValue(undefined)`
+	script := `easykube.kv(undefined)`
 
 	mockAddon := CreateSyntheticAddon(script, ctl)
 	jsu := jsutils.NewJsUtils(ek, mockAddon, false)
@@ -34,7 +34,7 @@ func TestCheckArgs_PanicsInsteadOfExiting(t *testing.T) {
 	if !strings.Contains(err.Error(), "expected 1 arguments") {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	if !strings.Contains(err.Error(), "keyValue") {
+	if !strings.Contains(err.Error(), "kv") {
 		t.Fatalf("error should name the function: %v", err)
 	}
 }
@@ -52,7 +52,7 @@ func TestCheckArgs_AcceptsCompleteCall(t *testing.T) {
 	ek.CommandContext = mockCommand
 
 	script := `
-		var v = easykube.keyValue("hello")
+		var v = easykube.kv("hello")
 		if (v !== "world") {
 			throw new Error("expected world, got " + v)
 		}

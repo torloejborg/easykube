@@ -25,7 +25,7 @@ var expectedApiNames = []string{
 	"sparseCheckout",
 	"helmTemplate",
 	"http",
-	"keyValue",
+	"kv",
 	"uuid",
 	"preload",
 	"processExternalSecrets",

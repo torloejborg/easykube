@@ -1,6 +1,7 @@
 package jsutils
 
 import (
+	"errors"
 	"fmt"
 	"strings"
 	"sync"
@@ -33,20 +34,19 @@ func (ctx *Easykube) SkopeoPreload(noop bool) func(goja.FunctionCall) goja.Value
 
 func (ctx *Easykube) skopeoPreload() func(goja.FunctionCall) goja.Value {
 	// skopeoExec runs concurrently with the spinner manager's render loop.
-	// Anything written directly to stdout while ysmrr is rendering breaks its
-	// cursor bookkeeping (save/restore cursor and cursor-up escape codes),
-	// which makes the cursor jump to stale positions and output get painted
-	// over existing console content. Therefore:
-	//
-	//   - error details are reported through the spinner itself, and
-	//   - verbose command logging is collected and printed only after the
-	//     spinner manager has stopped.
+	// The manager renders through the shared console writer and opens a
+	// spinner section on the output gate, so anything a worker prints to the
+	// console - verbose command logging included - queues and is flushed
+	// after the final frames instead of breaking the manager's cursor
+	// bookkeeping. Workers report failures by returning them; the collected
+	// errors panic once the section is closed, where the addon executor (or
+	// the REPL) renders them.
 	skopeoExec := func(src, dest string,
 		wg *sync.WaitGroup,
 		sem chan struct{},
 		sm ysmrr.SpinnerManager,
-		verboseCmds *[]string,
-		verboseMu *sync.Mutex) {
+		errs *[]error,
+		errsMu *sync.Mutex) {
 
 		defer wg.Done()
 		var args = []string{"copy", "docker://" + src, "docker://" + dest}
@@ -61,16 +61,15 @@ func (ctx *Easykube) skopeoPreload() func(goja.FunctionCall) goja.Value {
 			_, stderr, err := ctx.ek.ExternalTools.RunCommand(constants.SkopeoBinary, args...)
 			if err != nil {
 				spinner.ErrorWithMessage(spinnerMessage("skopeo copy failed: %s", stderr))
-				panic(err)
+				errsMu.Lock()
+				*errs = append(*errs, err)
+				errsMu.Unlock()
+			} else {
+				if ctx.ek.CommandContext.IsVerbose() {
+					ctx.ek.Printer.FmtVerbose("%s", cmdStr)
+				}
+				spinner.Complete()
 			}
-
-			if ctx.ek.CommandContext.IsVerbose() {
-				verboseMu.Lock()
-				*verboseCmds = append(*verboseCmds, cmdStr)
-				verboseMu.Unlock()
-			}
-
-			spinner.Complete()
 		}
 
 		<-sem
@@ -89,13 +88,15 @@ func (ctx *Easykube) skopeoPreload() func(goja.FunctionCall) goja.Value {
 		wg := sync.WaitGroup{}
 		sem := make(chan struct{}, 3)
 
-		verboseCmds := make([]string, 0)
-		verboseMu := sync.Mutex{}
+		errs := make([]error, 0, len(input))
+		var errsMu sync.Mutex
 
-		sm := ysmrr.NewSpinnerManager()
+		sm := ysmrr.NewSpinnerManager(ysmrr.WithWriter(ctx.ek.Printer.ConsoleWriter()))
 		// in dry-run mode every worker prints to stdout, so the spinner
 		// manager must not render at all.
-		if !ctx.ek.CommandContext.IsDryRun() {
+		rendering := !ctx.ek.CommandContext.IsDryRun()
+		if rendering {
+			ctx.ek.Printer.BeginSpinner()
 			sm.Start()
 		}
 
@@ -110,18 +111,19 @@ func (ctx *Easykube) skopeoPreload() func(goja.FunctionCall) goja.Value {
 			if !exists || mustPull {
 				wg.Add(1)
 				sem <- struct{}{}
-				wg.Go(func() { skopeoExec(src, dest, &wg, sem, sm, &verboseCmds, &verboseMu) })
+				wg.Go(func() { skopeoExec(src, dest, &wg, sem, sm, &errs, &errsMu) })
 			}
 		}
 
 		wg.Wait()
-		sm.Stop()
-		close(sem)
 
-		// deferred verbose logging: safe to write to stdout again now that
-		// the spinner manager is no longer rendering.
-		for _, cmd := range verboseCmds {
-			ctx.ek.Printer.FmtVerbose(cmd)
+		if rendering {
+			sm.Stop()
+			ctx.ek.Printer.EndSpinner()
+		}
+
+		if len(errs) > 0 {
+			panic(errors.Join(errs...))
 		}
 
 		return call.This

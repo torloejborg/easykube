@@ -21,10 +21,10 @@ func (ctx *Easykube) KeyValue(noop bool) func(goja.FunctionCall) goja.Value {
 	if noop {
 		return NoopFunc()
 	}
-	return ctx.keyValue()
+	return ctx.kv()
 }
 
-func (ctx *Easykube) keyValue() func(goja.FunctionCall) goja.Value {
+func (ctx *Easykube) kv() func(goja.FunctionCall) goja.Value {
 	return func(call goja.FunctionCall) goja.Value {
 		ctx.checkArgs(call, KeyValue)
 		inputStr := ctx.ek.CommandContext.GetStringFlag(constants.FlagKeyValue)
