@@ -12,6 +12,7 @@ import (
 // and the addon API surface, not a mirror of the implementation.
 var expectedApiNames = []string{
 	"addonDir",
+	"addonDirForName",
 	"thenApply",
 	"config",
 	"copyFile",

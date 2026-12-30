@@ -7,12 +7,12 @@ import (
 )
 
 var AddonDirForNameDoc = []DocumentedFunction{
-	{Name: AddonDir, Description: "Gets the directory of the current addon being evaluated. " +
+	{Name: AddonDirForName, Description: "Gets the directory of the current addon being evaluated. " +
 		"When an addon name is supplied, the directory of that addon is returned instead, " +
 		"or an empty string if the addon does not exist",
 		Returns: "string", ReturnsDoc: "absolute path to the addon directory",
 		Params: []DocumentedParam{
-			{Name: "addon", Description: "name of another addon whose directory should be returned", Type: "string", Optional: true},
+			{Name: "addon", Description: "name of another addon whose directory should be returned", Type: "string", Optional: false},
 		}},
 }
 
