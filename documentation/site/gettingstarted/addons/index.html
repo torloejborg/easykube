@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html
+  lang="en"
+  dir="ltr"
+><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#326ce5">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../../favicon.ico">
+<link rel="preload" href="../../icons/clipboard.svg" as="image" type="image/svg+xml" />
+<link rel="preload" href="../../icons/caret-down.svg" as="image" type="image/svg+xml" />
+<link rel="preload" href="../../icons/caret-right.svg" as="image" type="image/svg+xml" />
+<link rel="preload" href="../../icons/home.svg" as="image" type="image/svg+xml" /><title>Addons | Easykube Documentation</title>
+  <meta name="description" content="How addons work, where they live, and how to add your own">
+  <meta name="keywords" content="easykube, kubernetes, kind, local development, addons, dev cluster">
+  <meta name="author" content="Tor Loejborg">
+  <meta name="language" content="en">
+
+  <link rel="canonical" href="../../gettingstarted/addons/">
+  <link rel="manifest" href="../../manifest.webmanifest">
+
+  <meta property="og:title" content="Addons | Easykube Documentation">
+  <meta property="og:description" content="How addons work, where they live, and how to add your own">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="/gettingstarted/addons/">
+  <meta property="og:locale" content="en">
+  <meta property="og:site_name" content="Easykube Documentation">
+  <meta property="og:image" content="/favicon.ico">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Easykube Documentation logo"><meta property="article:author" content="Tor Loejborg"><meta property="article:section" content="gettingstarted"><meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Addons | Easykube Documentation">
+  <meta name="twitter:description" content="How addons work, where they live, and how to add your own">
+  <meta name="twitter:image" content="/favicon.ico">
+  <meta name="twitter:image:alt" content="Easykube Documentation logo"><script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "\/gettingstarted\/addons\/#article",
+        "headline": "Addons",
+        "description": "How addons work, where they live, and how to add your own",
+        "url": "\/gettingstarted\/addons\/",
+        "datePublished": "0001-01-01T00:00:00Z",
+        "dateModified": "0001-01-01T00:00:00Z",
+        "wordCount":  956 ,
+        "timeRequired": "PT5M",
+        "author": {
+          "@type": "Organization",
+          "@id": "\/#organization"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "\/#organization"
+        },
+        "isPartOf": {
+          "@id": "\/#website"
+        }
+      },{
+        "@type": "BreadcrumbList",
+        "@id": "\/gettingstarted\/addons\/#breadcrumb",
+        "itemListElement": [{
+              "@type": "ListItem",
+              "position":  1 ,
+              "name": "Easykube documentation site",
+              "item": "\/"
+            },{
+              "@type": "ListItem",
+              "position":  2 ,
+              "name": "Getting started",
+              "item": "\/gettingstarted\/"
+            },{
+              "@type": "ListItem",
+              "position":  3 ,
+              "name": "Addons",
+              "item": "\/gettingstarted\/addons\/"
+            }]
+      },{
+        "@type": "WebSite",
+        "@id": "\/#website",
+        "url": "\/",
+        "name": "Easykube Documentation",
+        "publisher": {
+          "@id": "\/#organization"
+        }
+      }
+    ]
+  }
+</script>
+<link
+        rel="stylesheet"
+        href="../../css/style.min.6d1a720a5da7a732592850886c077188ea6632f681948cfc742922dee7f377a3.css"
+        integrity="sha256-bRpyCl2npzJZKFCIbAdxiOpmMvaBlIz8dCki3ufzd6M="
+        crossorigin="anonymous"
+      ></head>
+<body
+    class="has-toc has-sidebar"
+  ><a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="header"><button
+      class="header__sidebar--toggle"
+      data-action="toggle-sidebar"
+      title="Toggle sidebar"
+    ></button><a class="header__title" href="../../">Easykube</a><nav class="menu">
+    <ul><li>
+      <a href="../../">Home</a></li><li>
+      <a href="../../about/">About</a><ul><li>
+      <a href="../../about/rationale/">Why Easykube</a></li><li>
+      <a href="../../about/faq/">FAQ</a></li></ul></li><li>
+      <a aria-current="true" class="ancestor" href="../../gettingstarted/">Getting started</a><ul><li>
+      <a href="../../gettingstarted/using/">Using Easykube</a></li><li>
+      <a href="../../gettingstarted/install/">Install</a></li><li>
+      <a href="../../gettingstarted/configure/">Configure</a></li><li>
+      <a href="../../gettingstarted/boot/">Boot</a></li><li>
+      <a href="../../gettingstarted/container_runtimes/">Container Runtimes</a></li><li>
+      <a aria-current="page" class="active" href="../../gettingstarted/addons/">Addons explained</a></li><li>
+      <a href="../../gettingstarted/internals/">Internals</a></li></ul></li><li>
+      <a href="../../developing/">Development</a><ul><li>
+      <a href="../../developing/contributing/">Contributing</a></li><li>
+      <a href="../../developing/newfunctionality/">Adding new functionality</a></li></ul></li><li>
+      <a href="../../js_reference/">JS Reference</a><ul><li>
+      <a href="../../js_reference/easykube/">Easykube API</a></li><li>
+      <a href="../../js_reference/postgres/">Postgres API</a></li><li>
+      <a href="../../js_reference/utils/">Utils API</a></li></ul></li></ul>
+  </nav><button
+    class="header__menu--toggle"
+    data-action="toggle-menu"
+    title="Toggle menu"
+  ></button>
+</header><div class="breadcrumbs" itemscope itemtype="https://schema.org/BreadcrumbList"><a
+          class="crumb home"
+          href="../../"
+          title="Easykube documentation site"
+          itemprop="itemListElement"
+          itemscope
+          itemtype="https://schema.org/ListItem"
+        ><meta itemprop="item" content="/"><span itemprop="name">Easykube documentation site</span><meta itemprop="position" content="1"></a><a
+          class="crumb"
+          href="../../gettingstarted/"
+          itemprop="itemListElement"
+          itemscope
+          itemtype="https://schema.org/ListItem"
+        ><meta itemprop="item" content="/gettingstarted/"><span itemprop="name">Getting started</span><meta itemprop="position" content="2"></a><span
+          class="crumb current"
+          itemprop="itemListElement"
+          itemscope
+          itemtype="https://schema.org/ListItem"
+        ><meta itemprop="item" content="/gettingstarted/addons/"><span itemprop="name">Addons</span><meta itemprop="position" content="3"></span></div><aside class="sidebar">
+    <div class="sidebar__content">
+      <button
+        class="sidebar__close"
+        data-action="toggle-sidebar"
+        title="Close sidebar"
+      ></button>
+
+      <div class="sidebar__section--search">
+        <input
+          name="q"
+          placeholder="Search..."
+          type="search"
+        />
+        <ul class="sidebar__section--search-results"></ul>
+      </div>
+
+      <nav class="sidebar__nav">
+        <ul class="sidebar__section--pages"><li>
+      <a
+        class="sidebar__link"
+        href="../../gettingstarted/using/"
+      >Using Easykube</a>
+    </li><li>
+      <a
+        class="sidebar__link"
+        href="../../gettingstarted/install/"
+      >Install</a>
+    </li><li>
+      <a
+        class="sidebar__link"
+        href="../../gettingstarted/configure/"
+      >Configuration</a>
+    </li><li>
+      <a
+        class="sidebar__link"
+        href="../../gettingstarted/boot/"
+      >Boot</a>
+    </li><li>
+      <a
+        class="sidebar__link"
+        href="../../gettingstarted/container_runtimes/"
+      >Container Runtimes</a>
+    </li><li>
+      <a
+        class="sidebar__link is-active"
+        href="../../gettingstarted/addons/"
+      >Addons</a>
+    </li><li>
+      <a
+        class="sidebar__link"
+        href="../../gettingstarted/internals/"
+      >Internals</a>
+    </li></ul>
+      </nav>
+    </div><footer class="footer">
+    <div class="footer__social-links"><a href="https://github.com/torloejborg/easykube" target="_blank" rel="noopener noreferrer"><div title="GitHub">
+              <div aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M5.315 2.1c.791-.113 1.9.145 3.333.966l.272.161l.16.1l.397-.083a13.3 13.3 0 0 1 4.59-.08l.456.08l.396.083l.161-.1c1.385-.84 2.487-1.17 3.322-1.148l.164.008l.147.017l.076.014l.05.011l.144.047a1 1 0 0 1 .53.514a5.2 5.2 0 0 1 .397 2.91l-.047.267l-.046.196l.123.163c.574.795.93 1.728 1.03 2.707l.023.295L21 9.5c0 3.855-1.659 5.883-4.644 6.68l-.245.061l-.132.029l.014.161l.008.157l.004.365l-.002.213L16 21a1 1 0 0 1-.883.993L15 22H9a1 1 0 0 1-.993-.883L8 21v-.734c-1.818.26-3.03-.424-4.11-1.878l-.535-.766c-.28-.396-.455-.579-.589-.644l-.048-.019a1 1 0 0 1 .564-1.918c.642.188 1.074.568 1.57 1.239l.538.769c.76 1.079 1.36 1.459 2.609 1.191L8 17.562l-.018-.168a5 5 0 0 1-.021-.824l.017-.185l.019-.12l-.108-.024c-2.976-.71-4.703-2.573-4.875-6.139l-.01-.31L3 9.5a5.6 5.6 0 0 1 .908-3.051l.152-.222l.122-.163l-.045-.196a5.2 5.2 0 0 1 .145-2.642l.1-.282l.106-.253a1 1 0 0 1 .529-.514l.144-.047z"/></svg>
+</div>
+            </div></a></div>
+  </footer></aside>
+
+  <div class="sidebar__backdrop" data-action="toggle-sidebar"></div><main id="main-content"><h1>Addons</h1><p><a id="addons-addons"></a></p>
+<p><a id="addons-repositories"></a></p>
+<h2 id="addon-repositories">Addon repositories</h2>
+<p>In essence, an addon is simply a collection of Kubernetes YAML files, Kustomize files, or Helm charts, orchestrated by JavaScript, with built-in dependency management and convenient tooling.</p>
+<p>Addons are organized in directory structures, typically Git repositories shared within an organization or team. Below is an excerpt from the companion addon repository.</p>
+<figure class="code-block" role="figure" aria-label="text code snippet">
+  <button class="highlight__copy" title="Copy to clipboard"></button><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">├── __jslib &lt;1&gt;
+</span></span><span class="line"><span class="cl">│ ├── 1-easykube.js
+</span></span><span class="line"><span class="cl">│ ├── 2-postgres.js
+</span></span><span class="line"><span class="cl">│ ├── 3-utils.js
+</span></span><span class="line"><span class="cl">│ └── readme.md
+</span></span><span class="line"><span class="cl">├── middleware
+</span></span><span class="line"><span class="cl">│ ├── ingress
+</span></span><span class="line"><span class="cl">│ │ ├── ingress.ek.js &lt;2&gt;
+</span></span><span class="line"><span class="cl">│ │ ├── kustomization.yaml
+</span></span><span class="line"><span class="cl">│ │ └── manifests
+</span></span><span class="line"><span class="cl">│ │ ├── default-cert.yaml
+</span></span><span class="line"><span class="cl">│ │ ├── ingress-controller.yaml
+</span></span><span class="line"><span class="cl">│ │ └── namespace.yaml</span></span></code></pre></div></figure>
+<ol>
+<li>
+<p>The jslib is a core component of a repository. Here, the Easykube API is defined as a JavaScript class that wraps function calls and delegates to the _ek object exposed by the Go program. You can write common functionality and place it in this folder.</p>
+</li>
+<li>
+<p>The addon script determines how the manifests will be applied. In this example we can see that regular Kubernetes YAML files live in subdirectories. Other addons invoke Helm, Kustomize, or other tooling before applying the rendered YAML with kubectl.</p>
+</li>
+</ol>
+<p>When Easykube is invoked, it recursively scans the addon repository and discovers all addons.</p>
+<p><a id="addons-dissecting"></a></p>
+<h2 id="dissecting-an-addon">Dissecting an Addon</h2>
+<p>Let&rsquo;s examine an addon in detail. We&rsquo;ll look at the Temporal addon, as it uses some non-trivial features. Below is its listing:</p>
+<p><em>Temporal addon</em></p>
+<figure class="code-block" role="figure" aria-label="javascript code snippet">
+  <button class="highlight__copy" title="Copy to clipboard"></button><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kd">let</span> <span class="nx">configuration</span> <span class="o">=</span> <span class="p">{</span> <span class="c1">//&lt;1&gt;
+</span></span></span><span class="line"><span class="cl">    <span class="nx">description</span><span class="o">:</span> <span class="s2">&#34;An open-source workflow engine&#34;</span><span class="p">,</span> <span class="c1">//&lt;2&gt;
+</span></span></span><span class="line"><span class="cl">    <span class="nx">dependsOn</span> <span class="o">:</span> <span class="p">[</span> <span class="s2">&#34;postgres&#34;</span><span class="p">,</span> <span class="s2">&#34;ingress&#34;</span> <span class="p">],</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">extraPorts</span> <span class="o">:</span> <span class="p">[</span> <span class="c1">//&lt;3&gt;
+</span></span></span><span class="line"><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">hostPort</span> <span class="o">:</span> <span class="mi">7233</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">nodePort</span> <span class="o">:</span> <span class="mi">30950</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">protocol</span> <span class="o">:</span> <span class="s2">&#34;TCP&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}]</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">let</span> <span class="nx">deployment</span> <span class="o">=</span> <span class="s2">&#34;temporal-server&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="kd">let</span> <span class="nx">namespace</span> <span class="o">=</span> <span class="s2">&#34;default&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">postgres</span><span class="p">.</span><span class="nx">create</span><span class="p">(</span><span class="s2">&#34;temporal&#34;</span><span class="p">)</span> <span class="c1">//&lt;4&gt;
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">images</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Map</span><span class="p">([</span> <span class="c1">//&lt;5&gt;
+</span></span></span><span class="line"><span class="cl"><span class="p">[</span><span class="s2">&#34;temporalio/auto-setup:1.22.1.0&#34;</span><span class="p">,</span> <span class="s2">&#34;registry.localtest.me:5001/temporalio/auto-setup:1.22.1.0&#34;</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="s2">&#34;temporalio/ui:2.19.0&#34;</span><span class="p">,</span> <span class="s2">&#34;registry.localtest.me:5001/temporalio/ui:2.19.0&#34;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="p">])</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">easykube</span>
+</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="nx">preload</span><span class="p">(</span><span class="nx">images</span><span class="p">)</span> <span class="c1">//&lt;6&gt;
+</span></span></span><span class="line"><span class="cl"><span class="p">.</span><span class="nx">kustomize</span><span class="p">()</span> <span class="c1">//&lt;7&gt;
+</span></span></span><span class="line"><span class="cl"><span class="p">.</span><span class="nx">waitForDeployment</span><span class="p">(</span><span class="nx">deployment</span><span class="p">,</span> <span class="nx">namespace</span><span class="p">)</span> <span class="c1">//&lt;8&gt;
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">easykube</span><span class="p">.</span><span class="nx">runCommand</span><span class="p">(</span><span class="nx">deployment</span><span class="p">,</span> <span class="nx">namespace</span><span class="p">,</span> <span class="s2">&#34;tctl&#34;</span><span class="p">,</span> <span class="p">[</span><span class="s2">&#34;--ns&#34;</span><span class="p">,</span> <span class="s2">&#34;namespace-a&#34;</span><span class="p">,</span> <span class="s2">&#34;n&#34;</span><span class="p">,</span> <span class="s2">&#34;re&#34;</span><span class="p">])</span> <span class="c1">//&lt;9&gt;
+</span></span></span><span class="line"><span class="cl"><span class="p">.</span><span class="nx">onSuccess</span><span class="p">((</span><span class="nx">r</span><span class="p">)=&gt;{</span><span class="nx">console</span><span class="p">.</span><span class="nx">info</span><span class="p">(</span><span class="nx">r</span><span class="p">)})</span>
+</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="nx">onFail</span><span class="p">((</span><span class="nx">e</span><span class="p">)=&gt;{</span><span class="nx">console</span><span class="p">.</span><span class="nx">warn</span><span class="p">(</span><span class="nx">e</span><span class="p">)})</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">easykube</span><span class="p">.</span><span class="nx">runCommand</span><span class="p">(</span><span class="nx">deployment</span><span class="p">,</span> <span class="nx">namespace</span><span class="p">,</span> <span class="s2">&#34;tctl&#34;</span><span class="p">,</span> <span class="p">[</span><span class="s2">&#34;--ns&#34;</span><span class="p">,</span> <span class="s2">&#34;namespace-b&#34;</span><span class="p">,</span> <span class="s2">&#34;n&#34;</span><span class="p">,</span> <span class="s2">&#34;re&#34;</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="nx">onSuccess</span><span class="p">((</span><span class="nx">r</span><span class="p">)=&gt;{</span><span class="nx">console</span><span class="p">.</span><span class="nx">info</span><span class="p">(</span><span class="nx">r</span><span class="p">)})</span>
+</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="nx">onFail</span><span class="p">((</span><span class="nx">e</span><span class="p">)=&gt;{</span><span class="nx">console</span><span class="p">.</span><span class="nx">warn</span><span class="p">(</span><span class="nx">e</span><span class="p">)})</span></span></span></code></pre></div></figure>
+<p>A lot is happening here, so let&rsquo;s break it down:</p>
+<ol>
+<li>
+<p>Every addon has a configuration directive. The configuration structure is extracted by the main Easykube program and used to construct the Kind cluster configuration.</p>
+</li>
+<li>
+<p><a id="addons-dependencies"></a>Addons allow you to express dependencies to other addons. In this case, the Temporal addon requires a database and an ingress controller for its UI. Internally, during addon scanning, a dependency graph is created and a topological sort determines the installation order — similar to a build system like Maven, Gradle, Ant, or Make. Tasks depend on other tasks.</p>
+</li>
+<li>
+<p>The extraPorts section contributes to the cluster configuration. Your deployments should define a NodePort service using the same values, but only if the deployment needs to be accessible from your host machine (localhost). In this case, Temporal becomes available on 127.0.0.1:7233.</p>
+</li>
+<li>
+<p>Easykube&rsquo;s public addon repository includes a Postgres database server. This instructs Postgres to create a database named temporal (if it doesn&rsquo;t already exist). Utility functions related to Postgres live in the file 2-postgres.js.</p>
+</li>
+<li>
+<p>A map of images defines a source and destination. 👁 <a
+  href="../js_reference/easykube/#preload">preload</a></p>
+</li>
+<li>
+<p>Images are fetched from the internet, re-tagged, and pushed to the local Docker registry. Easykube will not pull images if they already exist in the registry, saving time (at the expense of disk usage). Local deployments refer to images stored in the registry. 👁 <a
+  href="../js_reference/easykube/#preload">preload</a></p>
+</li>
+<li>
+<p>Invoking kustomize renders the manifests to a file named .out.yaml and applies them using kubectl. 👁 <a
+  href="../js_reference/easykube/#kustomize">kustomize</a></p>
+</li>
+<li>
+<p>waitForDeployment halts execution until the specified deployment becomes ready (with a 30-second timeout). This is useful in local scenarios where we may need to wait for a database to finish initializing. Real workloads should use better readiness strategies. 👁 <a
+  href="../js_reference/easykube/#waitForDeployment">waitForDeployment</a></p>
+</li>
+<li>
+<p>Running arbitrary commands inside a container is a useful feature. In this example, the Temporal deployment requires namespace-a and namespace-b to exist. This mechanism can be used to load test data into a database, create a token inside a container, store it as a Kubernetes secret, and much more. 👁 <a
+  href="../js_reference/easykube/#runCommand">runCommand</a></p>
+</li>
+</ol>
+<p><a id="addons-limitations"></a></p>
+<h2 id="limitations">Limitations</h2>
+<p>It may appear that the jslib has some sort of global context — this is not the case. Every addon is executed in its own isolated context. The jslib files are simply concatenated and evaluated inside each addon&rsquo;s context.</p>
+<p>This means you cannot share or maintain global state between addons during script execution.</p>
+<p><a id="addons-author"></a></p>
+<h2 id="authoring-a-new-addon">Authoring a new addon</h2>
+<p>To write your own addon, copy/paste is a reasonable strategy — alternatively, you can use the built-in skaffold generator:</p>
+<p>🖥 <code>$ easykube skaffold --name myaddon --location utils</code></p>
+<p>This generates a simple addon skeleton you can adapt for your own purposes. The location parameter is relative to the root of the addon repository.</p>
+<p><a id="work-with-images"></a></p>
+<h2 id="working-with-docker-images-in-easykube">Working with Docker images in Easykube</h2>
+<p>Almost every addon requires some kind of OCI image to be useful.</p>
+<p>Currently, there are three ways to deploy images:</p>
+<h3 id="plain-deployments">Plain deployments</h3>
+<p>Apply Kubernetes YAML and don&rsquo;t bother with image names and repositories at all. By default, this will not work, because it requires the &ldquo;sync&rdquo; feature in the zot registry config to be enabled.</p>
+<p>Sync is disabled by default, because zot can be aggressive about its sync policy — especially docker.io might hit you with a rate limit. However, with internal private registries, this feature can be enabled.</p>
+<h3 id="preload">Preload</h3>
+<p>The <a
+  href="../js_reference/easykube/#preload">easykube.preload(..)</a> function is the default mode of getting images from the outside world into the local registry. It first pulls a source image, re-tags it, and pushes it to the local registry.</p>
+<p>If the images are not needed on your host machine (in the Docker image cache — <code>docker images -a</code>), then use the skopeo method described below.</p>
+<h3 id="skopeo">Skopeo</h3>
+<p>To load images directly into the local registry, use <a
+  href="../js_reference/easykube/#skopeoPreload">easykube.skopeoPreload(..)</a> — this requires the skopeo tool to be installed.</p>
+<h2 id="what-happens-during-addon-installation">What happens during addon installation</h2>
+<p>The installation process of an addon is outlined in the diagram below. You tell Easykube what to do, and it will orchestrate the tooling for you.</p>
+<p><em>outline of adding an addon</em></p>
+<p><img alt="Outline of adding an addon"src="../images/addon-installation.svg"></p>
+<a
+  class="edit-link"
+  href="https://github.com/torloejborg/easykube/tree/main/documentation/markdown/content/gettingstarted/addons.md"
+  rel="noopener noreferrer"
+  target="_blank"
+><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 20h4L18.5 9.5a2.828 2.828 0 1 0-4-4L4 16zm9.5-13.5l4 4"/></svg>
+<span>Improve this page</span>
+</a>
+</main><aside id="toc" class="toc">
+        <div class="toc__header" data-action="toggle-toc">
+          <h3 class="toc__title">On this page</h3>
+
+          <button
+            class="toc__toggle"
+            aria-label="Toggle table of contents"
+          ></button>
+        </div>
+
+        <div class="toc__content"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#addon-repositories">Addon repositories</a></li>
+    <li><a href="#dissecting-an-addon">Dissecting an Addon</a></li>
+    <li><a href="#limitations">Limitations</a></li>
+    <li><a href="#authoring-a-new-addon">Authoring a new addon</a></li>
+    <li><a href="#working-with-docker-images-in-easykube">Working with Docker images in Easykube</a>
+      <ul>
+        <li><a href="#plain-deployments">Plain deployments</a></li>
+        <li><a href="#preload">Preload</a></li>
+        <li><a href="#skopeo">Skopeo</a></li>
+      </ul>
+    </li>
+    <li><a href="#what-happens-during-addon-installation">What happens during addon installation</a></li>
+  </ul>
+</nav></div>
+      </aside><script
+          defer
+          crossorigin="anonymous"
+          integrity="sha256-dpV1EfMcnDr4hqn/geVnaCYkMIT2A0V7eY3MuW&#43;TQtg="
+          src="../../js/bundle.76957511f31c9c3af886a9ff81e5676826243084f603457b798dccb96f9342d8.js"
+        ></script></body>
+</html>

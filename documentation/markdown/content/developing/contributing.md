@@ -1,5 +1,7 @@
 ---
 title: "Contributing"
+description: "How to contribute to Easykube"
+weight: 41
 ---
 
 This is an open-source project; pull requests are welcome.

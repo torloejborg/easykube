@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
-		<title>Abouts on Easykube Documentation</title>
+		<title>About on Easykube Documentation</title>
 		<link>/about/</link>
-		<description>Recent content in Abouts on Easykube Documentation</description>
+		<description>Recent content in About on Easykube Documentation</description>
 		<generator>Hugo</generator>
 		<language>en</language>
 		
@@ -12,18 +12,18 @@
 		
 			<atom:link href="/about/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>FAQ</title>
-				<link>/about/faq/</link>
-				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-				<guid>/about/faq/</guid>
-				<description>&lt;p&gt;&lt;strong&gt;Why JavaScript?? I thought this thing was written in Go?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;Easykube is designed to be flexible and used in different contexts with different addon repositories. Easykube defines a core set of utility functions that can be combined in useful ways, using &lt;a href=&#34;https://github.com/dop251/goja&#34;&gt;Goja&lt;/a&gt;, a JavaScript VM for Golang.&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;When I try 🖥 &lt;code&gt;$ easykube boot&lt;/code&gt; it complains about occupied ports, what should I do?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;As the error states, hunt down any services already running on those ports and shut them down. Alternatively, you can comment out or remove the &lt;strong&gt;extraPorts&lt;/strong&gt; section in the offending addon.&lt;/p&gt;</description>
-			</item>
-			<item>
 				<title>Rationale</title>
 				<link>/about/rationale/</link>
 				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
 				<guid>/about/rationale/</guid>
 				<description>&lt;p&gt;&lt;a id=&#34;rationale-rationale&#34;&gt;&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p class=&#34;admonition&#34;&gt;&lt;em&gt;&#xA;Easykube aims to enable shared development &#34;platforms&#34; via its companion addon repositories.&#xA;&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;If Kubernetes is used for workloads, why not reuse the stuff already written? The DevOps team must have produced something you can reuse. Experiment, develop locally. Break stuff, try again.&lt;/p&gt;&#xA;&lt;p&gt;Easykube is designed to be a team and individual enabler: everyone can install and work with the particular stack of a cloud-native application locally, all without causing trouble in shared environments.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>FAQ</title>
+				<link>/about/faq/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>/about/faq/</guid>
+				<description>&lt;p&gt;&lt;strong&gt;Why JavaScript?? I thought this thing was written in Go?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;Easykube is designed to be flexible and used in different contexts with different addon repositories. Easykube defines a core set of utility functions that can be combined in useful ways, using &lt;a&#xA;  href=&#34;https://github.com/dop251/goja&#34; rel=&#34;external&#34;&gt;Goja&lt;/a&gt;, a JavaScript VM for Golang.&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;When I try 🖥 &lt;code&gt;$ easykube boot&lt;/code&gt; it complains about occupied ports, what should I do?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;As the error states, hunt down any services already running on those ports and shut them down. Alternatively, you can comment out or remove the &lt;strong&gt;extraPorts&lt;/strong&gt; section in the offending addon.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

@@ -7,12 +7,34 @@ timeZone = "Europe/Stockholm"
 # under any base path, locally and on file://
 relativeURLs = true
 
-theme = "easykube"
+# the plume theme lives in themes/plume (git submodule)
+theme = "plume"
 
 # no taxonomies on a documentation site
 disableKinds = ["taxonomy", "term"]
 
 publishDir = "../site"
+
+# the json output feeds the theme's client-side search (index.json), the
+# webappmanifest is linked from every page head
+[outputs]
+  home = ["html", "json", "webappmanifest"]
+
+[params]
+  shortName = "Easykube"
+  description = "A tool for learning Kubernetes, run various stacks, and develop complex applications locally"
+  keywords = "easykube, kubernetes, kind, local development, addons, dev cluster"
+  author = "Tor Loejborg"
+  themeColor = "#326ce5"
+  backgroundColor = "#ffffff"
+
+  # "improve this page" links on every page
+  repository = "https://github.com/torloejborg/easykube"
+  repositoryContentDir = "https://github.com/torloejborg/easykube/tree/main/documentation/markdown/content"
+  showEditLink = true
+
+  [params.socialLinks]
+    github = "https://github.com/torloejborg/easykube"
 
 [markup]
   [markup.goldmark.renderer]
@@ -25,9 +47,6 @@ publishDir = "../site"
     startLevel = 2
     endLevel = 3
     ordered = false
-
-[params]
-  description = "A tool for learning Kubernetes, run various stacks, and develop complex applications locally"
 
 [[menus.main]]
   name = "Home"
@@ -89,7 +108,7 @@ publishDir = "../site"
 [[menus.main]]
   parent = "Getting started"
   name = "Addons explained"
-  pageRef = "/addons"
+  pageRef = "/gettingstarted/addons"
   weight = 36
 
 [[menus.main]]

@@ -1,0 +1,3 @@
+[submodule "documentation/markdown/themes/plume"]
+	path = documentation/markdown/themes/plume
+	url = https://github.com/Dobefu/hugo-theme-plume.git

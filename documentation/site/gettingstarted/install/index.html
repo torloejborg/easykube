@@ -1,94 +1,215 @@
+
 <!DOCTYPE html>
-<html lang="en">
-<head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="A tool for learning Kubernetes, run various stacks, and develop complex applications locally">
-	<title>Install · Easykube Documentation</title>
-	<link rel="stylesheet" href="../../css/style.css">
-	<link rel="icon" href="data:,">
-</head>
-<body>
-	<div class="layout">
-		<aside class="sidebar">
-			<a class="brand" href="../../">
-				<span class="brand-name">Easykube</span>
-				<span class="brand-sub">documentation</span>
-			</a>
-			<nav class="menu">
-	<ul>
-		<li>
-			<a href="../../">Home</a>
-		</li>
-		<li class="group">
-			<a href="../../about/" class="group-title">About</a>
-			<ul>
-				<li>
-					<a href="../../about/rationale/">Why Easykube</a>
-				</li>
-				<li>
-					<a href="../../about/faq/">FAQ</a>
-				</li>
-			</ul>
-		</li>
-		<li class="group group-active">
-			<a href="../../gettingstarted/" class="group-title">Getting started</a>
-			<ul>
-				<li>
-					<a href="../../gettingstarted/using/">Using Easykube</a>
-				</li>
-				<li>
-					<a href="../../gettingstarted/install/">Install</a>
-				</li>
-				<li>
-					<a href="../../gettingstarted/configure/">Configure</a>
-				</li>
-				<li>
-					<a href="../../gettingstarted/boot/">Boot</a>
-				</li>
-				<li>
-					<a href="../../gettingstarted/container_runtimes/">Container Runtimes</a>
-				</li>
-				<li>
-					<a href="../../addons/">Addons explained</a>
-				</li>
-				<li>
-					<a href="../../gettingstarted/internals/">Internals</a>
-				</li>
-			</ul>
-		</li>
-		<li class="group">
-			<a href="../../developing/" class="group-title">Development</a>
-			<ul>
-				<li>
-					<a href="../../developing/contributing/">Contributing</a>
-				</li>
-				<li>
-					<a href="../../developing/newfunctionality/">Adding new functionality</a>
-				</li>
-			</ul>
-		</li>
-		<li class="group">
-			<a href="../../js_reference/" class="group-title">JS Reference</a>
-			<ul>
-				<li>
-					<a href="../../js_reference/easykube/">Easykube API</a>
-				</li>
-				<li>
-					<a href="../../js_reference/postgres/">Postgres API</a>
-				</li>
-				<li>
-					<a href="../../js_reference/utils/">Utils API</a>
-				</li>
-			</ul>
-		</li>
-	</ul>
-</nav>
-		</aside>
-		<main class="content">
-			<article class="page">
-	<h1>Install</h1>
-	<p>Welcome! On these pages you will find guides on how to install, operate, and extend Easykube to suit your own use cases.</p>
+<html
+  lang="en"
+  dir="ltr"
+><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#326ce5">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../../favicon.ico">
+<link rel="preload" href="../../icons/clipboard.svg" as="image" type="image/svg+xml" />
+<link rel="preload" href="../../icons/caret-down.svg" as="image" type="image/svg+xml" />
+<link rel="preload" href="../../icons/caret-right.svg" as="image" type="image/svg+xml" />
+<link rel="preload" href="../../icons/home.svg" as="image" type="image/svg+xml" /><title>Install | Easykube Documentation</title>
+  <meta name="description" content="Install Easykube and its runtime prerequisites">
+  <meta name="keywords" content="easykube, kubernetes, kind, local development, addons, dev cluster">
+  <meta name="author" content="Tor Loejborg">
+  <meta name="language" content="en">
+
+  <link rel="canonical" href="../../gettingstarted/install/">
+  <link rel="manifest" href="../../manifest.webmanifest">
+
+  <meta property="og:title" content="Install | Easykube Documentation">
+  <meta property="og:description" content="Install Easykube and its runtime prerequisites">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="/gettingstarted/install/">
+  <meta property="og:locale" content="en">
+  <meta property="og:site_name" content="Easykube Documentation">
+  <meta property="og:image" content="/favicon.ico">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Easykube Documentation logo"><meta property="article:author" content="Tor Loejborg"><meta property="article:section" content="gettingstarted"><meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Install | Easykube Documentation">
+  <meta name="twitter:description" content="Install Easykube and its runtime prerequisites">
+  <meta name="twitter:image" content="/favicon.ico">
+  <meta name="twitter:image:alt" content="Easykube Documentation logo"><script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "\/gettingstarted\/install\/#article",
+        "headline": "Install",
+        "description": "Install Easykube and its runtime prerequisites",
+        "url": "\/gettingstarted\/install\/",
+        "datePublished": "0001-01-01T00:00:00Z",
+        "dateModified": "0001-01-01T00:00:00Z",
+        "wordCount":  475 ,
+        "timeRequired": "PT3M",
+        "author": {
+          "@type": "Organization",
+          "@id": "\/#organization"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "\/#organization"
+        },
+        "isPartOf": {
+          "@id": "\/#website"
+        }
+      },{
+        "@type": "BreadcrumbList",
+        "@id": "\/gettingstarted\/install\/#breadcrumb",
+        "itemListElement": [{
+              "@type": "ListItem",
+              "position":  1 ,
+              "name": "Easykube documentation site",
+              "item": "\/"
+            },{
+              "@type": "ListItem",
+              "position":  2 ,
+              "name": "Getting started",
+              "item": "\/gettingstarted\/"
+            },{
+              "@type": "ListItem",
+              "position":  3 ,
+              "name": "Install",
+              "item": "\/gettingstarted\/install\/"
+            }]
+      },{
+        "@type": "WebSite",
+        "@id": "\/#website",
+        "url": "\/",
+        "name": "Easykube Documentation",
+        "publisher": {
+          "@id": "\/#organization"
+        }
+      }
+    ]
+  }
+</script>
+<link
+        rel="stylesheet"
+        href="../../css/style.min.6d1a720a5da7a732592850886c077188ea6632f681948cfc742922dee7f377a3.css"
+        integrity="sha256-bRpyCl2npzJZKFCIbAdxiOpmMvaBlIz8dCki3ufzd6M="
+        crossorigin="anonymous"
+      ></head>
+<body
+    class="has-toc has-sidebar"
+  ><a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="header"><button
+      class="header__sidebar--toggle"
+      data-action="toggle-sidebar"
+      title="Toggle sidebar"
+    ></button><a class="header__title" href="../../">Easykube</a><nav class="menu">
+    <ul><li>
+      <a href="../../">Home</a></li><li>
+      <a href="../../about/">About</a><ul><li>
+      <a href="../../about/rationale/">Why Easykube</a></li><li>
+      <a href="../../about/faq/">FAQ</a></li></ul></li><li>
+      <a aria-current="true" class="ancestor" href="../../gettingstarted/">Getting started</a><ul><li>
+      <a href="../../gettingstarted/using/">Using Easykube</a></li><li>
+      <a aria-current="page" class="active" href="../../gettingstarted/install/">Install</a></li><li>
+      <a href="../../gettingstarted/configure/">Configure</a></li><li>
+      <a href="../../gettingstarted/boot/">Boot</a></li><li>
+      <a href="../../gettingstarted/container_runtimes/">Container Runtimes</a></li><li>
+      <a href="../../gettingstarted/addons/">Addons explained</a></li><li>
+      <a href="../../gettingstarted/internals/">Internals</a></li></ul></li><li>
+      <a href="../../developing/">Development</a><ul><li>
+      <a href="../../developing/contributing/">Contributing</a></li><li>
+      <a href="../../developing/newfunctionality/">Adding new functionality</a></li></ul></li><li>
+      <a href="../../js_reference/">JS Reference</a><ul><li>
+      <a href="../../js_reference/easykube/">Easykube API</a></li><li>
+      <a href="../../js_reference/postgres/">Postgres API</a></li><li>
+      <a href="../../js_reference/utils/">Utils API</a></li></ul></li></ul>
+  </nav><button
+    class="header__menu--toggle"
+    data-action="toggle-menu"
+    title="Toggle menu"
+  ></button>
+</header><div class="breadcrumbs" itemscope itemtype="https://schema.org/BreadcrumbList"><a
+          class="crumb home"
+          href="../../"
+          title="Easykube documentation site"
+          itemprop="itemListElement"
+          itemscope
+          itemtype="https://schema.org/ListItem"
+        ><meta itemprop="item" content="/"><span itemprop="name">Easykube documentation site</span><meta itemprop="position" content="1"></a><a
+          class="crumb"
+          href="../../gettingstarted/"
+          itemprop="itemListElement"
+          itemscope
+          itemtype="https://schema.org/ListItem"
+        ><meta itemprop="item" content="/gettingstarted/"><span itemprop="name">Getting started</span><meta itemprop="position" content="2"></a><span
+          class="crumb current"
+          itemprop="itemListElement"
+          itemscope
+          itemtype="https://schema.org/ListItem"
+        ><meta itemprop="item" content="/gettingstarted/install/"><span itemprop="name">Install</span><meta itemprop="position" content="3"></span></div><aside class="sidebar">
+    <div class="sidebar__content">
+      <button
+        class="sidebar__close"
+        data-action="toggle-sidebar"
+        title="Close sidebar"
+      ></button>
+
+      <div class="sidebar__section--search">
+        <input
+          name="q"
+          placeholder="Search..."
+          type="search"
+        />
+        <ul class="sidebar__section--search-results"></ul>
+      </div>
+
+      <nav class="sidebar__nav">
+        <ul class="sidebar__section--pages"><li>
+      <a
+        class="sidebar__link"
+        href="../../gettingstarted/using/"
+      >Using Easykube</a>
+    </li><li>
+      <a
+        class="sidebar__link is-active"
+        href="../../gettingstarted/install/"
+      >Install</a>
+    </li><li>
+      <a
+        class="sidebar__link"
+        href="../../gettingstarted/configure/"
+      >Configuration</a>
+    </li><li>
+      <a
+        class="sidebar__link"
+        href="../../gettingstarted/boot/"
+      >Boot</a>
+    </li><li>
+      <a
+        class="sidebar__link"
+        href="../../gettingstarted/container_runtimes/"
+      >Container Runtimes</a>
+    </li><li>
+      <a
+        class="sidebar__link"
+        href="../../gettingstarted/addons/"
+      >Addons</a>
+    </li><li>
+      <a
+        class="sidebar__link"
+        href="../../gettingstarted/internals/"
+      >Internals</a>
+    </li></ul>
+      </nav>
+    </div><footer class="footer">
+    <div class="footer__social-links"><a href="https://github.com/torloejborg/easykube" target="_blank" rel="noopener noreferrer"><div title="GitHub">
+              <div aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M5.315 2.1c.791-.113 1.9.145 3.333.966l.272.161l.16.1l.397-.083a13.3 13.3 0 0 1 4.59-.08l.456.08l.396.083l.161-.1c1.385-.84 2.487-1.17 3.322-1.148l.164.008l.147.017l.076.014l.05.011l.144.047a1 1 0 0 1 .53.514a5.2 5.2 0 0 1 .397 2.91l-.047.267l-.046.196l.123.163c.574.795.93 1.728 1.03 2.707l.023.295L21 9.5c0 3.855-1.659 5.883-4.644 6.68l-.245.061l-.132.029l.014.161l.008.157l.004.365l-.002.213L16 21a1 1 0 0 1-.883.993L15 22H9a1 1 0 0 1-.993-.883L8 21v-.734c-1.818.26-3.03-.424-4.11-1.878l-.535-.766c-.28-.396-.455-.579-.589-.644l-.048-.019a1 1 0 0 1 .564-1.918c.642.188 1.074.568 1.57 1.239l.538.769c.76 1.079 1.36 1.459 2.609 1.191L8 17.562l-.018-.168a5 5 0 0 1-.021-.824l.017-.185l.019-.12l-.108-.024c-2.976-.71-4.703-2.573-4.875-6.139l-.01-.31L3 9.5a5.6 5.6 0 0 1 .908-3.051l.152-.222l.122-.163l-.045-.196a5.2 5.2 0 0 1 .145-2.642l.1-.282l.106-.253a1 1 0 0 1 .529-.514l.144-.047z"/></svg>
+</div>
+            </div></a></div>
+  </footer></aside>
+
+  <div class="sidebar__backdrop" data-action="toggle-sidebar"></div><main id="main-content"><h1>Install</h1><p>Welcome! On these pages you will find guides on how to install, operate, and extend Easykube to suit your own use cases.</p>
 <p><a id="install-install"></a></p>
 <h2 id="installation">Installation</h2>
 <p>You can install Easykube in a few ways. Here are some of the paths you can choose.</p>
@@ -96,31 +217,41 @@
 <p>Starting from scratch, we recommend using the Nix approach. (You can download a binary, but the external binary dependencies must then be managed <strong>yourself</strong>.)</p>
 <p><a id="install-nix"></a></p>
 <h3 id="nix">Nix</h3>
-<p>You can use <a href="https://nixos.org/download/#download-nix">nix</a> to speed up the process. This will build from source and grab the required dependency binaries.</p>
+<p>You can use <a
+  href="https://nixos.org/download/#download-nix" rel="external">nix</a> to speed up the process. This will build from source and grab the required dependency binaries.</p>
 <p><code>nix develop github:/torloejborg/easykube</code></p>
 <p>The command above will fetch and build from source, and automatically make the required binary dependencies available (except Docker). You will then be dropped into a shell with all the tooling available, ready to start using Easykube.</p>
 <blockquote>
 <p><strong>Tip: nix (~/.config/nix/nix.conf)</strong></p>
 <p>You may have to add the following to your nix.conf to silence the Nix warnings:</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">extra-experimental-features = nix-command
-</span></span><span class="line"><span class="cl">extra-experimental-features = flakes
-</span></span></code></pre></div><p>The Nix flake has three shells. The default <code>nix develop github:/torloejborg/easykube</code> will build easykube from source and run tests.</p>
+<figure class="code-block" role="figure" aria-label="text code snippet">
+  <button class="highlight__copy" title="Copy to clipboard"></button><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">extra-experimental-features = nix-command
+</span></span><span class="line"><span class="cl">extra-experimental-features = flakes</span></span></code></pre></div></figure>
+<p>The Nix flake has three shells. The default <code>nix develop github:/torloejborg/easykube</code> will build easykube from source and run tests.</p>
 <p>If you cloned the repository, enter the directory and issue <code>nix develop .#light</code>. This will drop you into a shell with the supporting tools, but no build or test stage. Useful for development. Build with <code>go build</code>.</p>
 <p>To contribute documentation, invoke the third shell.
 <code>nix develop .#docs</code>. This installs the Hugo toolchain. Edit the Markdown files, render with <code>make hugo</code>.</p>
 </blockquote>
 <p><a id="install-manual"></a></p>
 <h3 id="manual-installation">Manual Installation</h3>
-<p>Download the latest easykube binary for your platform <a href="https://github.com/torloejborg/easykube/releases">here</a>.
+<p>Download the latest easykube binary for your platform <a
+  href="https://github.com/torloejborg/easykube/releases" rel="external">here</a>.
 Extract the archive, rename the binary to <code>easykube</code>, <code>ek</code>, or whatever you prefer, and make sure it is on your system&rsquo;s PATH.</p>
 <p>Use a package manager or download the following software yourself:</p>
 <ul>
-<li><a href="https://www.docker.com/">docker</a> / <a href="https://podman.io/">podman</a></li>
-<li><a href="https://kubernetes.io/docs/tasks/tools/">kubectl</a></li>
-<li><a href="https://kubectl.docs.kubernetes.io/installation/kustomize/">kustomize</a></li>
-<li><a href="https://helm.sh/docs/intro/quickstart/#install-helm">helm</a></li>
-<li><a href="https://k9scli.io/topics/install/">k9s</a> (optional)</li>
-<li><a href="https://github.com/containers/skopeo">skopeo</a> (optional, however some addons might require it)</li>
+<li><a
+  href="https://www.docker.com/" rel="external">docker</a> / <a
+  href="https://podman.io/" rel="external">podman</a></li>
+<li><a
+  href="https://kubernetes.io/docs/tasks/tools/" rel="external">kubectl</a></li>
+<li><a
+  href="https://kubectl.docs.kubernetes.io/installation/kustomize/" rel="external">kustomize</a></li>
+<li><a
+  href="https://helm.sh/docs/intro/quickstart/#install-helm" rel="external">helm</a></li>
+<li><a
+  href="https://k9scli.io/topics/install/" rel="external">k9s</a> (optional)</li>
+<li><a
+  href="https://github.com/containers/skopeo" rel="external">skopeo</a> (optional, however some addons might require it)</li>
 </ul>
 <blockquote>
 <p><strong>Caution:</strong> On some Linux systems, installing the above packages via snap has proved troublesome for Easykube. It may work for you; it may not.</p>
@@ -128,30 +259,44 @@ Extract the archive, rename the binary to <code>easykube</code>, <code>ek</code>
 <p><a id="install-postcheck"></a></p>
 <h3 id="post-installation-check">Post-installation check</h3>
 <p>Typing <code>easykube</code> in your shell should show a warning and usage description.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">⚠ expecting /home/jane/.kube/easykube to exist, create the cluster and this message will disappear
+<figure class="code-block" role="figure" aria-label="text code snippet">
+  <button class="highlight__copy" title="Copy to clipboard"></button><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">⚠ expecting /home/jane/.kube/easykube to exist, create the cluster and this message will disappear
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">bootstrap a single node kubernetes cluster, install development platforms via addon-repositories
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">hint: start with &#39;easykube config&#39;
-</span></span><span class="line"><span class="cl">...
-</span></span></code></pre></div><p>Also try <code>easykube status</code>; this should yield additional warnings.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">⚠ expecting /home/jane/.kube/easykube to exist, create the cluster and this message will disappear
+</span></span><span class="line"><span class="cl">...</span></span></code></pre></div></figure>
+<p>Also try <code>easykube status</code>; this should yield additional warnings.</p>
+<figure class="code-block" role="figure" aria-label="text code snippet">
+  <button class="highlight__copy" title="Copy to clipboard"></button><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">⚠ expecting /home/jane/.kube/easykube to exist, create the cluster and this message will disappear
 </span></span><span class="line"><span class="cl">Inspecting binary dependencies
 </span></span><span class="line"><span class="cl">✓ kubectl 1.34.1 (~1.34)
 </span></span><span class="line"><span class="cl">✓ docker 28.4.0 (^28)
 </span></span><span class="line"><span class="cl">✓ helm 3.19.0 (~3.19)
 </span></span><span class="line"><span class="cl">✓ kustomize 5.7.1 (~5.7)
-</span></span><span class="line"><span class="cl">...
-</span></span></code></pre></div><p>If the checks for the dependency binaries passed, proceed to configuration. If you get a warning about version mismatches for binaries, rectify them, or try your luck.</p>
-<p>Next: proceed to ➡️ <a href="../configure/#configure">configure Easykube</a></p>
+</span></span><span class="line"><span class="cl">...</span></span></code></pre></div></figure>
+<p>If the checks for the dependency binaries passed, proceed to configuration. If you get a warning about version mismatches for binaries, rectify them, or try your luck.</p>
+<p>Next: proceed to ➡️ <a
+  href="../configure/#configure">configure Easykube</a></p>
+<a
+  class="edit-link"
+  href="https://github.com/torloejborg/easykube/tree/main/documentation/markdown/content/gettingstarted/install.md"
+  rel="noopener noreferrer"
+  target="_blank"
+><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 20h4L18.5 9.5a2.828 2.828 0 1 0-4-4L4 16zm9.5-13.5l4 4"/></svg>
+<span>Improve this page</span>
+</a>
+</main><aside id="toc" class="toc">
+        <div class="toc__header" data-action="toggle-toc">
+          <h3 class="toc__title">On this page</h3>
 
-</article>
-		</main>
-		
-		<aside class="toc">
-			<nav>
-				<span class="toc-title">On this page</span>
-				<nav id="TableOfContents">
+          <button
+            class="toc__toggle"
+            aria-label="Toggle table of contents"
+          ></button>
+        </div>
+
+        <div class="toc__content"><nav id="TableOfContents">
   <ul>
     <li><a href="#installation">Installation</a>
       <ul>
@@ -161,13 +306,11 @@ Extract the archive, rename the binary to <code>easykube</code>, <code>ek</code>
       </ul>
     </li>
   </ul>
-</nav>
-			</nav>
-		</aside>
-		
-	</div>
-	<footer class="footer">
-		<span>Easykube documentation</span>
-	</footer>
-</body>
+</nav></div>
+      </aside><script
+          defer
+          crossorigin="anonymous"
+          integrity="sha256-dpV1EfMcnDr4hqn/geVnaCYkMIT2A0V7eY3MuW&#43;TQtg="
+          src="../../js/bundle.76957511f31c9c3af886a9ff81e5676826243084f603457b798dccb96f9342d8.js"
+        ></script></body>
 </html>

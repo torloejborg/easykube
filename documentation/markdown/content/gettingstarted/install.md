@@ -1,5 +1,7 @@
 ---
 title: "Install"
+description: "Install Easykube and its runtime prerequisites"
+weight: 32
 ---
 
 Welcome! On these pages you will find guides on how to install, operate, and extend Easykube to suit your own use cases.

@@ -1,5 +1,7 @@
 ---
 title: "Postgres API Reference"
+description: "The postgres addon API, available to addon scripts as the postgres global"
+weight: 52
 ---
 
 ## Methods / Properties

@@ -1,0 +1,13 @@
+{{/* site override of the plume webappmanifest - .Language.Locale (non-deprecated)
+     and a relative start_url so the manifest works under a subpath */}}
+{
+  "name": "{{ site.Title }}",
+  "short_name": "{{ site.Params.shortName | default site.Title }}",
+  "description": "{{ site.Params.description | default site.Title }}",
+  "lang": "{{ site.Language.Locale }}",
+  "start_url": "",
+  "display": "standalone",
+  "orientation": "{{ site.Params.orientation | default "any" }}",
+  "background_color": "{{ site.Params.backgroundColor | default "#ffffff" }}",
+  "theme_color": "{{ site.Params.themeColor | default "#000000" }}"
+}

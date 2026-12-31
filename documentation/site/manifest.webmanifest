@@ -1,0 +1,12 @@
+
+{
+  "name": "Easykube Documentation",
+  "short_name": "Easykube",
+  "description": "A tool for learning Kubernetes, run various stacks, and develop complex applications locally",
+  "lang": "en",
+  "start_url": "",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#326ce5"
+}

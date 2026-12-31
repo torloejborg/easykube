@@ -1,0 +1,14 @@
+{{/* site override of the theme's search index - .Description instead of the
+     deprecated .Params.description */}}
+{{- $.Scratch.Set "index" slice -}}
+
+{{- range .Site.RegularPages -}}
+  {{- $.Scratch.Add "index" (dict
+    "title" .Title
+    "description" .Description
+    "content" .Plain
+    "permalink" .Permalink
+  ) -}}
+{{- end -}}
+
+{{- $.Scratch.Get "index" | jsonify -}}

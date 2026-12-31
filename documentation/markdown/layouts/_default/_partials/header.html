@@ -1,0 +1,31 @@
+{{/* site override of the plume header partial - the title link points at the
+     site root via a relative path built from the page ancestors, so it works
+     both at the domain root and under a subpath (github pages) */}}
+{{- $root := site.GetPage "section" .Section -}}
+
+<header class="header">
+  {{- if or .IsHome $root -}}
+    <button
+      class="header__sidebar--toggle"
+      data-action="toggle-sidebar"
+      title="{{- i18n "header.toggle-sidebar" -}}"
+    ></button>
+  {{- end -}}
+
+  {{- $up := "" -}}
+  {{- range .Ancestors -}}
+    {{- $up = printf "%s../" $up -}}
+  {{- end -}}
+
+  <a class="header__title" href="{{ $up }}">
+    {{- site.Params.shortName | default site.Title -}}
+  </a>
+
+  {{- partial "menu.html" (dict "menuID" "main" "page" .) -}}
+
+  <button
+    class="header__menu--toggle"
+    data-action="toggle-menu"
+    title="{{- i18n "header.toggle-menu" -}}"
+  ></button>
+</header>

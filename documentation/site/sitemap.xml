@@ -2,42 +2,42 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>/js_reference/easykube/</loc>
+    <loc>/about/rationale/</loc>
   </url><url>
-    <loc>/about/</loc>
+    <loc>/about/faq/</loc>
   </url><url>
-    <loc>/developing/newfunctionality/</loc>
+    <loc>/gettingstarted/using/</loc>
   </url><url>
-    <loc>/addons/</loc>
-  </url><url>
-    <loc>/gettingstarted/boot/</loc>
+    <loc>/gettingstarted/install/</loc>
   </url><url>
     <loc>/gettingstarted/configure/</loc>
   </url><url>
+    <loc>/gettingstarted/boot/</loc>
+  </url><url>
     <loc>/gettingstarted/container_runtimes/</loc>
   </url><url>
+    <loc>/gettingstarted/addons/</loc>
+  </url><url>
+    <loc>/gettingstarted/internals/</loc>
+  </url><url>
     <loc>/developing/contributing/</loc>
+  </url><url>
+    <loc>/developing/newfunctionality/</loc>
+  </url><url>
+    <loc>/js_reference/easykube/</loc>
+  </url><url>
+    <loc>/js_reference/postgres/</loc>
+  </url><url>
+    <loc>/js_reference/utils/</loc>
+  </url><url>
+    <loc>/about/</loc>
   </url><url>
     <loc>/developing/</loc>
   </url><url>
     <loc>/</loc>
   </url><url>
-    <loc>/about/faq/</loc>
-  </url><url>
     <loc>/gettingstarted/</loc>
   </url><url>
-    <loc>/gettingstarted/install/</loc>
-  </url><url>
-    <loc>/gettingstarted/internals/</loc>
-  </url><url>
     <loc>/js_reference/</loc>
-  </url><url>
-    <loc>/js_reference/postgres/</loc>
-  </url><url>
-    <loc>/about/rationale/</loc>
-  </url><url>
-    <loc>/gettingstarted/using/</loc>
-  </url><url>
-    <loc>/js_reference/utils/</loc>
   </url>
 </urlset>

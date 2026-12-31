@@ -153,13 +153,13 @@ func TestRenderMarkdown(t *testing.T) {
 		{Name: "uuid", Self: "utils", Description: "a uuid", Returns: "string"},
 	}
 
-	out, err := jsutils.RenderMarkdown(fns, "Easykube API Reference")
+	out, err := jsutils.RenderMarkdown(fns, "Easykube API Reference", "the easykube addon API")
 	if err != nil {
 		t.Fatal(err)
 	}
 
 	for _, want := range []string{
-		"# Easykube API Reference",
+		"---\ntitle: \"Easykube API Reference\"\ndescription: \"the easykube addon API\"\nweight: 51\n---",
 		"## Easykube",
 		"## Utils",
 		"<a id=\"preload\"></a>",

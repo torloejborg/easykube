@@ -24,7 +24,11 @@ zot pull-through cache. Module `github.com/torloejborg/easykube`. Entry: `main.g
 
 - `easykube.d.ts` (repo root, gitignored) and the JS API markdown reference are generated:
   `go run . schema [-n easykube.d.ts | --format md]`. Adding a new `ek_*` function requires appending its doc entry to the list in `pkg/js/all.go` (the same list powers the REPL's `help` and tab completion).
-- Docs site: `make docs` (alias of `make hugo`) — runs `go run . schema --format md` into `documentation/markdown/content/js_reference/`, then builds hugo from `documentation/markdown` into `documentation/site` (`docs` is a symlink to it).
+- Docs site: `make docs` (alias of `make hugo`) — runs `go run . schema --format md` into `documentation/markdown/content/js_reference/easykube.md` (the generator emits hugo frontmatter), then builds hugo from `documentation/markdown` into `documentation/site` (`docs` is a symlink to it). Hugo comes from `nix develop .#docs`; the built site is committed and served by github pages under `/easykube/`, hence `relativeURLs` throughout.
+- Docs theme: [plume](https://themes.gohugo.io/themes/hugo-theme-plume/) as a git submodule in `documentation/markdown/themes/plume` (`git submodule update --init` on a fresh clone). Site-level overrides of the theme live in `documentation/markdown/{layouts,assets}` and exist because the site is served from a subpath and the menu nests pages:
+  - `layouts/_default/_partials/`: head, head/preload and header use `relURL`/ancestor-relative links; sidebar/baseof also give the home page a sidebar (menu + search); `layouts/index.json` and `home.webappmanifest.webmanifest` are deprecation/`Locale` fixes.
+  - `assets/css/`: the theme's css files copied with `url("/...")` rewritten to `url("../...")` (its absolute icon/font urls 404 under the subpath), plus `menu.css` with dropdown styling for the nested menu.
+  - `assets/js/search.js`: the theme's client-side search (fed by the hugo `json` home output, `/` focuses the box), patched to fetch `index.json` and resolve result permalinks against the site root.
 
 ## Runtime gotchas
 

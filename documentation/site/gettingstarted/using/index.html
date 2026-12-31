@@ -1,95 +1,219 @@
+
 <!DOCTYPE html>
-<html lang="en">
-<head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="A tool for learning Kubernetes, run various stacks, and develop complex applications locally">
-	<title>Using Easykube · Easykube Documentation</title>
-	<link rel="stylesheet" href="../../css/style.css">
-	<link rel="icon" href="data:,">
-</head>
-<body>
-	<div class="layout">
-		<aside class="sidebar">
-			<a class="brand" href="../../">
-				<span class="brand-name">Easykube</span>
-				<span class="brand-sub">documentation</span>
-			</a>
-			<nav class="menu">
-	<ul>
-		<li>
-			<a href="../../">Home</a>
-		</li>
-		<li class="group">
-			<a href="../../about/" class="group-title">About</a>
-			<ul>
-				<li>
-					<a href="../../about/rationale/">Why Easykube</a>
-				</li>
-				<li>
-					<a href="../../about/faq/">FAQ</a>
-				</li>
-			</ul>
-		</li>
-		<li class="group group-active">
-			<a href="../../gettingstarted/" class="group-title">Getting started</a>
-			<ul>
-				<li>
-					<a href="../../gettingstarted/using/">Using Easykube</a>
-				</li>
-				<li>
-					<a href="../../gettingstarted/install/">Install</a>
-				</li>
-				<li>
-					<a href="../../gettingstarted/configure/">Configure</a>
-				</li>
-				<li>
-					<a href="../../gettingstarted/boot/">Boot</a>
-				</li>
-				<li>
-					<a href="../../gettingstarted/container_runtimes/">Container Runtimes</a>
-				</li>
-				<li>
-					<a href="../../addons/">Addons explained</a>
-				</li>
-				<li>
-					<a href="../../gettingstarted/internals/">Internals</a>
-				</li>
-			</ul>
-		</li>
-		<li class="group">
-			<a href="../../developing/" class="group-title">Development</a>
-			<ul>
-				<li>
-					<a href="../../developing/contributing/">Contributing</a>
-				</li>
-				<li>
-					<a href="../../developing/newfunctionality/">Adding new functionality</a>
-				</li>
-			</ul>
-		</li>
-		<li class="group">
-			<a href="../../js_reference/" class="group-title">JS Reference</a>
-			<ul>
-				<li>
-					<a href="../../js_reference/easykube/">Easykube API</a>
-				</li>
-				<li>
-					<a href="../../js_reference/postgres/">Postgres API</a>
-				</li>
-				<li>
-					<a href="../../js_reference/utils/">Utils API</a>
-				</li>
-			</ul>
-		</li>
-	</ul>
-</nav>
-		</aside>
-		<main class="content">
-			<article class="page">
-	<h1>Using Easykube</h1>
-	<p><strong>Prerequisites</strong></p>
-<p>You have <a href="../install/">installed</a>, <a href="../configure/">configured</a>, and <a href="../boot/">booted</a> Easykube.</p>
+<html
+  lang="en"
+  dir="ltr"
+><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#326ce5">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../../favicon.ico">
+<link rel="preload" href="../../icons/clipboard.svg" as="image" type="image/svg+xml" />
+<link rel="preload" href="../../icons/caret-down.svg" as="image" type="image/svg+xml" />
+<link rel="preload" href="../../icons/caret-right.svg" as="image" type="image/svg+xml" />
+<link rel="preload" href="../../icons/home.svg" as="image" type="image/svg+xml" /><title>Using Easykube | Easykube Documentation</title>
+  <meta name="description" content="What you can do with Easykube once it is installed">
+  <meta name="keywords" content="easykube, kubernetes, kind, local development, addons, dev cluster">
+  <meta name="author" content="Tor Loejborg">
+  <meta name="language" content="en">
+
+  <link rel="canonical" href="../../gettingstarted/using/">
+  <link rel="manifest" href="../../manifest.webmanifest">
+
+  <meta property="og:title" content="Using Easykube | Easykube Documentation">
+  <meta property="og:description" content="What you can do with Easykube once it is installed">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="/gettingstarted/using/">
+  <meta property="og:locale" content="en">
+  <meta property="og:site_name" content="Easykube Documentation">
+  <meta property="og:image" content="/favicon.ico">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Easykube Documentation logo"><meta property="article:author" content="Tor Loejborg"><meta property="article:section" content="gettingstarted"><meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Using Easykube | Easykube Documentation">
+  <meta name="twitter:description" content="What you can do with Easykube once it is installed">
+  <meta name="twitter:image" content="/favicon.ico">
+  <meta name="twitter:image:alt" content="Easykube Documentation logo"><script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "\/gettingstarted\/using\/#article",
+        "headline": "Using Easykube",
+        "description": "What you can do with Easykube once it is installed",
+        "url": "\/gettingstarted\/using\/",
+        "datePublished": "0001-01-01T00:00:00Z",
+        "dateModified": "0001-01-01T00:00:00Z",
+        "wordCount":  222 ,
+        "timeRequired": "PT2M",
+        "author": {
+          "@type": "Organization",
+          "@id": "\/#organization"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "\/#organization"
+        },
+        "isPartOf": {
+          "@id": "\/#website"
+        }
+      },{
+        "@type": "BreadcrumbList",
+        "@id": "\/gettingstarted\/using\/#breadcrumb",
+        "itemListElement": [{
+              "@type": "ListItem",
+              "position":  1 ,
+              "name": "Easykube documentation site",
+              "item": "\/"
+            },{
+              "@type": "ListItem",
+              "position":  2 ,
+              "name": "Getting started",
+              "item": "\/gettingstarted\/"
+            },{
+              "@type": "ListItem",
+              "position":  3 ,
+              "name": "Using Easykube",
+              "item": "\/gettingstarted\/using\/"
+            }]
+      },{
+        "@type": "WebSite",
+        "@id": "\/#website",
+        "url": "\/",
+        "name": "Easykube Documentation",
+        "publisher": {
+          "@id": "\/#organization"
+        }
+      }
+    ]
+  }
+</script>
+<link
+        rel="stylesheet"
+        href="../../css/style.min.6d1a720a5da7a732592850886c077188ea6632f681948cfc742922dee7f377a3.css"
+        integrity="sha256-bRpyCl2npzJZKFCIbAdxiOpmMvaBlIz8dCki3ufzd6M="
+        crossorigin="anonymous"
+      ></head>
+<body
+    class="has-toc has-sidebar"
+  ><a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="header"><button
+      class="header__sidebar--toggle"
+      data-action="toggle-sidebar"
+      title="Toggle sidebar"
+    ></button><a class="header__title" href="../../">Easykube</a><nav class="menu">
+    <ul><li>
+      <a href="../../">Home</a></li><li>
+      <a href="../../about/">About</a><ul><li>
+      <a href="../../about/rationale/">Why Easykube</a></li><li>
+      <a href="../../about/faq/">FAQ</a></li></ul></li><li>
+      <a aria-current="true" class="ancestor" href="../../gettingstarted/">Getting started</a><ul><li>
+      <a aria-current="page" class="active" href="../../gettingstarted/using/">Using Easykube</a></li><li>
+      <a href="../../gettingstarted/install/">Install</a></li><li>
+      <a href="../../gettingstarted/configure/">Configure</a></li><li>
+      <a href="../../gettingstarted/boot/">Boot</a></li><li>
+      <a href="../../gettingstarted/container_runtimes/">Container Runtimes</a></li><li>
+      <a href="../../gettingstarted/addons/">Addons explained</a></li><li>
+      <a href="../../gettingstarted/internals/">Internals</a></li></ul></li><li>
+      <a href="../../developing/">Development</a><ul><li>
+      <a href="../../developing/contributing/">Contributing</a></li><li>
+      <a href="../../developing/newfunctionality/">Adding new functionality</a></li></ul></li><li>
+      <a href="../../js_reference/">JS Reference</a><ul><li>
+      <a href="../../js_reference/easykube/">Easykube API</a></li><li>
+      <a href="../../js_reference/postgres/">Postgres API</a></li><li>
+      <a href="../../js_reference/utils/">Utils API</a></li></ul></li></ul>
+  </nav><button
+    class="header__menu--toggle"
+    data-action="toggle-menu"
+    title="Toggle menu"
+  ></button>
+</header><div class="breadcrumbs" itemscope itemtype="https://schema.org/BreadcrumbList"><a
+          class="crumb home"
+          href="../../"
+          title="Easykube documentation site"
+          itemprop="itemListElement"
+          itemscope
+          itemtype="https://schema.org/ListItem"
+        ><meta itemprop="item" content="/"><span itemprop="name">Easykube documentation site</span><meta itemprop="position" content="1"></a><a
+          class="crumb"
+          href="../../gettingstarted/"
+          itemprop="itemListElement"
+          itemscope
+          itemtype="https://schema.org/ListItem"
+        ><meta itemprop="item" content="/gettingstarted/"><span itemprop="name">Getting started</span><meta itemprop="position" content="2"></a><span
+          class="crumb current"
+          itemprop="itemListElement"
+          itemscope
+          itemtype="https://schema.org/ListItem"
+        ><meta itemprop="item" content="/gettingstarted/using/"><span itemprop="name">Using Easykube</span><meta itemprop="position" content="3"></span></div><aside class="sidebar">
+    <div class="sidebar__content">
+      <button
+        class="sidebar__close"
+        data-action="toggle-sidebar"
+        title="Close sidebar"
+      ></button>
+
+      <div class="sidebar__section--search">
+        <input
+          name="q"
+          placeholder="Search..."
+          type="search"
+        />
+        <ul class="sidebar__section--search-results"></ul>
+      </div>
+
+      <nav class="sidebar__nav">
+        <ul class="sidebar__section--pages"><li>
+      <a
+        class="sidebar__link is-active"
+        href="../../gettingstarted/using/"
+      >Using Easykube</a>
+    </li><li>
+      <a
+        class="sidebar__link"
+        href="../../gettingstarted/install/"
+      >Install</a>
+    </li><li>
+      <a
+        class="sidebar__link"
+        href="../../gettingstarted/configure/"
+      >Configuration</a>
+    </li><li>
+      <a
+        class="sidebar__link"
+        href="../../gettingstarted/boot/"
+      >Boot</a>
+    </li><li>
+      <a
+        class="sidebar__link"
+        href="../../gettingstarted/container_runtimes/"
+      >Container Runtimes</a>
+    </li><li>
+      <a
+        class="sidebar__link"
+        href="../../gettingstarted/addons/"
+      >Addons</a>
+    </li><li>
+      <a
+        class="sidebar__link"
+        href="../../gettingstarted/internals/"
+      >Internals</a>
+    </li></ul>
+      </nav>
+    </div><footer class="footer">
+    <div class="footer__social-links"><a href="https://github.com/torloejborg/easykube" target="_blank" rel="noopener noreferrer"><div title="GitHub">
+              <div aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M5.315 2.1c.791-.113 1.9.145 3.333.966l.272.161l.16.1l.397-.083a13.3 13.3 0 0 1 4.59-.08l.456.08l.396.083l.161-.1c1.385-.84 2.487-1.17 3.322-1.148l.164.008l.147.017l.076.014l.05.011l.144.047a1 1 0 0 1 .53.514a5.2 5.2 0 0 1 .397 2.91l-.047.267l-.046.196l.123.163c.574.795.93 1.728 1.03 2.707l.023.295L21 9.5c0 3.855-1.659 5.883-4.644 6.68l-.245.061l-.132.029l.014.161l.008.157l.004.365l-.002.213L16 21a1 1 0 0 1-.883.993L15 22H9a1 1 0 0 1-.993-.883L8 21v-.734c-1.818.26-3.03-.424-4.11-1.878l-.535-.766c-.28-.396-.455-.579-.589-.644l-.048-.019a1 1 0 0 1 .564-1.918c.642.188 1.074.568 1.57 1.239l.538.769c.76 1.079 1.36 1.459 2.609 1.191L8 17.562l-.018-.168a5 5 0 0 1-.021-.824l.017-.185l.019-.12l-.108-.024c-2.976-.71-4.703-2.573-4.875-6.139l-.01-.31L3 9.5a5.6 5.6 0 0 1 .908-3.051l.152-.222l.122-.163l-.045-.196a5.2 5.2 0 0 1 .145-2.642l.1-.282l.106-.253a1 1 0 0 1 .529-.514l.144-.047z"/></svg>
+</div>
+            </div></a></div>
+  </footer></aside>
+
+  <div class="sidebar__backdrop" data-action="toggle-sidebar"></div><main id="main-content"><h1>Using Easykube</h1><p><strong>Prerequisites</strong></p>
+<p>You have <a
+  href="../install/">installed</a>, <a
+  href="../configure/">configured</a>, and <a
+  href="../boot/">booted</a> Easykube.</p>
 <h2 id="basic-usage">Basic Usage</h2>
 <p>To discover available addons, use 🖥 <code>easykube list</code>; this tells you what can be installed and what has previously been installed.</p>
 <p>🖥 <code>easykube add &lt;addon&gt;</code> installs that addon, including its dependencies.</p>
@@ -101,28 +225,38 @@
 <p><a id="_a_near_optimal_workflow"></a></p>
 <h2 id="a-near-optimal-workflow">A near optimal workflow</h2>
 <p>There are some really neat tricks you can pull off. This involves third-party tooling — some open-source, some closed and commercial.</p>
-<p>A personal favorite is <a href="https://github.com/metalbear-co/mirrord">Mirrord</a>, which currently sits at the intersection of the open-source and commercial tiers.</p>
+<p>A personal favorite is <a
+  href="https://github.com/metalbear-co/mirrord" rel="external">Mirrord</a>, which currently sits at the intersection of the open-source and commercial tiers.</p>
 <p>With a tool like this, Easykube establishes a baseline for all team members: install your application(s) locally, then use tooling to avoid container rebuilds and time-consuming CI pipelines.</p>
 <p>The initial runs with a toolchain like this are truly amazing.</p>
+<a
+  class="edit-link"
+  href="https://github.com/torloejborg/easykube/tree/main/documentation/markdown/content/gettingstarted/using.md"
+  rel="noopener noreferrer"
+  target="_blank"
+><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 20h4L18.5 9.5a2.828 2.828 0 1 0-4-4L4 16zm9.5-13.5l4 4"/></svg>
+<span>Improve this page</span>
+</a>
+</main><aside id="toc" class="toc">
+        <div class="toc__header" data-action="toggle-toc">
+          <h3 class="toc__title">On this page</h3>
 
-</article>
-		</main>
-		
-		<aside class="toc">
-			<nav>
-				<span class="toc-title">On this page</span>
-				<nav id="TableOfContents">
+          <button
+            class="toc__toggle"
+            aria-label="Toggle table of contents"
+          ></button>
+        </div>
+
+        <div class="toc__content"><nav id="TableOfContents">
   <ul>
     <li><a href="#basic-usage">Basic Usage</a></li>
     <li><a href="#a-near-optimal-workflow">A near optimal workflow</a></li>
   </ul>
-</nav>
-			</nav>
-		</aside>
-		
-	</div>
-	<footer class="footer">
-		<span>Easykube documentation</span>
-	</footer>
-</body>
+</nav></div>
+      </aside><script
+          defer
+          crossorigin="anonymous"
+          integrity="sha256-dpV1EfMcnDr4hqn/geVnaCYkMIT2A0V7eY3MuW&#43;TQtg="
+          src="../../js/bundle.76957511f31c9c3af886a9ff81e5676826243084f603457b798dccb96f9342d8.js"
+        ></script></body>
 </html>

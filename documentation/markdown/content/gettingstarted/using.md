@@ -1,5 +1,7 @@
 ---
 title: "Using Easykube"
+description: "What you can do with Easykube once it is installed"
+weight: 31
 ---
 
 **Prerequisites**

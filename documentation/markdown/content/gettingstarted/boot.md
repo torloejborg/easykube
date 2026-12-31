@@ -1,5 +1,7 @@
 ---
 title: "Boot"
+description: "Boot a local Kubernetes cluster with easykube boot"
+weight: 34
 ---
 
 <a id="boot"></a>
@@ -95,5 +97,5 @@ export KUBECONFIG=/homedir/.kube/config:/homedir/.kube/easykube
 
 Next steps:
 
-* Discover ➡️ [how to use addons](../../addons/)
+* Discover ➡️ [how to use addons](../addons/)
 * Read about ➡️ [the internals of Easykube](../internals/)

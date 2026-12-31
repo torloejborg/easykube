@@ -26,7 +26,8 @@ var jsDocCmd = &cobra.Command{
 
 		switch format {
 		case "md", "markdown":
-			definitions, err = jsutils.RenderMarkdown(documented, "Easykube API Reference")
+			definitions, err = jsutils.RenderMarkdown(documented, "Easykube API Reference",
+				"The easykube addon API, available to addon scripts and the REPL as the global easykube")
 		case "ts", "typescript":
 			definitions, err = jsutils.RenderTypeScript(documented)
 		default:

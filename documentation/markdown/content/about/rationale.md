@@ -1,5 +1,7 @@
 ---
 title: "Rationale"
+description: "Why Easykube exists, the history behind it, and the problems it solves"
+weight: 21
 ---
 
 <a id="rationale-rationale"></a>

@@ -296,8 +296,10 @@ func RenderTypeScript(functions []DocumentedFunction) (string, error) {
 
 // RenderMarkdown turns the documented functions into an asciidoc-free markdown
 // API reference, one section per namespace. Method names double as anchors so
-// that prose pages can link directly to a function, e.g. /js_reference/easykube/#preload
-func RenderMarkdown(functions []DocumentedFunction, title string) (string, error) {
+// that prose pages can link directly to a function, e.g. /js_reference/easykube/#preload.
+// The output carries hugo frontmatter (title and description) since it is rendered
+// directly into the documentation site.
+func RenderMarkdown(functions []DocumentedFunction, title, description string) (string, error) {
 
 	namespaces, err := groupFunctions(functions)
 	if err != nil {
@@ -305,7 +307,7 @@ func RenderMarkdown(functions []DocumentedFunction, title string) (string, error
 	}
 
 	sb := &strings.Builder{}
-	fmt.Fprintf(sb, "# %s\n", title)
+	fmt.Fprintf(sb, "---\ntitle: %q\ndescription: %q\nweight: 51\n---\n", title, description)
 
 	for _, ns := range namespaces {
 

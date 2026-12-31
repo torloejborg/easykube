@@ -1,5 +1,7 @@
 ---
 title: "Configuration"
+description: "Configure the addon root and the rest of the easykube settings"
+weight: 33
 ---
 
 <a id="configure"></a>

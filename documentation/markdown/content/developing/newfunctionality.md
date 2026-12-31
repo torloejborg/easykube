@@ -1,5 +1,7 @@
 ---
 title: "Adding New Stuff"
+description: "How to add new functionality to Easykube"
+weight: 42
 ---
 
 <a id="internals-js"></a>

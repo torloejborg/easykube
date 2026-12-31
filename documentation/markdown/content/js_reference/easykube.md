@@ -1,4 +1,8 @@
-# Easykube API Reference
+---
+title: "Easykube API Reference"
+description: "The easykube addon API, available to addon scripts and the REPL as the global easykube"
+weight: 51
+---
 
 ## Easykube
 
@@ -8,17 +12,29 @@ the easykube addon API, available to addon scripts and the REPL as the global ea
 
 ### addonDir
 
+Gets the directory of the current addon being evaluated.
+
+```typescript
+addonDir(): string
+```
+
+**Returns** — absolute path to the addon directory
+
+<a id="addonDirForName"></a>
+
+### addonDirForName
+
 Gets the directory of the current addon being evaluated. When an addon name is supplied, the directory of that addon is returned instead, or an empty string if the addon does not exist
 
 ```typescript
-addonDir(addon?: string): string
+addonDirForName(addon: string): string
 ```
 
 **Parameters**
 
 | Name | Type | Description |
 |---|---|---|
-| `addon` (optional) | `string` | name of another addon whose directory should be returned |
+| `addon` | `string` | name of another addon whose directory should be returned |
 
 **Returns** — absolute path to the addon directory
 
@@ -232,14 +248,14 @@ http(url: string, method?: string, headers?: Record<string, string>, body?: stri
 
 **Returns** — the result object with onSuccess(fn) and onFail(fn) callbacks, the response body is passed to the callback
 
-<a id="keyValue"></a>
+<a id="kv"></a>
 
-### keyValue
+### kv
 
 Use in conjunction with the commandline -kv argument(s)
 
 ```typescript
-keyValue(key: string): string
+kv(key: string): string
 ```
 
 **Parameters**

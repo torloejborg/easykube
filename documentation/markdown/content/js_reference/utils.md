@@ -1,5 +1,7 @@
 ---
 title: "Utils API Reference"
+description: "Utility functions available to addon scripts and the REPL"
+weight: 53
 ---
 
 ## Methods / Properties

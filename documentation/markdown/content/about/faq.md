@@ -1,5 +1,7 @@
 ---
 title: "FAQ"
+description: "Frequently asked questions about Easykube"
+weight: 22
 ---
 
 **Why JavaScript?? I thought this thing was written in Go?**

@@ -1,5 +1,7 @@
 ---
 title: "Internals"
+description: "What happens under the hood when Easykube runs"
+weight: 37
 ---
 
 <a id="internals-internals"></a>

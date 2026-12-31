@@ -10,7 +10,7 @@ If you want to know why Easykube exists and what it's all about, read the [ratio
 
 Next, visit the [installation](gettingstarted/install/) page.
 
-Also, you should familiarize yourself with the concepts of [addons](addons/).
+Also, you should familiarize yourself with the concepts of [addons](gettingstarted/addons/).
 
 ## Icons and their meaning
 

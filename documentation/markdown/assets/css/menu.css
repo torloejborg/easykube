@@ -1,0 +1,47 @@
+/*
+ * Dropdown styling for the nested main menu. Plume only ships header styles
+ * for flat menus; the easykube menu nests pages under section entries, so
+ * children get a hover/focus dropdown on desktop and collapse into the
+ * mobile menu panel.
+ */
+
+.header .menu > ul > li {
+  position: relative;
+}
+
+.header .menu > ul > li > ul {
+  background: var(--color-header-background);
+  border: 1px solid var(--color-header-border);
+  border-radius: var(--border-radius-sm);
+  box-shadow: var(--shadow-md);
+  display: none;
+  inset-inline-start: 0;
+  list-style: none;
+  margin: 0;
+  min-width: 14rem;
+  padding: var(--spacing-sm);
+  position: absolute;
+  top: 100%;
+  z-index: 20;
+}
+
+.header .menu > ul > li:hover > ul,
+.header .menu > ul > li:focus-within > ul {
+  display: block;
+}
+
+.header .menu > ul > li > ul a {
+  border-radius: var(--border-radius-sm);
+  white-space: nowrap;
+}
+
+@media (max-width: 48rem) {
+  .header .menu > ul > li > ul {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    display: block;
+    padding-inline-start: var(--spacing-lg);
+    position: static;
+  }
+}
