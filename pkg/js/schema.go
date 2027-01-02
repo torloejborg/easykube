@@ -281,7 +281,12 @@ func RenderTypeScript(functions []DocumentedFunction) (string, error) {
 		}
 	}
 
-	tmpl, err := template.New("schema").Parse(mustReadTemplate())
+	templateSrc, err := mustReadTemplate()
+	if err != nil {
+		return "", err
+	}
+
+	tmpl, err := template.New("schema").Parse(templateSrc)
 	if err != nil {
 		return "", err
 	}
@@ -348,10 +353,10 @@ func RenderMarkdown(functions []DocumentedFunction, title, description string) (
 	return sb.String(), nil
 }
 
-func mustReadTemplate() string {
+func mustReadTemplate() (string, error) {
 	data, err := resources.AppResources.ReadFile("data/schema.template")
 	if err != nil {
-		panic(err)
+		return "", fmt.Errorf("failed to read the schema template: %w", err)
 	}
-	return string(data)
+	return string(data), nil
 }

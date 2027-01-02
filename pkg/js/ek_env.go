@@ -18,6 +18,7 @@ var EkDocEnv = []DocumentedFunction{
 	},
 }
 
+// Env exposes the easykube.env api ...
 // tag::envfunc[]
 func (ctx *Easykube) Env(noop bool) func(goja.FunctionCall) goja.Value {
 	if noop {

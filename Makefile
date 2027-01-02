@@ -25,6 +25,11 @@ mock:
 	# core interfaces
 	mockgen -typed --source pkg/core/interfaces.go --destination mock/m_interfaces.go
 
+.PHONY:lint
+lint:
+	go vet ./...
+	golangci-lint run
+
 gomod2nix:
 	nix run github:nix-community/gomod2nix -- generate
 

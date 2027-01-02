@@ -13,7 +13,7 @@ import (
 // IAddon something that can be added, listed and removed from easykube
 type IAddon interface {
 	// ReadScriptFile Returns the <addon>.ek.js javascript file as string
-	ReadScriptFile(fs afero.Fs) string
+	ReadScriptFile(fs afero.Fs) (string, error)
 
 	// GetName Name of the addon, this will be <name>.ek.js
 	GetName() string
@@ -56,10 +56,10 @@ type IClusterUtils interface {
 	CreateKindCluster(modules map[string]IAddon) (string, error)
 
 	// RenderToYAML Creates the actual kind cluster configuration text
-	RenderToYAML(addonList []IAddon, config *EasykubeConfigData) string
+	RenderToYAML(addonList []IAddon, config *EasykubeConfigData) (string, error)
 
 	// ConfigurationReport Returns a report of how addons contributed to the cluster configuration
-	ConfigurationReport(addonList []IAddon) string
+	ConfigurationReport(addonList []IAddon) (string, error)
 
 	// EnsurePersistenceDirectories EnsurePersistenceDirectory Based on discovered addons, create directories used in kinds
 	// extraMounts config stanza
@@ -82,7 +82,7 @@ type IEasykubeConfig interface {
 	LoadConfig() (*EasykubeConfigData, error)
 	MakeConfig() error
 	EditConfig() error
-	LaunchEditor(config, editor string)
+	LaunchEditor(config, editor string) error
 	PathToConfigFile() string
 	IsZotConfigInSync(configData *EasykubeConfigData) (bool, error)
 	GenerateZotRegistryConfig(*EasykubeConfigData) error
@@ -119,7 +119,6 @@ type IContainerRuntime interface {
 	// Utility operations
 	IsContainerRuntimeAvailable() bool
 	IsClusterRunning() bool // Added
-	CloseContainerRuntime()
 	Commit(containerID string) (string, error)
 }
 
@@ -152,7 +151,7 @@ type IK8SUtils interface {
 	// DeleteKeyFromConfigmap
 	//
 	// Removes a key from a configmap and saves it
-	DeleteKeyFromConfigmap(name, namespace, key string)
+	DeleteKeyFromConfigmap(name, namespace, key string) error
 	// ReadConfigmap
 	//
 	// Fetch a configmap from kubernetes
@@ -160,7 +159,7 @@ type IK8SUtils interface {
 	// UpdateConfigMap
 	//
 	// Updates a key in a configmap
-	UpdateConfigMap(name, namespace, key string, data []byte)
+	UpdateConfigMap(name, namespace, key string, data []byte) error
 	// HasKubeConfig
 	//
 	// true if K8sUtils are ready to go - the clientset and rest client are initialized.
@@ -192,7 +191,7 @@ type IK8SUtils interface {
 	// PatchCoreDNS
 	//
 	// Teaches CoreDNS to understand the localtest.me loopback domain
-	PatchCoreDNS()
+	PatchCoreDNS() error
 
 	// WaitForDeploymentReadyWatch pauses execution until some deployment enters ready state
 	WaitForDeploymentReadyWatch(name, namespace string) error
@@ -213,12 +212,12 @@ type IK8SUtils interface {
 }
 
 type IExternalTools interface {
-	KustomizeBuild(dir string) string
+	KustomizeBuild(dir string) (string, error)
 	ApplyYaml(yamlFile string) error
-	DeleteYaml(yamlFile string)
-	EnsureLocalContext()
+	DeleteYaml(yamlFile string) error
+	EnsureLocalContext() error
 	// SwitchContext Change kube context to name
-	SwitchContext(name string)
+	SwitchContext(name string) error
 	// RunCommand Runs an OS command
 	RunCommand(name string, args ...string) (stdout string, stderr string, err error)
 }
@@ -254,7 +253,7 @@ type IPrinter interface {
 }
 
 type ISkaffold interface {
-	CreateNewAddon(name, dest string)
+	CreateNewAddon(name, dest string) error
 }
 
 type IStatusBuilder interface {
@@ -272,8 +271,8 @@ type IUtils interface {
 	HasBinary(bin string) bool
 	FileOrDirExists(path string) bool
 	CopyResourceToConfigDir(src, dest string) error
-	SaveFile(data string, dest string)
-	SaveFileByte(data []byte, dest string)
+	SaveFile(data string, dest string) error
+	SaveFileByte(data []byte, dest string) error
 	ReadPropertyFile(path string) (map[string]string, error)
 	IntSliceToStrings(input []int) []string
 	ReadFileToBytes(filename string) ([]byte, error)

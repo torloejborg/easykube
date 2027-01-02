@@ -38,18 +38,22 @@ func NewAddCmd() *cobra.Command {
 		},
 		ValidArgsFunction: func(cmd *cobra.Command, args []string, toComplete string) ([]string, cobra.ShellCompDirective) {
 
-			ek, _ := CreateEasykube(core.CommandHelper(cmd),
+			ek, err := CreateEasykube(core.CommandHelper(cmd),
 				WithAddonReader(true),
 				WithKubernetes(true),
 				WithContainerRuntime(true),
 				WithRequiresConfigurationCreated(true),
 			)
+			if err != nil {
+				// completion must never crash the shell - fall back to file
+				// completion with nothing to offer
+				return nil, cobra.ShellCompDirectiveDefault
+			}
 
 			addons := make([]string, 0)
 			a, e := ek.AddonReader.GetAddons()
 			if e != nil {
-				// ignore for now
-				panic(e)
+				return nil, cobra.ShellCompDirectiveDefault
 			}
 			for _, i := range a {
 				addons = append(addons, i.GetShortName())

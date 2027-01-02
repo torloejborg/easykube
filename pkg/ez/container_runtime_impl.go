@@ -12,11 +12,11 @@ import (
 	"io"
 	"log"
 	"net/http"
-	"os"
 	"path/filepath"
 	"strings"
 	"time"
 
+	cerrdefs "github.com/containerd/errdefs"
 	"github.com/docker/docker/api/types/container"
 	"github.com/docker/docker/api/types/filters"
 	image2 "github.com/docker/docker/api/types/image"
@@ -55,18 +55,18 @@ func NewContainerRuntimeImpl(ek *core.Ek, runtime string) (core.IContainerRuntim
 	switch runtime {
 	case "docker":
 		if !ek.Utils.HasBinary("docker") {
-			return nil, errors.Join(ErrBinaryNotFound, errors.New("docker binary not found, is it installed"))
+			return nil, fmt.Errorf("%w: docker binary not found, is it installed", ErrBinaryNotFound)
 		}
 		clientsOpts = append(clientsOpts, client.FromEnv)
 	case "podman":
 		if !ek.Utils.HasBinary("podman") {
-			return nil, errors.Join(ErrBinaryNotFound, errors.New("podman binary not found, is it installed"))
+			return nil, fmt.Errorf("%w: podman binary not found, is it installed", ErrBinaryNotFound)
 		}
 
 		// Get the socket location for podman.
 		sout, stderr, err := ek.ExternalTools.RunCommand("podman", []string{"info", "--format", "{{.Host.RemoteSocket.Path}}"}...)
 		if err != nil {
-			return nil, errors.Join(ErrDockerClientCreation, fmt.Errorf("failed to determine podman runtime: %w (stderr: %s)", err, stderr))
+			return nil, fmt.Errorf("%w: failed to determine podman runtime: %w (stderr: %s)", ErrDockerClientCreation, err, stderr)
 		}
 
 		// Some podman versions report unix://, others not.
@@ -77,12 +77,12 @@ func NewContainerRuntimeImpl(ek *core.Ek, runtime string) (core.IContainerRuntim
 		socket := strings.TrimSpace(sout)
 		clientsOpts = append(clientsOpts, client.WithHost(socket))
 	default:
-		return nil, errors.Join(ErrUnsupportedRuntime, fmt.Errorf("unknown container runtime: %s", runtime))
+		return nil, fmt.Errorf("%w: unknown container runtime: %s", ErrUnsupportedRuntime, runtime)
 	}
 
 	docker, err := client.NewClientWithOpts(clientsOpts...)
 	if err != nil {
-		return nil, errors.Join(ErrDockerClientCreation, fmt.Errorf("failed to create Docker client for %s: %w", runtime, err))
+		return nil, fmt.Errorf("%w: failed to create Docker client for %s: %w", ErrDockerClientCreation, runtime, err)
 	}
 
 	return &ContainerRuntimeImpl{
@@ -113,8 +113,8 @@ func (cri *ContainerRuntimeImpl) IsNetworkConnectedToContainer(containerID, netw
 func (cri *ContainerRuntimeImpl) IsContainerRunning(containerID string) (bool, error) {
 	result, err := cri.Docker.ContainerInspect(cri.ctx, containerID)
 	if err != nil {
-		if client.IsErrNotFound(err) {
-			return false, errors.Join(ErrContainerNotFound, fmt.Errorf("container %s not found: %w", containerID, err))
+		if cerrdefs.IsNotFound(err) {
+			return false, fmt.Errorf("%w: container %s not found: %w", ErrContainerNotFound, containerID, err)
 		}
 		return false, fmt.Errorf("failed to inspect container %s: %w", containerID, err)
 	}
@@ -138,7 +138,7 @@ func (cri *ContainerRuntimeImpl) HasImageInKindRegistry(image string) (bool, err
 	tr := &http.Transport{
 		TLSClientConfig: &tls.Config{InsecureSkipVerify: true},
 	}
-	httpClient := &http.Client{Transport: tr}
+	httpClient := &http.Client{Transport: tr, Timeout: 10 * time.Second}
 
 	resp, err := httpClient.Get(fmt.Sprintf("https://%s/v2/%s/tags/list", constants.LocalRegistry, imageWithoutTag))
 	if err != nil {
@@ -210,18 +210,18 @@ func (cri *ContainerRuntimeImpl) PushImage(src, dest string) error {
 
 	reader, err := cri.Docker.ImagePush(cri.ctx, dest, opts)
 	if err != nil {
-		return errors.Join(ErrImagePushFailed, fmt.Errorf("failed to push image %s to %s: %w", src, dest, err))
+		return fmt.Errorf("%w: failed to push image %s to %s: %w", ErrImagePushFailed, src, dest, err)
 	}
 	defer reader.Close()
 
 	if _, err := io.ReadAll(reader); err != nil {
-		return errors.Join(ErrImagePushFailed, fmt.Errorf("failed to read push output: %w", err))
+		return fmt.Errorf("%w: failed to read push output: %w", ErrImagePushFailed, err)
 	}
 	return nil
 }
 
 func (cri *ContainerRuntimeImpl) PullImage(image string, credentials *core.PrivateRegistryCredentials) error {
-// image-platform is read from config.yaml. When empty (the default)
+	// image-platform is read from config.yaml. When empty (the default)
 	// the platform matching the host/VM architecture is pulled, so kind
 	// nodes run natively (e.g. linux/arm64 on Apple Silicon Macs) instead
 	// of being forced through amd64 emulation.
@@ -276,7 +276,7 @@ func (cri *ContainerRuntimeImpl) PullImage(image string, credentials *core.Priva
 
 	reader, err := cri.Docker.ImagePull(cri.ctx, image, opts)
 	if err != nil {
-		return errors.Join(ErrImagePullFailed, fmt.Errorf("failed to pull image %s: %w", image, err))
+		return fmt.Errorf("%w: failed to pull image %s: %w", ErrImagePullFailed, image, err)
 	}
 	defer func() {
 		if err := reader.Close(); err != nil {
@@ -327,21 +327,21 @@ func (cri *ContainerRuntimeImpl) FindContainer(name string) (*core.ContainerSear
 
 func (cri *ContainerRuntimeImpl) StartContainer(id string) error {
 	if err := cri.Docker.ContainerStart(cri.ctx, id, container.StartOptions{}); err != nil {
-		return errors.Join(ErrContainerOperation, fmt.Errorf("failed to start container %s: %w", id, err))
+		return fmt.Errorf("%w: failed to start container %s: %w", ErrContainerOperation, id, err)
 	}
 	return nil
 }
 
 func (cri *ContainerRuntimeImpl) StopContainer(id string) error {
 	if err := cri.Docker.ContainerStop(cri.ctx, id, container.StopOptions{}); err != nil {
-		return errors.Join(ErrContainerOperation, fmt.Errorf("failed to stop container %s: %w", id, err))
+		return fmt.Errorf("%w: failed to stop container %s: %w", ErrContainerOperation, id, err)
 	}
 	return nil
 }
 
 func (cri *ContainerRuntimeImpl) RemoveContainer(id string) error {
 	if err := cri.Docker.ContainerRemove(cri.ctx, id, container.RemoveOptions{}); err != nil {
-		return errors.Join(ErrContainerOperation, fmt.Errorf("failed to remove container %s: %w", id, err))
+		return fmt.Errorf("%w: failed to remove container %s: %w", ErrContainerOperation, id, err)
 	}
 	return nil
 }
@@ -355,13 +355,13 @@ func (cri *ContainerRuntimeImpl) Exec(containerId string, cmd []string) error {
 
 	x, err := cri.Docker.ContainerExecCreate(cri.ctx, containerId, exec)
 	if err != nil {
-		return errors.Join(ErrContainerOperation, fmt.Errorf("failed to create exec in container %s: %w", containerId, err))
+		return fmt.Errorf("%w: failed to create exec in container %s: %w", ErrContainerOperation, containerId, err)
 	}
 
 	if err := cri.Docker.ContainerExecStart(cri.ctx, x.ID, container.ExecStartOptions{
 		Detach: false,
 	}); err != nil {
-		return errors.Join(ErrContainerOperation, fmt.Errorf("failed to start exec in container %s: %w", containerId, err))
+		return fmt.Errorf("%w: failed to start exec in container %s: %w", ErrContainerOperation, containerId, err)
 	}
 
 	// Wait for exec to complete by polling container inspect.
@@ -389,20 +389,16 @@ func (cri *ContainerRuntimeImpl) ContainerWriteFile(containerId, dst, filename s
 	}
 
 	if err := cri.Docker.CopyToContainer(cri.ctx, containerId, dst, bytes.NewReader(dataTar), opts); err != nil {
-		return errors.Join(ErrContainerOperation, fmt.Errorf("failed to write file %s in container %s: %w", filename, containerId, err))
+		return fmt.Errorf("%w: failed to write file %s in container %s: %w", ErrContainerOperation, filename, containerId, err)
 	}
 	return nil
 }
 
 func (cri *ContainerRuntimeImpl) NetworkConnect(containerId, networkId string) error {
 	if err := cri.Docker.NetworkConnect(cri.ctx, networkId, containerId, nil); err != nil {
-		return errors.Join(ErrContainerOperation, fmt.Errorf("failed to connect container %s to network %s: %w", containerId, networkId, err))
+		return fmt.Errorf("%w: failed to connect container %s to network %s: %w", ErrContainerOperation, containerId, networkId, err)
 	}
 	return nil
-}
-
-func (cri *ContainerRuntimeImpl) CloseContainerRuntime() {
-	// No error handling needed for cleanup.
 }
 
 func (cri *ContainerRuntimeImpl) IsContainerRuntimeAvailable() bool {
@@ -428,12 +424,6 @@ func (cri *ContainerRuntimeImpl) CreateContainerRegistry() error {
 	registryImg := constants.RegistryImage
 	containerName := constants.RegistryContainer
 
-	// Ensure the registry-config file exists.
-	configDir, err := os.UserConfigDir()
-	if err != nil {
-		return fmt.Errorf("failed to get user config dir: %w", err)
-	}
-
 	// note: the zot config/credentials files are generated by
 	// GenerateZotRegistryConfig/GenerateZotRegistryCredentials, which run
 	// before this task during boot.
@@ -456,7 +446,7 @@ func (cri *ContainerRuntimeImpl) CreateContainerRegistry() error {
 			Image:        registryImg,
 		}
 
-		configDir, err = cri.ek.OsDetails.GetEasykubeConfigDir()
+		configDir, err := cri.ek.OsDetails.GetEasykubeConfigDir()
 		if err != nil {
 			return fmt.Errorf("failed to get easykube config dir: %w", err)
 		}

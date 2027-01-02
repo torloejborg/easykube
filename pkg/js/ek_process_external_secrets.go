@@ -16,7 +16,7 @@ func (ctx *Easykube) extractExternalSecrets(filePath string) ([]core.ExternalSec
 	// Read the YAML file
 	yamlFile, err := os.ReadFile(filePath)
 	if err != nil {
-		return nil, fmt.Errorf("error reading YAML file: %v", err)
+		return nil, fmt.Errorf("error reading YAML file: %w", err)
 	}
 	// Create a bytes.Reader from the byte slice
 	yamlReader := bytes.NewReader(yamlFile)

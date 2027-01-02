@@ -59,7 +59,11 @@ func purgeData(ek *core.Ek) core.Task {
 			return err
 		}
 
-		s, _ := ek.Fs.Stat(configDir)
+		s, err := ek.Fs.Stat(configDir)
+		if err != nil {
+			// nothing to purge, the config dir does not exist
+			return nil
+		}
 		if s.IsDir() {
 			return ek.Fs.RemoveAll(configDir)
 		}

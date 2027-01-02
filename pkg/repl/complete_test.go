@@ -56,9 +56,9 @@ func TestCompleterMultipleCandidates(t *testing.T) {
 
 func TestSplitToken(t *testing.T) {
 	cases := []struct {
-		buf      string
-		head     string
-		word     string
+		buf  string
+		head string
+		word string
 	}{
 		{"easykube.kus", "easykube.", "kus"},
 		{":loa", "", ":loa"},

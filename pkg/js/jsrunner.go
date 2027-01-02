@@ -3,6 +3,7 @@ package jsutils
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io/fs"
 	"path/filepath"
 	"strings"
@@ -14,11 +15,9 @@ import (
 )
 
 type JsUtils struct {
-	ek                 *core.Ek
-	vm                 *goja.Runtime
-	CobraCommandHelper core.ICobraCommandHelper
-	AddonRoot          string
-	isNoop             bool
+	ek        *core.Ek
+	vm        *goja.Runtime
+	AddonRoot string
 }
 
 type AddonContext struct {
@@ -74,8 +73,15 @@ func (jsu *JsUtils) Runtime() *goja.Runtime {
 }
 
 func (jsu *JsUtils) ExecAddonScript(a core.IAddon) error {
-	script := a.ReadScriptFile(jsu.ek.Fs)
-	includes := jsu.GetPseudoJsIncludes()
+	script, err := a.ReadScriptFile(jsu.ek.Fs)
+	if err != nil {
+		return err
+	}
+
+	includes, err := jsu.GetPseudoJsIncludes()
+	if err != nil {
+		return err
+	}
 
 	jsu.ek.Printer.FmtGreen("🔧 Processing %s", a.GetName())
 
@@ -84,7 +90,7 @@ func (jsu *JsUtils) ExecAddonScript(a core.IAddon) error {
 	source, offset := JoinSource(includes, script)
 
 	// Wrap the JavaScript execution in a deferred function
-	err := func() (err error) {
+	err = func() (err error) {
 		defer func() {
 			if r := recover(); r != nil {
 				// the native addon functions panic rather than throw, so the
@@ -108,39 +114,40 @@ func (jsu *JsUtils) ExecAddonScript(a core.IAddon) error {
 // GetPseudoJsIncludes Concatenates all the library javascript functions found in the _jslib directory into
 // one string and returns it for loading in the JS vm. Files are joined with a newline so a missing
 // trailing newline in one file cannot swallow the first line of the next.
-func (jsu *JsUtils) GetPseudoJsIncludes() string {
+func (jsu *JsUtils) GetPseudoJsIncludes() (string, error) {
 	jsScriptDir := filepath.Join(jsu.AddonRoot, constants.JsLib)
 	data := make([]string, 0)
 	exists, _ := afero.DirExists(jsu.ek.Fs, jsScriptDir)
 
-	if exists {
-		walkFunc := func(path string, info fs.FileInfo, err error) error {
-			if !info.IsDir() && strings.HasSuffix(info.Name(), ".js") {
-				dat, err := afero.ReadFile(jsu.ek.Fs, filepath.Join(jsScriptDir, info.Name()))
-				if err != nil {
-					panic(err)
-				}
-				data = append(data, string(dat))
-				clear(dat)
-			}
-			return nil
-		}
-
-		err := afero.Walk(jsu.ek.Fs, jsScriptDir, walkFunc)
-
-		if err != nil {
-			panic(err)
-		}
-
-		return strings.Join(data, "\n")
-	} else {
-		return ""
+	if !exists {
+		return "", nil
 	}
+
+	walkFunc := func(path string, info fs.FileInfo, err error) error {
+		if !info.IsDir() && strings.HasSuffix(info.Name(), ".js") {
+			dat, err := afero.ReadFile(jsu.ek.Fs, filepath.Join(jsScriptDir, info.Name()))
+			if err != nil {
+				return fmt.Errorf("failed to read jslib file %s: %w", info.Name(), err)
+			}
+			data = append(data, string(dat))
+			clear(dat)
+		}
+		return nil
+	}
+
+	if err := afero.Walk(jsu.ek.Fs, jsScriptDir, walkFunc); err != nil {
+		return "", fmt.Errorf("failed to walk the jslib directory %s: %w", jsScriptDir, err)
+	}
+
+	return strings.Join(data, "\n"), nil
 }
 
 func (jsu *JsUtils) ExtractConfigurationObject(a core.IAddon) (*core.AddonConfig, error) {
 
-	script := a.ReadScriptFile(jsu.ek.Fs)
+	script, err := a.ReadScriptFile(jsu.ek.Fs)
+	if err != nil {
+		return nil, err
+	}
 	var cfg = &core.AddonConfig{}
 
 	// for safety, the exposed go functions are swapped out with nop versions. Running the

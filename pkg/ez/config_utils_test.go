@@ -27,8 +27,8 @@ func initConfigTests(t *testing.T) *core.Ek {
 	ek.Config = ez.NewEasykubeConfig(ek)
 	_ = ek.Config.MakeConfig()
 
-	ek.AddonReader = ez.NewAddonReader(ek)
-	ek.ClusterUtils = ez.NewClusterUtils(ek)
+	ek.AddonReader, _ = ez.NewAddonReader(ek)
+	ek.ClusterUtils, _ = ez.NewClusterUtils(ek)
 	ek.Utils = ez.NewUtils(ek)
 
 	return ek
@@ -155,8 +155,12 @@ func TestZotConfigGeneration(t *testing.T) {
 		},
 	}
 
-	ek.Config.GenerateZotRegistryConfig(cfg)
-	ek.Config.GenerateZotRegistryCredentials(cfg)
+	if err := ek.Config.GenerateZotRegistryConfig(cfg); err != nil {
+		t.Fatal(err)
+	}
+	if err := ek.Config.GenerateZotRegistryCredentials(cfg); err != nil {
+		t.Fatal(err)
+	}
 
 	fmt.Println("done")
 }

@@ -23,8 +23,8 @@ func initClusterUtilsTest(t *testing.T) *core.Ek {
 	ek.Config = ez.NewEasykubeConfig(ek)
 	_ = ek.Config.MakeConfig()
 
-	ek.AddonReader = ez.NewAddonReader(ek)
-	ek.ClusterUtils = ez.NewClusterUtils(ek)
+	ek.AddonReader, _ = ez.NewAddonReader(ek)
+	ek.ClusterUtils, _ = ez.NewClusterUtils(ek)
 
 	return ek
 }
@@ -74,7 +74,7 @@ func TestRenderKindConfigurationFromSetOfAddons(t *testing.T) {
 	}
 
 	cfg, _ := ek.Config.LoadConfig()
-	result := ek.ClusterUtils.RenderToYAML(addonList, cfg)
+	result, _ := ek.ClusterUtils.RenderToYAML(addonList, cfg)
 
 	fmt.Println(result)
 }

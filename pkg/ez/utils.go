@@ -2,8 +2,8 @@ package ez
 
 import (
 	"bufio"
+	"fmt"
 	"io"
-	"log"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -24,10 +24,7 @@ func NewUtils(ek *core.Ek) core.IUtils {
 
 func (u UtilsImpl) HasBinary(binary string) bool {
 	_, err := exec.LookPath(binary)
-	if err != nil {
-		return false
-	}
-	return true
+	return err == nil
 }
 
 func (u UtilsImpl) FileOrDirExists(path string) bool {
@@ -38,20 +35,24 @@ func (u UtilsImpl) FileOrDirExists(path string) bool {
 	return err == nil || os.IsExist(err)
 }
 
-// Copies an embedded resource from src into the user configuration directory
-// dest is a relative path to ~/.config/easykube
+// CopyResourceToConfigDir copies an embedded resource from src into the user
+// configuration directory. dest is a relative path to ~/.config/easykube.
 func (u UtilsImpl) CopyResourceToConfigDir(src, dest string) error {
 
 	configDir, err := u.ek.OsDetails.GetEasykubeConfigDir()
-	if nil != err {
+	if err != nil {
 		return err
 	}
 
-	u.ek.Fs.MkdirAll(configDir, 0755)
+	if err := u.ek.Fs.MkdirAll(configDir, 0755); err != nil {
+		return err
+	}
 
 	destinationPath := filepath.Join(configDir, dest)
 	base := filepath.Dir(destinationPath)
-	u.ek.Fs.MkdirAll(base, 0755)
+	if err := u.ek.Fs.MkdirAll(base, 0755); err != nil {
+		return err
+	}
 
 	stat, _ := u.ek.Fs.Stat(destinationPath)
 
@@ -68,18 +69,18 @@ func (u UtilsImpl) CopyResourceToConfigDir(src, dest string) error {
 	if stat == nil {
 
 		sourceData, err := resources.AppResources.ReadFile("data/" + src)
-		if nil != err {
+		if err != nil {
 			return err
 		}
 
 		f, err := u.ek.Fs.Create(destinationPath)
-		if nil != err {
+		if err != nil {
 			return err
 		}
 		defer f.Close()
 
 		_, err = f.WriteString(string(sourceData))
-		if nil != err {
+		if err != nil {
 			return err
 		}
 	}
@@ -87,38 +88,40 @@ func (u UtilsImpl) CopyResourceToConfigDir(src, dest string) error {
 	return nil
 }
 
-func (u UtilsImpl) SaveFile(data string, dest string) {
+func (u UtilsImpl) SaveFile(data string, dest string) error {
 
 	file, err := u.ek.Fs.Create(dest)
 	if err != nil {
-		log.Fatal(err)
+		return fmt.Errorf("failed to create %s: %w", dest, err)
 	}
 
-	_, err = file.WriteString(data)
-	if err != nil {
-		log.Fatal(err)
+	if _, err := file.WriteString(data); err != nil {
+		return fmt.Errorf("failed to write %s: %w", dest, err)
 	}
-	e := file.Close()
-	if e != nil {
-		panic(e)
+
+	if err := file.Close(); err != nil {
+		return fmt.Errorf("failed to close %s: %w", dest, err)
 	}
+
+	return nil
 }
 
-func (u UtilsImpl) SaveFileByte(data []byte, dest string) {
+func (u UtilsImpl) SaveFileByte(data []byte, dest string) error {
 
 	file, err := u.ek.Fs.Create(dest)
 	if err != nil {
-		log.Fatal(err)
+		return fmt.Errorf("failed to create %s: %w", dest, err)
 	}
 
-	_, err = file.Write(data)
-	if err != nil {
-		log.Fatal(err)
+	if _, err := file.Write(data); err != nil {
+		return fmt.Errorf("failed to write %s: %w", dest, err)
 	}
-	e := file.Close()
-	if e != nil {
-		panic(e)
+
+	if err := file.Close(); err != nil {
+		return fmt.Errorf("failed to close %s: %w", dest, err)
 	}
+
+	return nil
 }
 
 func (u UtilsImpl) ReadPropertyFile(path string) (map[string]string, error) {

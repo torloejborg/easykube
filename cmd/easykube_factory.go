@@ -88,11 +88,19 @@ func CreateEasykube(cmd *core.CobraCommandHelperImpl, opts ...EkOpt) (ek *core.E
 	}
 
 	if ekOpts.initializeKubernetesClient {
-		ek.Kubernetes = ez.NewK8SUtils(ek)
+		k8s, err := ez.NewK8SUtils(ek)
+		if err != nil {
+			return nil, err
+		}
+		ek.Kubernetes = k8s
 	}
 
 	if ekOpts.initializeAddonReader {
-		ek.AddonReader = ez.NewAddonReader(ek)
+		addonReader, err := ez.NewAddonReader(ek)
+		if err != nil {
+			return nil, err
+		}
+		ek.AddonReader = addonReader
 	}
 
 	if ekOpts.initializeContainerRuntime {
@@ -104,7 +112,11 @@ func CreateEasykube(cmd *core.CobraCommandHelperImpl, opts ...EkOpt) (ek *core.E
 	}
 
 	if ekOpts.initializeClusterUtils {
-		ek.ClusterUtils = ez.NewClusterUtils(ek)
+		clusterUtils, err := ez.NewClusterUtils(ek)
+		if err != nil {
+			return nil, err
+		}
+		ek.ClusterUtils = clusterUtils
 	}
 
 	return ek, nil

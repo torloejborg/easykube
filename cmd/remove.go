@@ -29,17 +29,22 @@ var removeCmd = &cobra.Command{
 	},
 	ValidArgsFunction: func(cmd *cobra.Command, args []string, toComplete string) ([]string, cobra.ShellCompDirective) {
 
-		ek, _ := CreateEasykube(core.CommandHelper(cmd),
+		ek, err := CreateEasykube(core.CommandHelper(cmd),
 			WithKubernetes(true),
 			WithContainerRuntime(true),
 			WithAddonReader(true),
 			WithClusterUtils(true),
 			WithRequiresConfigurationCreated(true),
 		)
+		if err != nil {
+			// completion must never crash the shell - fall back to file
+			// completion with nothing to offer
+			return nil, cobra.ShellCompDirectiveDefault
+		}
 
 		clusterAddons, e := ek.Kubernetes.GetInstalledAddons()
 		if e != nil {
-			panic(e)
+			return nil, cobra.ShellCompDirectiveDefault
 		}
 
 		return clusterAddons, cobra.ShellCompDirectiveNoFileComp

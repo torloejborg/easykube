@@ -21,17 +21,17 @@ type AddonReader struct {
 	Configuration *core.EasykubeConfigData
 }
 
-func NewAddonReader(ek *core.Ek) core.IAddonReader {
+func NewAddonReader(ek *core.Ek) (core.IAddonReader, error) {
 
 	cfg, err := ek.Config.LoadConfig()
 	if err != nil {
-		panic(err)
+		return nil, err
 	}
 
 	return &AddonReader{
 		ek:            ek,
 		Configuration: cfg,
-	}
+	}, nil
 }
 
 func (adr *AddonReader) CheckAddonCompatibility() (string, error) {
@@ -69,7 +69,7 @@ func (adr *AddonReader) GetAddons() (map[string]core.IAddon, error) {
 	addonExpre := regexp.MustCompile(`^.+\.(ek.js)$`)
 
 	if adr.Configuration == nil {
-		panic("expected ekconfig pointer!")
+		return nil, errors.New("addon reader has no configuration, was it built with NewAddonReader?")
 	}
 
 	// Resolve the root directory in case it's a symlink.
@@ -159,45 +159,16 @@ func (adr *AddonReader) GetAddons() (map[string]core.IAddon, error) {
 	return addons, nil
 }
 
-func (adr *AddonReader) resolveExecutionOrder(
-	g *core.Graph[core.IAddon],
-	toInstall core.IAddon,
-	allAddons map[string]core.IAddon,
-	out *[]core.IAddon, outgraph *core.Graph[core.IAddon]) {
-
-	d := toInstall.GetConfig().DependsOn
-	for x := range d {
-
-		next := allAddons[d[x]]
-		err := g.AddEdge(toInstall, next)
-
-		if err != nil {
-			adr.ek.Printer.FmtRed(err.Error())
-			os.Exit(-1)
-		}
-
-		*out = append(*out, next)
-
-		adr.resolveExecutionOrder(g, next, allAddons, out, outgraph)
-		err = outgraph.AddEdge(toInstall, next)
-
-		if err != nil {
-			adr.ek.Printer.FmtRed(err.Error())
-			os.Exit(-1)
-		}
-	}
-}
-
 func (adr *AddonReader) ExtractConfiguration(unconfigured core.IAddon) (*core.AddonConfig, error) {
 
 	cfg, err := jsutils.NewJsUtils(adr.ek, unconfigured, true).ExtractConfigurationObject(unconfigured)
 
 	if err != nil {
-		return nil, fmt.Errorf("failed to parse configuration")
+		return nil, fmt.Errorf("failed to extract the configuration of addon %s: %w", unconfigured.GetName(), err)
 	} else {
 
 		// Set persistence location for all ExtraMounts
-		for idx, _ := range cfg.ExtraMounts {
+		for idx := range cfg.ExtraMounts {
 			cfg.ExtraMounts[idx].PersistenceDir = adr.Configuration.PersistenceDir + "/"
 
 			// An absolute path in HostPath will be respected, and not be relative

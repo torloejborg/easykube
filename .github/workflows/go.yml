@@ -24,5 +24,15 @@ jobs:
     - name: Build
       run: go build -v ./...
 
+    - name: Vet
+      run: go vet ./...
+
     - name: Test
-      run: go test -v ./...
+      # -count=1: the test cache can report a stale ok when a dependency or
+      # environment changed; always run the suite fresh
+      run: go test -v -count=1 ./...
+
+    - name: Lint
+      uses: golangci/golangci-lint-action@v9
+      with:
+        version: v2.6

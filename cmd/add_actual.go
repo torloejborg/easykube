@@ -21,12 +21,21 @@ type AddOptions struct {
 
 func addActual(opts AddOptions, ek *core.Ek) error {
 
+	if len(opts.Args) == 0 {
+		return errors.New("no addon specified, usage: easykube add [addon...]")
+	}
+
 	if !opts.DryRun && !ek.ContainerRuntime.IsClusterRunning() {
 		return errors.New("please create or start the cluster before installing addons")
 	}
 	allAddons, err := ek.AddonReader.GetAddons()
+	if err != nil {
+		return fmt.Errorf("could not read addons: %w", err)
+	}
 
-	ek.ExternalTools.EnsureLocalContext()
+	if err := ek.ExternalTools.EnsureLocalContext(); err != nil {
+		return err
+	}
 
 	wanted, missing := pickAddons(opts.Args, allAddons)
 	if len(missing) > 0 {
@@ -34,8 +43,14 @@ func addActual(opts AddOptions, ek *core.Ek) error {
 	}
 
 	if opts.TargetCluster != "" {
-		ek.ExternalTools.SwitchContext(opts.TargetCluster)
-		defer ek.ExternalTools.SwitchContext(constants.ClusterContext)
+		if err := ek.ExternalTools.SwitchContext(opts.TargetCluster); err != nil {
+			return err
+		}
+		defer func() {
+			if err := ek.ExternalTools.SwitchContext(constants.ClusterContext); err != nil {
+				ek.Printer.Warn("could not switch back to context %s: %s", constants.ClusterContext, err)
+			}
+		}()
 	}
 
 	if opts.NoDepends {
@@ -48,6 +63,9 @@ func addActual(opts AddOptions, ek *core.Ek) error {
 	}
 
 	installed, err := ek.Kubernetes.GetInstalledAddons()
+	if err != nil {
+		return fmt.Errorf("cannot get installed addons: %w", err)
+	}
 
 	for _, addon := range toInstall {
 		if slices.Contains(installed, addon.GetShortName()) && !opts.ForceInstall {

@@ -58,7 +58,9 @@ func TestCreateAddon(t *testing.T) {
 
 	for _, tt := range addonsToCreate {
 		t.Run(tt.addonName, func(t *testing.T) {
-			cut.CreateNewAddon(tt.addonName, tt.location)
+			if err := cut.CreateNewAddon(tt.addonName, tt.location); err != nil {
+				t.Fatal(err)
+			}
 		})
 
 		for _, yy := range expectedAddonFiles {

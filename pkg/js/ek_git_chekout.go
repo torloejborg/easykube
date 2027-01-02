@@ -19,43 +19,43 @@ var GitCheckoutDoc = []DocumentedFunction{
 		}},
 }
 
-func (e *Easykube) GitCheckout(noop bool) func(goja.FunctionCall) goja.Value {
+func (ctx *Easykube) GitCheckout(noop bool) func(goja.FunctionCall) goja.Value {
 	if noop {
 		return NoopFunc()
 	}
-	return e.gitCheckout()
+	return ctx.gitCheckout()
 }
 
-func (e *Easykube) gitCheckout() func(goja.FunctionCall) goja.Value {
+func (ctx *Easykube) gitCheckout() func(goja.FunctionCall) goja.Value {
 
 	return func(call goja.FunctionCall) goja.Value {
-		e.checkArgs(call, GitCheckout)
+		ctx.checkArgs(call, GitCheckout)
 
 		currentDir, _ := os.Getwd()
 		defer func() {
-			if !e.ek.CommandContext.IsDryRun() {
+			if !ctx.ek.CommandContext.IsDryRun() {
 				err := os.Chdir(currentDir)
 				if err != nil {
 					panic(err)
 				}
 			}
-			if e.ek.CommandContext.IsVerbose() {
-				e.ek.Printer.FmtVerbose("cd %s", currentDir)
+			if ctx.ek.CommandContext.IsVerbose() {
+				ctx.ek.Printer.FmtVerbose("cd %s", currentDir)
 			}
 		}()
 
 		repo := call.Argument(0).String()
 		branch := call.Argument(1).String()
-		addonDir := filepath.Dir(e.AddonCtx.addon.GetAddonFile())
+		addonDir := filepath.Dir(ctx.AddonCtx.addon.GetAddonFile())
 		destination := filepath.Join(addonDir, call.Argument(2).String())
 
-		if e.ek.Utils.FileOrDirExists(destination) {
-			e.ek.Printer.FmtYellow("%s already exists, skipping checkout", destination)
+		if ctx.ek.Utils.FileOrDirExists(destination) {
+			ctx.ek.Printer.FmtYellow("%s already exists, skipping checkout", destination)
 			return call.This
 		}
 
-		if !e.ek.CommandContext.IsDryRun() {
-			err := e.ek.Fs.MkdirAll(destination, 0777)
+		if !ctx.ek.CommandContext.IsDryRun() {
+			err := ctx.ek.Fs.MkdirAll(destination, 0777)
 			if err != nil {
 				panic(err)
 			}
@@ -64,30 +64,29 @@ func (e *Easykube) gitCheckout() func(goja.FunctionCall) goja.Value {
 				panic(err)
 			}
 		} else {
-			e.ek.Printer.FmtDryRun("mkdir -p %s", destination)
-			e.ek.Printer.FmtDryRun("cd %s", destination)
+			ctx.ek.Printer.FmtDryRun("mkdir -p %s", destination)
+			ctx.ek.Printer.FmtDryRun("cd %s", destination)
 		}
 
-		if e.ek.CommandContext.IsVerbose() {
-			e.ek.Printer.FmtVerbose("cd %s", destination)
+		if ctx.ek.CommandContext.IsVerbose() {
+			ctx.ek.Printer.FmtVerbose("cd %s", destination)
 		}
 
 		gitCmd := func(args []string) {
 
 			cmdStr := fmt.Sprintf("%s %s", constants.GitBinary, strings.Join(args, " "))
 
-			if e.ek.CommandContext.IsVerbose() {
-				e.ek.Printer.FmtVerbose(cmdStr)
+			if ctx.ek.CommandContext.IsVerbose() {
+				ctx.ek.Printer.FmtVerbose(cmdStr)
 			}
-			if e.ek.CommandContext.IsDryRun() {
-				e.ek.Printer.FmtDryRun(cmdStr)
+			if ctx.ek.CommandContext.IsDryRun() {
+				ctx.ek.Printer.FmtDryRun(cmdStr)
 			} else {
 
-				_, stderr, err := e.ek.ExternalTools.RunCommand(constants.GitBinary, args...)
+				_, stderr, err := ctx.ek.ExternalTools.RunCommand(constants.GitBinary, args...)
 
 				if err != nil {
-					e.ek.Printer.FmtRed(stderr, err.Error())
-					os.Exit(1)
+					panic(fmt.Sprintf("git %s failed: %s", strings.Join(args, " "), strings.TrimSpace(stderr)))
 				}
 			}
 		}

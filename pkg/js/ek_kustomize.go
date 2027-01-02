@@ -28,17 +28,24 @@ func (ctx *Easykube) Kustomize(noop bool) func(goja.FunctionCall) goja.Value {
 
 func (ctx *Easykube) kustomize() func(goja.FunctionCall) goja.Value {
 	return func(call goja.FunctionCall) goja.Value {
-		yamlFile := ctx.ek.ExternalTools.KustomizeBuild(filepath.Dir(ctx.AddonCtx.addon.GetAddonFile()))
+		yamlFile, err := ctx.ek.ExternalTools.KustomizeBuild(filepath.Dir(ctx.AddonCtx.addon.GetAddonFile()))
+		if err != nil {
+			panic(err)
+		}
 
-		ctx.ek.ExternalTools.ApplyYaml(yamlFile)
+		if err := ctx.ek.ExternalTools.ApplyYaml(yamlFile); err != nil {
+			panic(err)
+		}
 
 		if ctx.ek.CommandContext.IsDryRun() {
 			return call.This
 		} else {
-			ctx.ek.Kubernetes.UpdateConfigMap(constants.AddonCm,
+			if err := ctx.ek.Kubernetes.UpdateConfigMap(constants.AddonCm,
 				constants.DefaultNs,
 				ctx.AddonCtx.addon.GetShortName(),
-				[]byte(time.Now().String()))
+				[]byte(time.Now().String())); err != nil {
+				panic(err)
+			}
 
 			ctx.ek.Printer.FmtGreen("kustomize applied for %s", ctx.AddonCtx.addon.GetShortName())
 		}

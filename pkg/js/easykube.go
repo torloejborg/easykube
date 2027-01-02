@@ -14,6 +14,15 @@ type Easykube struct {
 	ek       *core.Ek
 }
 
+// ConfigureEasykubeScript binds the addon api globals (easykube, utils, git)
+// onto the addon's goja runtime.
+//
+// Panic contract: the native functions bound here signal failures by panicking
+// (with a string or an error) rather than throwing javascript exceptions.
+// ExecAddonScript and the REPL session recover those panics and render them
+// as SourceErrors, which is why a panic here is the established idiom at the
+// goja boundary - it must not os.Exit, or a single bad addon call would tear
+// down the whole process before the recover can run.
 func ConfigureEasykubeScript(ek *core.Ek, addon *AddonContext) {
 	check := func(e error) {
 		if e != nil {
@@ -65,7 +74,7 @@ func ConfigureEasykubeScript(ek *core.Ek, addon *AddonContext) {
 	// end::export[]
 }
 
-func (e *Easykube) checkArgs(f goja.FunctionCall, jsName string) {
+func (ctx *Easykube) checkArgs(f goja.FunctionCall, jsName string) {
 	argLen := len(f.Arguments)
 	var undef = 0
 	for v := range f.Arguments {
@@ -78,15 +87,15 @@ func (e *Easykube) checkArgs(f goja.FunctionCall, jsName string) {
 		// panic rather than os.Exit so a missing argument is recoverable by the
 		// addon executor (and the REPL) instead of tearing down the process
 		panic(fmt.Sprintf("call to %s in addon %s expected %d arguments, %d is missing",
-			jsName, e.AddonCtx.addon.GetName(), argLen, undef))
+			jsName, ctx.AddonCtx.addon.GetName(), argLen, undef))
 	}
 }
 
-func (e *Easykube) extractStringSliceFromArgument(arg goja.Value) []string {
+func (ctx *Easykube) extractStringSliceFromArgument(arg goja.Value) []string {
 
 	// Ensure it's an array
 	if arg.ExportType().Kind() != reflect.Slice {
-		panic(e.AddonCtx.vm.ToValue("Expected an array"))
+		panic(ctx.AddonCtx.vm.ToValue("Expected an array"))
 	}
 
 	// Convert to []interface{} first
@@ -97,7 +106,7 @@ func (e *Easykube) extractStringSliceFromArgument(arg goja.Value) []string {
 		if s, ok := v.(string); ok {
 			strings[i] = s
 		} else {
-			panic(e.AddonCtx.vm.ToValue(fmt.Sprintf("Element at index %d is not a string", i)))
+			panic(ctx.AddonCtx.vm.ToValue(fmt.Sprintf("Element at index %d is not a string", i)))
 		}
 	}
 

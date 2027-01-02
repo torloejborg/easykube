@@ -16,6 +16,7 @@ import (
 	jsutils "github.com/torloejborg/easykube/pkg/js"
 	"github.com/torloejborg/easykube/pkg/textutils"
 	"github.com/torloejborg/easykube/pkg/vars"
+	"golang.org/x/term"
 )
 
 const (
@@ -120,7 +121,11 @@ func (s *Session) setup() error {
 	s.jsu = jsutils.NewJsUtils(s.ek, synthetic, false)
 	s.vm = s.jsu.Runtime()
 
-	if includes := s.jsu.GetPseudoJsIncludes(); includes != "" {
+	includes, err := s.jsu.GetPseudoJsIncludes()
+	if err != nil {
+		return err
+	}
+	if includes != "" {
 		if _, err := s.vm.RunString(includes); err != nil {
 			return fmt.Errorf("failed to load the addon script library: %w", err)
 		}
@@ -200,15 +205,27 @@ func (s *Session) printEval(src string) {
 	}
 }
 
+// tint applies a gookit color only when the session output can be trusted to
+// render ansi escapes. gookit's own detection is process-global (it inspects
+// the environment and os.Stdout), which leaks escapes into buffers and pipes -
+// the session decides per writer instead: an *os.File is colorized when it is
+// a terminal, anything else (test buffers, redirected output) is not.
+func (s *Session) tint(styles color.Style, txt string) string {
+	if f, ok := s.out.(*os.File); ok && term.IsTerminal(int(f.Fd())) {
+		return styles.Sprint(txt)
+	}
+	return txt
+}
+
 // printError marks a session failure with a red ✗ glyph: the header - the
 // message and the frame line, everything before the first blank line - is
 // tinted red while a source excerpt below stays plain
 func (s *Session) printError(rendered string) {
-	glyph := color.FgRed.Sprint(textutils.GlyphFailed)
+	glyph := s.tint(color.Style{color.FgRed}, textutils.GlyphFailed)
 
 	header, excerpt, hasExcerpt := strings.Cut(rendered, "\n\n")
 	if hasExcerpt {
-		fmt.Fprintf(s.out, "%s %s\n\n%s\n", glyph, color.FgRed.Sprint(header), excerpt)
+		fmt.Fprintf(s.out, "%s %s\n\n%s\n", glyph, s.tint(color.Style{color.FgRed}, header), excerpt)
 	} else {
 		fmt.Fprintf(s.out, "%s %s\n", glyph, rendered)
 	}
@@ -242,6 +259,7 @@ func (s *Session) Run() error {
 		switch {
 		case errors.Is(err, io.EOF):
 			return nil
+		//nolint:errorlint // older readline releases report a bare "Interrupt" error
 		case errors.Is(err, readline.ErrInterrupt), err != nil && err.Error() == "Interrupt":
 			// ctrl-c at the prompt drops the pending buffer
 			s.buffer = nil
@@ -285,25 +303,25 @@ func (s *Session) banner() {
 	// labels are padded before coloring so the escape sequences never count
 	// toward the alignment
 	dimLabel := func(label string) string {
-		return color.FgDarkGray.Sprint(fmt.Sprintf("%-12s", label))
+		return s.tint(color.Style{color.FgDarkGray}, fmt.Sprintf("%-12s", label))
 	}
 
-	fmt.Fprintf(s.out, "%s\n", color.New(color.Bold).Sprint("easykube repl v"+vars.Version))
+	fmt.Fprintf(s.out, "%s\n", s.tint(color.Style{color.Bold}, "easykube repl v"+vars.Version))
 	fmt.Fprintf(s.out, "%s %s\n", dimLabel("addon root"), addonRoot)
 	fmt.Fprintf(s.out, "%s %s\n", dimLabel("cluster"),
 		fmt.Sprintf("%s (context %s)", constants.ClusterName, constants.ClusterContext))
-	fmt.Fprintf(s.out, "\n%s\n\n", color.FgDarkGray.Sprint(
+	fmt.Fprintf(s.out, "\n%s\n\n", s.tint(color.Style{color.FgDarkGray},
 		":help commands · _repl.help() in js · tab completes · ctrl-r history · ctrl-d exits"))
 }
 
 // stylePrompt colors the primary prompt and dims the continuation prompt;
-// gookit strips the escapes when the output is not a terminal, and readline
-// measures the prompt by display width, so the styling is cursor-safe
+// tint is a no-op for non-terminal output, and readline measures the prompt
+// by display width, so the styling is cursor-safe
 func (s *Session) stylePrompt(prompt string) string {
 	if prompt == continuationPrompt {
-		return color.FgDarkGray.Sprint(prompt)
+		return s.tint(color.Style{color.FgDarkGray}, prompt)
 	}
-	return color.New(color.Bold, color.FgBlue).Sprint(prompt)
+	return s.tint(color.Style{color.Bold, color.FgBlue}, prompt)
 }
 
 // parseCommand splits ":load greet" into ("load", ["greet"])

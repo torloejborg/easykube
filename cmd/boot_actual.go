@@ -209,8 +209,12 @@ func createRegistryTask(ek *core.Ek) core.Task {
 
 func patchCoreDNSTask(ek *core.Ek) core.Task {
 	return core.NewTaskWithSkip("patch coreDNS", func() error {
-		ek.Kubernetes.PatchCoreDNS()
-		_ = ek.Kubernetes.RestartDeployment("coredns", "kube-system")
+		if err := ek.Kubernetes.PatchCoreDNS(); err != nil {
+			return err
+		}
+		if err := ek.Kubernetes.RestartDeployment("coredns", "kube-system"); err != nil {
+			return err
+		}
 		return nil
 	}, func() bool {
 
@@ -266,23 +270,19 @@ func configureZotRegistry(config *core.EasykubeConfigData, ek *core.Ek) core.Tas
 
 	return core.NewTaskWithSkip("re-configure zot registry", func() error {
 
-		err := ek.Config.GenerateZotRegistryConfig(config)
-		if err != nil {
-			panic(err)
+		if err := ek.Config.GenerateZotRegistryConfig(config); err != nil {
+			return err
 		}
 
-		err = ek.Config.GenerateZotRegistryCredentials(config)
-		if err != nil {
-			panic(err)
-		}
-
-		return nil
+		return ek.Config.GenerateZotRegistryCredentials(config)
 	}, func() bool {
 
 		sync, err := ek.Config.IsZotConfigInSync(config)
 		skipRestartRegistryTask = sync
 		if err != nil {
-			panic(err)
+			// a failed sync check means "possibly drifted", never crash the
+			// boot - the task runs and the registry is restarted
+			return false
 		}
 
 		return sync

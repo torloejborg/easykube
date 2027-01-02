@@ -3,7 +3,6 @@ package ez
 import (
 	"bytes"
 	"fmt"
-	"log"
 	"os"
 	"path/filepath"
 	"text/template"
@@ -28,71 +27,71 @@ type model struct {
 	DeploymentName string
 }
 
-func (s *SkaffoldImpl) CreateNewAddon(name, dest string) {
+func (s *SkaffoldImpl) CreateNewAddon(name, dest string) error {
 
-	err := s.ek.Fs.MkdirAll(filepath.Join(s.AddonDir, dest, name, "manifests"), os.ModePerm)
-	if err != nil {
-		println("failed to create addon dir")
-		log.Fatal(err)
+	if err := s.ek.Fs.MkdirAll(filepath.Join(s.AddonDir, dest, name, "manifests"), os.ModePerm); err != nil {
+		return fmt.Errorf("failed to create addon directory %s/%s: %w", dest, name, err)
 	}
 
 	m := model{DeploymentName: name}
 
-	configmap := s.renderTemplate("data/skaffold/manifests/configmap.yaml", m)
-	deployment := s.renderTemplate("data/skaffold/manifests/deployment.yaml", m)
-	ingress := s.renderTemplate("data/skaffold/manifests/ingress.yaml", m)
-	service := s.renderTemplate("data/skaffold/manifests/service.yaml", m)
-	ek := s.renderTemplate("data/skaffold/ek.js", m)
-	kustomization := s.renderTemplate("data/skaffold/kustomization.yaml", m)
+	templates := map[string]string{
+		"data/skaffold/manifests/configmap.yaml":  filepath.Join("manifests", "configmap.yaml"),
+		"data/skaffold/manifests/deployment.yaml": filepath.Join("manifests", "deployment.yaml"),
+		"data/skaffold/manifests/ingress.yaml":    filepath.Join("manifests", "ingress.yaml"),
+		"data/skaffold/manifests/service.yaml":    filepath.Join("manifests", "service.yaml"),
+		"data/skaffold/ek.js":                     fmt.Sprintf("%s.ek.js", name),
+		"data/skaffold/kustomization.yaml":        "kustomization.yaml",
+	}
 
-	s.saveFile(configmap, filepath.Join(s.AddonDir, dest, name, "manifests", "configmap.yaml"))
-	s.saveFile(deployment, filepath.Join(s.AddonDir, dest, name, "manifests", "deployment.yaml"))
-	s.saveFile(ingress, filepath.Join(s.AddonDir, dest, name, "manifests", "ingress.yaml"))
-	s.saveFile(service, filepath.Join(s.AddonDir, dest, name, "manifests", "service.yaml"))
-	s.saveFile(ek, filepath.Join(s.AddonDir, dest, name, fmt.Sprintf("%s.ek.js", name)))
-	s.saveFile(kustomization, filepath.Join(s.AddonDir, dest, name, "kustomization.yaml"))
+	for src, relDest := range templates {
+		rendered, err := s.renderTemplate(src, m)
+		if err != nil {
+			return err
+		}
+		if err := s.saveFile(rendered, filepath.Join(s.AddonDir, dest, name, relDest)); err != nil {
+			return err
+		}
+	}
 
+	return nil
 }
 
-func (a *SkaffoldImpl) renderTemplate(src string, model any) string {
+func (s *SkaffoldImpl) renderTemplate(src string, model any) (string, error) {
 
 	data, err := resources.AppResources.ReadFile(src)
 	if err != nil {
-		panic(err)
+		return "", fmt.Errorf("failed to read template %s: %w", src, err)
 	}
 
-	templ := template.New(src)
-	templ, err = templ.Parse(string(data))
+	templ, err := template.New(src).Parse(string(data))
 	if err != nil {
-		panic(err)
+		return "", fmt.Errorf("failed to parse template %s: %w", src, err)
 	}
 
 	buf := &bytes.Buffer{}
 
-	err = templ.Execute(buf, model)
-	if err != nil {
-		panic(err)
+	if err := templ.Execute(buf, model); err != nil {
+		return "", fmt.Errorf("failed to execute template %s: %w", src, err)
 	}
 
-	return buf.String()
-
+	return buf.String(), nil
 }
 
-func (a *SkaffoldImpl) saveFile(data string, dest string) {
+func (s *SkaffoldImpl) saveFile(data string, dest string) error {
 
-	file, err := a.ek.Fs.Create(dest)
-
+	file, err := s.ek.Fs.Create(dest)
 	if err != nil {
-		log.Fatal(err)
+		return fmt.Errorf("failed to create %s: %w", dest, err)
 	}
 
-	_, err = file.WriteString(data)
-	if err != nil {
-		log.Fatal(err)
+	if _, err := file.WriteString(data); err != nil {
+		return fmt.Errorf("failed to write %s: %w", dest, err)
 	}
 
-	err = file.Close()
-	if err != nil {
-		panic(err)
+	if err := file.Close(); err != nil {
+		return fmt.Errorf("failed to close %s: %w", dest, err)
 	}
+
+	return nil
 }

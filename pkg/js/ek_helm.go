@@ -2,7 +2,6 @@ package jsutils
 
 import (
 	"fmt"
-	"os"
 	"path/filepath"
 	"strings"
 
@@ -44,13 +43,11 @@ func (ctx *Easykube) helmTemplate() func(goja.FunctionCall) goja.Value {
 		releasename := call.Argument(4).String()
 
 		if !ctx.ek.Utils.FileOrDirExists(chart) {
-			ctx.ek.Printer.FmtRed("specified chart %s does not exist", chart)
-			os.Exit(-1)
+			panic(fmt.Sprintf("easykube.helmTemplate: specified chart %s does not exist", chart))
 		}
 
 		if !ctx.ek.Utils.FileOrDirExists(values) {
-			ctx.ek.Printer.FmtRed("the value file %s does not exist", values)
-			os.Exit(-1)
+			panic(fmt.Sprintf("easykube.helmTemplate: the value file %s does not exist", values))
 		}
 
 		if namespace == "" {
@@ -82,11 +79,12 @@ func (ctx *Easykube) helmTemplate() func(goja.FunctionCall) goja.Value {
 			stdout, stderr, err := ctx.ek.ExternalTools.RunCommand(constants.HelmBinary, args...)
 
 			if err != nil {
-				ctx.ek.Printer.FmtRed("helm failed %s", stderr)
-				os.Exit(-1)
+				panic(fmt.Sprintf("easykube.helmTemplate: helm failed: %s", strings.TrimSpace(stderr)))
 			}
 
-			ctx.ek.Utils.SaveFile(stdout, destination)
+			if err := ctx.ek.Utils.SaveFile(stdout, destination); err != nil {
+				panic(err)
+			}
 		}
 		return call.This
 	}

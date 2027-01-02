@@ -129,7 +129,7 @@ func TestExecuteTasks_FailFast(t *testing.T) {
 	}
 
 	failed := obs.events[3]
-	if failed.Err != boom {
+	if !errors.Is(failed.Err, boom) {
 		t.Errorf("expected the failing error on the TaskFailed event, got %v", failed.Err)
 	}
 }

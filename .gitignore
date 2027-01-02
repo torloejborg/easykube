@@ -16,3 +16,4 @@ easykube.d.ts
 /documentation/markdown/public
 /documentation/markdown/resources/_gen
 /documentation/markdown/.hugo_build.lock
+CODE_REVIEW.md

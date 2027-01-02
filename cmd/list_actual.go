@@ -20,7 +20,7 @@ func listActual(opts ListOpts, ek *core.Ek) error {
 
 	modules, aerr := ek.AddonReader.GetAddons()
 	if aerr != nil {
-		return errors.New(fmt.Sprintf("list failed: %s", aerr.Error()))
+		return fmt.Errorf("list failed: %w", aerr)
 	}
 	installed := make([]string, 0)
 	if ek.ContainerRuntime.IsClusterRunning() {

@@ -1,7 +1,6 @@
 package cmd
 
 import (
-	"errors"
 	"fmt"
 	"path/filepath"
 	"slices"
@@ -17,18 +16,18 @@ type RemoveOpts struct {
 func removeActual(opts RemoveOpts, ek *core.Ek) error {
 
 	// switch to the easykube context
-	ek.ExternalTools.EnsureLocalContext()
+	if err := ek.ExternalTools.EnsureLocalContext(); err != nil {
+		return err
+	}
 
 	allAddons, err := ek.AddonReader.GetAddons()
 	if err != nil {
-		eMsg := "could not read addons"
-		return errors.Join(errors.New(eMsg), err)
+		return fmt.Errorf("could not read addons: %w", err)
 	}
 
-	installedAddons, e := ek.Kubernetes.GetInstalledAddons()
-	if e != nil {
-		eMsg := fmt.Sprintf("Cannot get installed addons: %s (was the configmap deleted by accident?)", e.Error())
-		return errors.New(eMsg)
+	installedAddons, err := ek.Kubernetes.GetInstalledAddons()
+	if err != nil {
+		return fmt.Errorf("cannot get installed addons: %w (was the configmap deleted by accident?)", err)
 	}
 
 	if len(opts.AddonsToRemove) == 0 {
@@ -38,7 +37,9 @@ func removeActual(opts RemoveOpts, ek *core.Ek) error {
 	for i := range opts.AddonsToRemove {
 		// is args[i] installed
 		if slices.Contains(installedAddons, opts.AddonsToRemove[i]) {
-			remove(allAddons[opts.AddonsToRemove[i]], ek)
+			if err := remove(allAddons[opts.AddonsToRemove[i]], ek); err != nil {
+				return err
+			}
 		} else {
 			ek.Printer.FmtYellow("%s is not installed", opts.AddonsToRemove[i])
 		}
@@ -47,24 +48,29 @@ func removeActual(opts RemoveOpts, ek *core.Ek) error {
 	return nil
 }
 
-func remove(addon core.IAddon, ek *core.Ek) {
+func remove(addon core.IAddon, ek *core.Ek) error {
 	addonDir := filepath.Dir(addon.GetAddonFile())
 
 	outYaml := filepath.Join(addonDir, constants.KustomizeTargetOutput)
 
-	ek.ExternalTools.DeleteYaml(outYaml)
+	if err := ek.ExternalTools.DeleteYaml(outYaml); err != nil {
+		return err
+	}
 	if ek.CommandContext.IsDryRun() {
 		ek.Printer.FmtDryRun("rm %s", outYaml)
-	} else {
-		ek.Kubernetes.DeleteKeyFromConfigmap(constants.AddonCm, constants.DefaultNs, addon.GetShortName())
-
-		if ek.CommandContext.IsVerbose() {
-			ek.Printer.FmtVerbose("rm %s", outYaml)
-		}
-		err := ek.Fs.Remove(outYaml)
-		if err != nil {
-			ek.Printer.FmtYellow("%s could not be deleted", constants.KustomizeTargetOutput)
-		}
+		return nil
 	}
 
+	if err := ek.Kubernetes.DeleteKeyFromConfigmap(constants.AddonCm, constants.DefaultNs, addon.GetShortName()); err != nil {
+		return err
+	}
+
+	if ek.CommandContext.IsVerbose() {
+		ek.Printer.FmtVerbose("rm %s", outYaml)
+	}
+	if err := ek.Fs.Remove(outYaml); err != nil {
+		ek.Printer.FmtYellow("%s could not be deleted", constants.KustomizeTargetOutput)
+	}
+
+	return nil
 }

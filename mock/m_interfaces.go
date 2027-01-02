@@ -272,11 +272,12 @@ func (c *MockIAddonGetShortNameCall) DoAndReturn(f func() string) *MockIAddonGet
 }
 
 // ReadScriptFile mocks base method.
-func (m *MockIAddon) ReadScriptFile(fs afero.Fs) string {
+func (m *MockIAddon) ReadScriptFile(fs afero.Fs) (string, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ReadScriptFile", fs)
 	ret0, _ := ret[0].(string)
-	return ret0
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
 }
 
 // ReadScriptFile indicates an expected call of ReadScriptFile.
@@ -292,19 +293,19 @@ type MockIAddonReadScriptFileCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIAddonReadScriptFileCall) Return(arg0 string) *MockIAddonReadScriptFileCall {
-	c.Call = c.Call.Return(arg0)
+func (c *MockIAddonReadScriptFileCall) Return(arg0 string, arg1 error) *MockIAddonReadScriptFileCall {
+	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIAddonReadScriptFileCall) Do(f func(afero.Fs) string) *MockIAddonReadScriptFileCall {
+func (c *MockIAddonReadScriptFileCall) Do(f func(afero.Fs) (string, error)) *MockIAddonReadScriptFileCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIAddonReadScriptFileCall) DoAndReturn(f func(afero.Fs) string) *MockIAddonReadScriptFileCall {
+func (c *MockIAddonReadScriptFileCall) DoAndReturn(f func(afero.Fs) (string, error)) *MockIAddonReadScriptFileCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
@@ -475,11 +476,12 @@ func (m *MockIClusterUtils) EXPECT() *MockIClusterUtilsMockRecorder {
 }
 
 // ConfigurationReport mocks base method.
-func (m *MockIClusterUtils) ConfigurationReport(addonList []core.IAddon) string {
+func (m *MockIClusterUtils) ConfigurationReport(addonList []core.IAddon) (string, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ConfigurationReport", addonList)
 	ret0, _ := ret[0].(string)
-	return ret0
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
 }
 
 // ConfigurationReport indicates an expected call of ConfigurationReport.
@@ -495,19 +497,19 @@ type MockIClusterUtilsConfigurationReportCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIClusterUtilsConfigurationReportCall) Return(arg0 string) *MockIClusterUtilsConfigurationReportCall {
-	c.Call = c.Call.Return(arg0)
+func (c *MockIClusterUtilsConfigurationReportCall) Return(arg0 string, arg1 error) *MockIClusterUtilsConfigurationReportCall {
+	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIClusterUtilsConfigurationReportCall) Do(f func([]core.IAddon) string) *MockIClusterUtilsConfigurationReportCall {
+func (c *MockIClusterUtilsConfigurationReportCall) Do(f func([]core.IAddon) (string, error)) *MockIClusterUtilsConfigurationReportCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIClusterUtilsConfigurationReportCall) DoAndReturn(f func([]core.IAddon) string) *MockIClusterUtilsConfigurationReportCall {
+func (c *MockIClusterUtilsConfigurationReportCall) DoAndReturn(f func([]core.IAddon) (string, error)) *MockIClusterUtilsConfigurationReportCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
@@ -590,11 +592,12 @@ func (c *MockIClusterUtilsEnsurePersistenceDirectoriesCall) DoAndReturn(f func()
 }
 
 // RenderToYAML mocks base method.
-func (m *MockIClusterUtils) RenderToYAML(addonList []core.IAddon, config *core.EasykubeConfigData) string {
+func (m *MockIClusterUtils) RenderToYAML(addonList []core.IAddon, config *core.EasykubeConfigData) (string, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "RenderToYAML", addonList, config)
 	ret0, _ := ret[0].(string)
-	return ret0
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
 }
 
 // RenderToYAML indicates an expected call of RenderToYAML.
@@ -610,19 +613,19 @@ type MockIClusterUtilsRenderToYAMLCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIClusterUtilsRenderToYAMLCall) Return(arg0 string) *MockIClusterUtilsRenderToYAMLCall {
-	c.Call = c.Call.Return(arg0)
+func (c *MockIClusterUtilsRenderToYAMLCall) Return(arg0 string, arg1 error) *MockIClusterUtilsRenderToYAMLCall {
+	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIClusterUtilsRenderToYAMLCall) Do(f func([]core.IAddon, *core.EasykubeConfigData) string) *MockIClusterUtilsRenderToYAMLCall {
+func (c *MockIClusterUtilsRenderToYAMLCall) Do(f func([]core.IAddon, *core.EasykubeConfigData) (string, error)) *MockIClusterUtilsRenderToYAMLCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIClusterUtilsRenderToYAMLCall) DoAndReturn(f func([]core.IAddon, *core.EasykubeConfigData) string) *MockIClusterUtilsRenderToYAMLCall {
+func (c *MockIClusterUtilsRenderToYAMLCall) DoAndReturn(f func([]core.IAddon, *core.EasykubeConfigData) (string, error)) *MockIClusterUtilsRenderToYAMLCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
@@ -1095,9 +1098,11 @@ func (c *MockIEasykubeConfigIsZotConfigInSyncCall) DoAndReturn(f func(*core.Easy
 }
 
 // LaunchEditor mocks base method.
-func (m *MockIEasykubeConfig) LaunchEditor(config, editor string) {
+func (m *MockIEasykubeConfig) LaunchEditor(config, editor string) error {
 	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "LaunchEditor", config, editor)
+	ret := m.ctrl.Call(m, "LaunchEditor", config, editor)
+	ret0, _ := ret[0].(error)
+	return ret0
 }
 
 // LaunchEditor indicates an expected call of LaunchEditor.
@@ -1113,19 +1118,19 @@ type MockIEasykubeConfigLaunchEditorCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIEasykubeConfigLaunchEditorCall) Return() *MockIEasykubeConfigLaunchEditorCall {
-	c.Call = c.Call.Return()
+func (c *MockIEasykubeConfigLaunchEditorCall) Return(arg0 error) *MockIEasykubeConfigLaunchEditorCall {
+	c.Call = c.Call.Return(arg0)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIEasykubeConfigLaunchEditorCall) Do(f func(string, string)) *MockIEasykubeConfigLaunchEditorCall {
+func (c *MockIEasykubeConfigLaunchEditorCall) Do(f func(string, string) error) *MockIEasykubeConfigLaunchEditorCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIEasykubeConfigLaunchEditorCall) DoAndReturn(f func(string, string)) *MockIEasykubeConfigLaunchEditorCall {
+func (c *MockIEasykubeConfigLaunchEditorCall) DoAndReturn(f func(string, string) error) *MockIEasykubeConfigLaunchEditorCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
@@ -1305,42 +1310,6 @@ func NewMockIContainerRuntime(ctrl *gomock.Controller) *MockIContainerRuntime {
 // EXPECT returns an object that allows the caller to indicate expected use.
 func (m *MockIContainerRuntime) EXPECT() *MockIContainerRuntimeMockRecorder {
 	return m.recorder
-}
-
-// CloseContainerRuntime mocks base method.
-func (m *MockIContainerRuntime) CloseContainerRuntime() {
-	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "CloseContainerRuntime")
-}
-
-// CloseContainerRuntime indicates an expected call of CloseContainerRuntime.
-func (mr *MockIContainerRuntimeMockRecorder) CloseContainerRuntime() *MockIContainerRuntimeCloseContainerRuntimeCall {
-	mr.mock.ctrl.T.Helper()
-	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CloseContainerRuntime", reflect.TypeOf((*MockIContainerRuntime)(nil).CloseContainerRuntime))
-	return &MockIContainerRuntimeCloseContainerRuntimeCall{Call: call}
-}
-
-// MockIContainerRuntimeCloseContainerRuntimeCall wrap *gomock.Call
-type MockIContainerRuntimeCloseContainerRuntimeCall struct {
-	*gomock.Call
-}
-
-// Return rewrite *gomock.Call.Return
-func (c *MockIContainerRuntimeCloseContainerRuntimeCall) Return() *MockIContainerRuntimeCloseContainerRuntimeCall {
-	c.Call = c.Call.Return()
-	return c
-}
-
-// Do rewrite *gomock.Call.Do
-func (c *MockIContainerRuntimeCloseContainerRuntimeCall) Do(f func()) *MockIContainerRuntimeCloseContainerRuntimeCall {
-	c.Call = c.Call.Do(f)
-	return c
-}
-
-// DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIContainerRuntimeCloseContainerRuntimeCall) DoAndReturn(f func()) *MockIContainerRuntimeCloseContainerRuntimeCall {
-	c.Call = c.Call.DoAndReturn(f)
-	return c
 }
 
 // Commit mocks base method.
@@ -2311,9 +2280,11 @@ func (c *MockIK8SUtilsCreateSecretCall) DoAndReturn(f func(string, string, map[s
 }
 
 // DeleteKeyFromConfigmap mocks base method.
-func (m *MockIK8SUtils) DeleteKeyFromConfigmap(name, namespace, key string) {
+func (m *MockIK8SUtils) DeleteKeyFromConfigmap(name, namespace, key string) error {
 	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "DeleteKeyFromConfigmap", name, namespace, key)
+	ret := m.ctrl.Call(m, "DeleteKeyFromConfigmap", name, namespace, key)
+	ret0, _ := ret[0].(error)
+	return ret0
 }
 
 // DeleteKeyFromConfigmap indicates an expected call of DeleteKeyFromConfigmap.
@@ -2329,19 +2300,19 @@ type MockIK8SUtilsDeleteKeyFromConfigmapCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIK8SUtilsDeleteKeyFromConfigmapCall) Return() *MockIK8SUtilsDeleteKeyFromConfigmapCall {
-	c.Call = c.Call.Return()
+func (c *MockIK8SUtilsDeleteKeyFromConfigmapCall) Return(arg0 error) *MockIK8SUtilsDeleteKeyFromConfigmapCall {
+	c.Call = c.Call.Return(arg0)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIK8SUtilsDeleteKeyFromConfigmapCall) Do(f func(string, string, string)) *MockIK8SUtilsDeleteKeyFromConfigmapCall {
+func (c *MockIK8SUtilsDeleteKeyFromConfigmapCall) Do(f func(string, string, string) error) *MockIK8SUtilsDeleteKeyFromConfigmapCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIK8SUtilsDeleteKeyFromConfigmapCall) DoAndReturn(f func(string, string, string)) *MockIK8SUtilsDeleteKeyFromConfigmapCall {
+func (c *MockIK8SUtilsDeleteKeyFromConfigmapCall) DoAndReturn(f func(string, string, string) error) *MockIK8SUtilsDeleteKeyFromConfigmapCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
@@ -2582,9 +2553,11 @@ func (c *MockIK8SUtilsListPodsCall) DoAndReturn(f func(string) ([]string, error)
 }
 
 // PatchCoreDNS mocks base method.
-func (m *MockIK8SUtils) PatchCoreDNS() {
+func (m *MockIK8SUtils) PatchCoreDNS() error {
 	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "PatchCoreDNS")
+	ret := m.ctrl.Call(m, "PatchCoreDNS")
+	ret0, _ := ret[0].(error)
+	return ret0
 }
 
 // PatchCoreDNS indicates an expected call of PatchCoreDNS.
@@ -2600,19 +2573,19 @@ type MockIK8SUtilsPatchCoreDNSCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIK8SUtilsPatchCoreDNSCall) Return() *MockIK8SUtilsPatchCoreDNSCall {
-	c.Call = c.Call.Return()
+func (c *MockIK8SUtilsPatchCoreDNSCall) Return(arg0 error) *MockIK8SUtilsPatchCoreDNSCall {
+	c.Call = c.Call.Return(arg0)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIK8SUtilsPatchCoreDNSCall) Do(f func()) *MockIK8SUtilsPatchCoreDNSCall {
+func (c *MockIK8SUtilsPatchCoreDNSCall) Do(f func() error) *MockIK8SUtilsPatchCoreDNSCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIK8SUtilsPatchCoreDNSCall) DoAndReturn(f func()) *MockIK8SUtilsPatchCoreDNSCall {
+func (c *MockIK8SUtilsPatchCoreDNSCall) DoAndReturn(f func() error) *MockIK8SUtilsPatchCoreDNSCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
@@ -2771,9 +2744,11 @@ func (c *MockIK8SUtilsTransformExternalSecretCall) DoAndReturn(f func(core.Exter
 }
 
 // UpdateConfigMap mocks base method.
-func (m *MockIK8SUtils) UpdateConfigMap(name, namespace, key string, data []byte) {
+func (m *MockIK8SUtils) UpdateConfigMap(name, namespace, key string, data []byte) error {
 	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "UpdateConfigMap", name, namespace, key, data)
+	ret := m.ctrl.Call(m, "UpdateConfigMap", name, namespace, key, data)
+	ret0, _ := ret[0].(error)
+	return ret0
 }
 
 // UpdateConfigMap indicates an expected call of UpdateConfigMap.
@@ -2789,19 +2764,19 @@ type MockIK8SUtilsUpdateConfigMapCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIK8SUtilsUpdateConfigMapCall) Return() *MockIK8SUtilsUpdateConfigMapCall {
-	c.Call = c.Call.Return()
+func (c *MockIK8SUtilsUpdateConfigMapCall) Return(arg0 error) *MockIK8SUtilsUpdateConfigMapCall {
+	c.Call = c.Call.Return(arg0)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIK8SUtilsUpdateConfigMapCall) Do(f func(string, string, string, []byte)) *MockIK8SUtilsUpdateConfigMapCall {
+func (c *MockIK8SUtilsUpdateConfigMapCall) Do(f func(string, string, string, []byte) error) *MockIK8SUtilsUpdateConfigMapCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIK8SUtilsUpdateConfigMapCall) DoAndReturn(f func(string, string, string, []byte)) *MockIK8SUtilsUpdateConfigMapCall {
+func (c *MockIK8SUtilsUpdateConfigMapCall) DoAndReturn(f func(string, string, string, []byte) error) *MockIK8SUtilsUpdateConfigMapCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
@@ -2983,9 +2958,11 @@ func (c *MockIExternalToolsApplyYamlCall) DoAndReturn(f func(string) error) *Moc
 }
 
 // DeleteYaml mocks base method.
-func (m *MockIExternalTools) DeleteYaml(yamlFile string) {
+func (m *MockIExternalTools) DeleteYaml(yamlFile string) error {
 	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "DeleteYaml", yamlFile)
+	ret := m.ctrl.Call(m, "DeleteYaml", yamlFile)
+	ret0, _ := ret[0].(error)
+	return ret0
 }
 
 // DeleteYaml indicates an expected call of DeleteYaml.
@@ -3001,27 +2978,29 @@ type MockIExternalToolsDeleteYamlCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIExternalToolsDeleteYamlCall) Return() *MockIExternalToolsDeleteYamlCall {
-	c.Call = c.Call.Return()
+func (c *MockIExternalToolsDeleteYamlCall) Return(arg0 error) *MockIExternalToolsDeleteYamlCall {
+	c.Call = c.Call.Return(arg0)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIExternalToolsDeleteYamlCall) Do(f func(string)) *MockIExternalToolsDeleteYamlCall {
+func (c *MockIExternalToolsDeleteYamlCall) Do(f func(string) error) *MockIExternalToolsDeleteYamlCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIExternalToolsDeleteYamlCall) DoAndReturn(f func(string)) *MockIExternalToolsDeleteYamlCall {
+func (c *MockIExternalToolsDeleteYamlCall) DoAndReturn(f func(string) error) *MockIExternalToolsDeleteYamlCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // EnsureLocalContext mocks base method.
-func (m *MockIExternalTools) EnsureLocalContext() {
+func (m *MockIExternalTools) EnsureLocalContext() error {
 	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "EnsureLocalContext")
+	ret := m.ctrl.Call(m, "EnsureLocalContext")
+	ret0, _ := ret[0].(error)
+	return ret0
 }
 
 // EnsureLocalContext indicates an expected call of EnsureLocalContext.
@@ -3037,29 +3016,30 @@ type MockIExternalToolsEnsureLocalContextCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIExternalToolsEnsureLocalContextCall) Return() *MockIExternalToolsEnsureLocalContextCall {
-	c.Call = c.Call.Return()
+func (c *MockIExternalToolsEnsureLocalContextCall) Return(arg0 error) *MockIExternalToolsEnsureLocalContextCall {
+	c.Call = c.Call.Return(arg0)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIExternalToolsEnsureLocalContextCall) Do(f func()) *MockIExternalToolsEnsureLocalContextCall {
+func (c *MockIExternalToolsEnsureLocalContextCall) Do(f func() error) *MockIExternalToolsEnsureLocalContextCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIExternalToolsEnsureLocalContextCall) DoAndReturn(f func()) *MockIExternalToolsEnsureLocalContextCall {
+func (c *MockIExternalToolsEnsureLocalContextCall) DoAndReturn(f func() error) *MockIExternalToolsEnsureLocalContextCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // KustomizeBuild mocks base method.
-func (m *MockIExternalTools) KustomizeBuild(dir string) string {
+func (m *MockIExternalTools) KustomizeBuild(dir string) (string, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "KustomizeBuild", dir)
 	ret0, _ := ret[0].(string)
-	return ret0
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
 }
 
 // KustomizeBuild indicates an expected call of KustomizeBuild.
@@ -3075,19 +3055,19 @@ type MockIExternalToolsKustomizeBuildCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIExternalToolsKustomizeBuildCall) Return(arg0 string) *MockIExternalToolsKustomizeBuildCall {
-	c.Call = c.Call.Return(arg0)
+func (c *MockIExternalToolsKustomizeBuildCall) Return(arg0 string, arg1 error) *MockIExternalToolsKustomizeBuildCall {
+	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIExternalToolsKustomizeBuildCall) Do(f func(string) string) *MockIExternalToolsKustomizeBuildCall {
+func (c *MockIExternalToolsKustomizeBuildCall) Do(f func(string) (string, error)) *MockIExternalToolsKustomizeBuildCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIExternalToolsKustomizeBuildCall) DoAndReturn(f func(string) string) *MockIExternalToolsKustomizeBuildCall {
+func (c *MockIExternalToolsKustomizeBuildCall) DoAndReturn(f func(string) (string, error)) *MockIExternalToolsKustomizeBuildCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
@@ -3138,9 +3118,11 @@ func (c *MockIExternalToolsRunCommandCall) DoAndReturn(f func(string, ...string)
 }
 
 // SwitchContext mocks base method.
-func (m *MockIExternalTools) SwitchContext(name string) {
+func (m *MockIExternalTools) SwitchContext(name string) error {
 	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "SwitchContext", name)
+	ret := m.ctrl.Call(m, "SwitchContext", name)
+	ret0, _ := ret[0].(error)
+	return ret0
 }
 
 // SwitchContext indicates an expected call of SwitchContext.
@@ -3156,19 +3138,19 @@ type MockIExternalToolsSwitchContextCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIExternalToolsSwitchContextCall) Return() *MockIExternalToolsSwitchContextCall {
-	c.Call = c.Call.Return()
+func (c *MockIExternalToolsSwitchContextCall) Return(arg0 error) *MockIExternalToolsSwitchContextCall {
+	c.Call = c.Call.Return(arg0)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIExternalToolsSwitchContextCall) Do(f func(string)) *MockIExternalToolsSwitchContextCall {
+func (c *MockIExternalToolsSwitchContextCall) Do(f func(string) error) *MockIExternalToolsSwitchContextCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIExternalToolsSwitchContextCall) DoAndReturn(f func(string)) *MockIExternalToolsSwitchContextCall {
+func (c *MockIExternalToolsSwitchContextCall) DoAndReturn(f func(string) error) *MockIExternalToolsSwitchContextCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
@@ -3803,9 +3785,11 @@ func (m *MockISkaffold) EXPECT() *MockISkaffoldMockRecorder {
 }
 
 // CreateNewAddon mocks base method.
-func (m *MockISkaffold) CreateNewAddon(name, dest string) {
+func (m *MockISkaffold) CreateNewAddon(name, dest string) error {
 	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "CreateNewAddon", name, dest)
+	ret := m.ctrl.Call(m, "CreateNewAddon", name, dest)
+	ret0, _ := ret[0].(error)
+	return ret0
 }
 
 // CreateNewAddon indicates an expected call of CreateNewAddon.
@@ -3821,19 +3805,19 @@ type MockISkaffoldCreateNewAddonCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockISkaffoldCreateNewAddonCall) Return() *MockISkaffoldCreateNewAddonCall {
-	c.Call = c.Call.Return()
+func (c *MockISkaffoldCreateNewAddonCall) Return(arg0 error) *MockISkaffoldCreateNewAddonCall {
+	c.Call = c.Call.Return(arg0)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockISkaffoldCreateNewAddonCall) Do(f func(string, string)) *MockISkaffoldCreateNewAddonCall {
+func (c *MockISkaffoldCreateNewAddonCall) Do(f func(string, string) error) *MockISkaffoldCreateNewAddonCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockISkaffoldCreateNewAddonCall) DoAndReturn(f func(string, string)) *MockISkaffoldCreateNewAddonCall {
+func (c *MockISkaffoldCreateNewAddonCall) DoAndReturn(f func(string, string) error) *MockISkaffoldCreateNewAddonCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
@@ -4421,9 +4405,11 @@ func (c *MockIUtilsReadPropertyFileCall) DoAndReturn(f func(string) (map[string]
 }
 
 // SaveFile mocks base method.
-func (m *MockIUtils) SaveFile(data, dest string) {
+func (m *MockIUtils) SaveFile(data, dest string) error {
 	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "SaveFile", data, dest)
+	ret := m.ctrl.Call(m, "SaveFile", data, dest)
+	ret0, _ := ret[0].(error)
+	return ret0
 }
 
 // SaveFile indicates an expected call of SaveFile.
@@ -4439,27 +4425,29 @@ type MockIUtilsSaveFileCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIUtilsSaveFileCall) Return() *MockIUtilsSaveFileCall {
-	c.Call = c.Call.Return()
+func (c *MockIUtilsSaveFileCall) Return(arg0 error) *MockIUtilsSaveFileCall {
+	c.Call = c.Call.Return(arg0)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIUtilsSaveFileCall) Do(f func(string, string)) *MockIUtilsSaveFileCall {
+func (c *MockIUtilsSaveFileCall) Do(f func(string, string) error) *MockIUtilsSaveFileCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIUtilsSaveFileCall) DoAndReturn(f func(string, string)) *MockIUtilsSaveFileCall {
+func (c *MockIUtilsSaveFileCall) DoAndReturn(f func(string, string) error) *MockIUtilsSaveFileCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // SaveFileByte mocks base method.
-func (m *MockIUtils) SaveFileByte(data []byte, dest string) {
+func (m *MockIUtils) SaveFileByte(data []byte, dest string) error {
 	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "SaveFileByte", data, dest)
+	ret := m.ctrl.Call(m, "SaveFileByte", data, dest)
+	ret0, _ := ret[0].(error)
+	return ret0
 }
 
 // SaveFileByte indicates an expected call of SaveFileByte.
@@ -4475,19 +4463,19 @@ type MockIUtilsSaveFileByteCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockIUtilsSaveFileByteCall) Return() *MockIUtilsSaveFileByteCall {
-	c.Call = c.Call.Return()
+func (c *MockIUtilsSaveFileByteCall) Return(arg0 error) *MockIUtilsSaveFileByteCall {
+	c.Call = c.Call.Return(arg0)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockIUtilsSaveFileByteCall) Do(f func([]byte, string)) *MockIUtilsSaveFileByteCall {
+func (c *MockIUtilsSaveFileByteCall) Do(f func([]byte, string) error) *MockIUtilsSaveFileByteCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockIUtilsSaveFileByteCall) DoAndReturn(f func([]byte, string)) *MockIUtilsSaveFileByteCall {
+func (c *MockIUtilsSaveFileByteCall) DoAndReturn(f func([]byte, string) error) *MockIUtilsSaveFileByteCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

@@ -2,6 +2,7 @@ package ez
 
 import (
 	"bytes"
+	"fmt"
 	"path/filepath"
 	"strings"
 	"text/template"
@@ -12,7 +13,7 @@ import (
 	"github.com/torloejborg/easykube/pkg/core"
 	"github.com/torloejborg/easykube/pkg/resources"
 	"sigs.k8s.io/kind/pkg/cluster"
-	"sigs.k8s.io/kind/pkg/exec"
+	kindexec "sigs.k8s.io/kind/pkg/exec"
 )
 
 type ClusterUtils struct {
@@ -20,26 +21,35 @@ type ClusterUtils struct {
 	ek       *core.Ek
 }
 
-func NewClusterUtils(ek *core.Ek) core.IClusterUtils {
+func NewClusterUtils(ek *core.Ek) (core.IClusterUtils, error) {
 	cfg, err := ek.Config.LoadConfig()
 	if err != nil {
-		panic(err)
+		return nil, err
 	}
 	return &ClusterUtils{
 		EkConfig: cfg,
 		ek:       ek,
-	}
+	}, nil
 }
 
-func (u *ClusterUtils) ConfigurationReport(addonList []core.IAddon) string {
+func (u *ClusterUtils) ConfigurationReport(addonList []core.IAddon) (string, error) {
 
-	portTmpl, _ := resources.AppResources.ReadFile("data/createreport.template")
+	portTmpl, err := resources.AppResources.ReadFile("data/createreport.template")
+	if err != nil {
+		return "", fmt.Errorf("failed to read the cluster report template: %w", err)
+	}
+
 	sb := new(strings.Builder)
-	t := new(template.Template)
+	t, err := template.New("report").Parse(string(portTmpl))
+	if err != nil {
+		return "", fmt.Errorf("failed to parse the cluster report template: %w", err)
+	}
 
-	_ = template.Must(t.Parse(string(portTmpl))).Execute(sb, addonList)
+	if err := t.Execute(sb, addonList); err != nil {
+		return "", fmt.Errorf("failed to render the cluster report: %w", err)
+	}
 
-	return sb.String()
+	return sb.String(), nil
 }
 
 func (u *ClusterUtils) CreateKindCluster(modules map[string]core.IAddon) (string, error) {
@@ -67,19 +77,24 @@ func (u *ClusterUtils) CreateKindCluster(modules map[string]core.IAddon) (string
 		}
 
 		if cp == nil {
-			panic("no cluster provider")
+			return "", fmt.Errorf("no kind cluster provider for container runtime %q", u.EkConfig.ContainerRuntime)
 		}
 
 		configDir, _ := u.ek.OsDetails.GetEasykubeConfigDir()
 
 		cfg, err := u.ek.Config.LoadConfig()
 		if err != nil {
-			panic(err)
+			return "", err
 		}
 
-		configFile := u.RenderToYAML(addonList, cfg)
+		configFile, err := u.RenderToYAML(addonList, cfg)
+		if err != nil {
+			return "", err
+		}
 
-		u.ek.Utils.SaveFile(configFile, filepath.Join(configDir, "easykube-cluster.yaml"))
+		if err := u.ek.Utils.SaveFile(configFile, filepath.Join(configDir, "easykube-cluster.yaml")); err != nil {
+			return "", err
+		}
 
 		optNodeImage := cluster.CreateWithNodeImage(constants.KindImage)
 
@@ -87,11 +102,11 @@ func (u *ClusterUtils) CreateKindCluster(modules map[string]core.IAddon) (string
 		optConfig := cluster.CreateWithConfigFile(filepath.Join(configDir, "easykube-cluster.yaml"))
 
 		clusterErr := cp.Create(constants.ClusterName, optKubeConfig, optConfig, optNodeImage)
-		if nil != clusterErr {
+		if clusterErr != nil {
 
-			var runerr *exec.RunError
+			var runerr *kindexec.RunError
 			if errors.As(clusterErr, &runerr) {
-				return "", errors.New(string(runerr.Output))
+				return "", fmt.Errorf("kind cluster creation failed: %s", string(runerr.Output))
 			}
 
 			return "", clusterErr
@@ -129,13 +144,18 @@ func (u *ClusterUtils) CreateKindCluster(modules map[string]core.IAddon) (string
 		return "", err
 	}
 
-	return u.ConfigurationReport(addonList), nil
+	report, err := u.ConfigurationReport(addonList)
+	if err != nil {
+		return "", err
+	}
+
+	return report, nil
 }
 
-func (u *ClusterUtils) RenderToYAML(addonList []core.IAddon, config *core.EasykubeConfigData) string {
+func (u *ClusterUtils) RenderToYAML(addonList []core.IAddon, config *core.EasykubeConfigData) (string, error) {
 	data, err := resources.AppResources.ReadFile("data/cluster_config.template")
 	if err != nil {
-		panic(err)
+		return "", fmt.Errorf("failed to read the cluster config template: %w", err)
 	}
 
 	x := struct {
@@ -143,20 +163,18 @@ func (u *ClusterUtils) RenderToYAML(addonList []core.IAddon, config *core.Easyku
 		AddonList []core.IAddon
 	}{Config: config, AddonList: addonList}
 
-	templ := template.New("config")
-	templ, err = templ.Parse(string(data))
+	templ, err := template.New("config").Parse(string(data))
 	if err != nil {
-		panic(err)
+		return "", fmt.Errorf("failed to parse the cluster config template: %w", err)
 	}
 
 	buf := &bytes.Buffer{}
 
-	err = templ.Execute(buf, x)
-	if err != nil {
-		panic(err)
+	if err := templ.Execute(buf, x); err != nil {
+		return "", fmt.Errorf("failed to render the cluster config: %w", err)
 	}
 
-	return buf.String()
+	return buf.String(), nil
 }
 
 func (u *ClusterUtils) EnsurePersistenceDirectories() error {
@@ -171,14 +189,12 @@ func (u *ClusterUtils) EnsurePersistenceDirectories() error {
 			mounts := a.GetConfig().ExtraMounts
 			for m := range mounts {
 				path := filepath.Join(mounts[m].PersistenceDir, mounts[m].HostPath)
-				err := u.ek.Fs.MkdirAll(path, 0777)
-				if err != nil {
-					panic(err)
+				if err := u.ek.Fs.MkdirAll(path, 0o777); err != nil {
+					return fmt.Errorf("failed to create persistence directory %s for addon %s: %w", path, a.GetName(), err)
 				}
-				err = u.ek.Fs.Chmod(path, 0777)
-				if err != nil {
-					// ignore for now
-				}
+				// chmod may fail on filesystems that do not support it;
+				// the directory itself is what matters
+				_ = u.ek.Fs.Chmod(path, 0o777)
 			}
 		}
 	}

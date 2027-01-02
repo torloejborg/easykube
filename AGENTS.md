@@ -5,8 +5,9 @@ zot pull-through cache. Module `github.com/torloejborg/easykube`. Entry: `main.g
 
 ## Commands
 
-- Build: `go build` (binary `easykube` lands in repo root; gitignored). CI does `go build ./... && go test ./...` on Go 1.27.
+- Build: `go build` (binary `easykube` lands in repo root; gitignored). CI does `go build ./... && go vet ./... && go test -count=1 ./...` + golangci-lint on Go 1.27.
 - Test: `go test ./...`; single package `go test ./pkg/ez/...`. Tests are offline: they use `afero.NewMemMapFs()` and gomock mocks, no docker/kind needed.
+- Lint: `make lint` (go vet + golangci-lint, config in `.golangci.yml`).
 - Regenerate mocks after editing `pkg/core/interfaces.go`: `make mock` (mockgen, output `mock/m_interfaces.go`).
 - Nix dev shells: `nix develop` (default, includes prebuilt binary + completion), `nix develop .#light` (toolchain only), `nix develop .#docs` (adds hugo/plantuml). After changing dependencies: `make gomod2nix` to refresh `gomod2nix.toml` — the flake build consumes it, so a stale file breaks `nix build`.
 
@@ -19,6 +20,21 @@ zot pull-through cache. Module `github.com/torloejborg/easykube`. Entry: `main.g
 - `pkg/repl` — the interactive `easykube repl` session: readline loop over a long-lived goja runtime, multi-line completeness scanner, meta commands (`:help :load :addons :config :clear :run :quit`), tab completion built from the doc registry and addon names. `:load <addon>` runs whole addons through fresh `JsUtils` contexts like `add` does; the `_repl` JS global mirrors the meta commands.
 - `pkg/resources/data` — embedded templates (cluster/zot/skaffold configs, TS/markdown schema templates).
 - `test_addons/` — fixture addons (broken, circular, diamond, exec, portconfig, `__jslib`) used by tests; `test/` has shared mock helpers.
+
+## Error handling conventions
+
+- `pkg/` functions return errors; `panic` and `os.Exit` are forbidden there
+  (enforced by forbidigo, see `.golangci.yml`). `os.Exit` is legal in exactly one
+  place: `cmd.Execute`.
+- **The one exception is the goja boundary**: the native addon functions bound in
+  `pkg/js` signal failures by panicking (string or error); `ExecAddonScript` and
+  the REPL recover them and render `SourceError`s with source excerpts. The
+  contract is documented on `ConfigureEasykubeScript` in `pkg/js/easykube.go`.
+- `pkg/core/cobra_command_helper.go` is exempted: its panics only fire after a
+  `Flags().Lookup` guard (a programming error, not a runtime condition).
+- Error idiom: wrap with context — `fmt.Errorf("failed to x %s: %w", name, err)`;
+  sentinels wrap the same way (`fmt.Errorf("%w: ...", ErrFoo, ...)`). Compare
+  with `errors.Is`/`errors.As`, never `err.Error() ==`.
 
 ## Generated artifacts (don't hand-edit)
 

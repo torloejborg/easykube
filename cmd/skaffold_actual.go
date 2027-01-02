@@ -1,7 +1,7 @@
 package cmd
 
 import (
-	"errors"
+	"fmt"
 
 	"github.com/torloejborg/easykube/pkg/core"
 	"github.com/torloejborg/easykube/pkg/ez"
@@ -15,12 +15,14 @@ type SkaffoldOpts struct {
 func skaffoldActual(opts SkaffoldOpts, ek *core.Ek) error {
 
 	ekc, err := ek.Config.LoadConfig()
-	if nil != err {
-		return errors.New("cannot proceed without easykube configuration")
+	if err != nil {
+		return fmt.Errorf("cannot proceed without easykube configuration: %w", err)
 	}
 
 	skaf := ez.NewSkaffold(ek, ekc.AddonDir)
-	skaf.CreateNewAddon(opts.AddonName, opts.AddonLocation)
+	if err := skaf.CreateNewAddon(opts.AddonName, opts.AddonLocation); err != nil {
+		return err
+	}
 
 	ek.Printer.FmtGreen("addon '%s' created in '%s'", opts.AddonName, opts.AddonLocation)
 

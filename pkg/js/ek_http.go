@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"fmt"
 	"io"
-	"io/ioutil"
 	"net/http"
 
 	"github.com/dop251/goja"
@@ -114,7 +113,7 @@ func (ctx *Easykube) http() func(goja.FunctionCall) goja.Value {
 				_ = Body.Close()
 			}(resp.Body)
 
-			respBody, err := ioutil.ReadAll(resp.Body)
+			respBody, err := io.ReadAll(resp.Body)
 			if err != nil {
 				htr.output = err.Error()
 				htr.success = false

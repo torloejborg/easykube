@@ -17,6 +17,7 @@ import (
 	"github.com/spf13/afero"
 	"github.com/torloejborg/easykube/pkg/core"
 	"github.com/torloejborg/easykube/pkg/resources"
+	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/util/wait"
 	"k8s.io/client-go/discovery"
 	"k8s.io/client-go/rest"
@@ -47,7 +48,11 @@ func (k *K8SUtilsImpl) HasKubeConfig() bool {
 	return k.Clientset != nil && k.RestConfig != nil
 }
 
-func NewK8SUtils(ek *core.Ek) core.IK8SUtils {
+// NewK8SUtils builds the kubernetes client from ~/.kube/easykube. A missing
+// kubeconfig (cluster not booted yet) is not an error - the clientset stays
+// nil and HasKubeConfig reports false; a kubeconfig that exists but cannot be
+// parsed is.
+func NewK8SUtils(ek *core.Ek) (core.IK8SUtils, error) {
 
 	impl := &K8SUtilsImpl{
 		Clientset:  nil,
@@ -55,19 +60,17 @@ func NewK8SUtils(ek *core.Ek) core.IK8SUtils {
 		ek:         ek,
 	}
 
-	err := impl.ReloadClientSet()
-	if err != nil {
-		ek.Printer.FmtRed("Failed to create Kubernetes client: %v", err)
+	if err := impl.ReloadClientSet(); err != nil {
+		return nil, err
 	}
 
-	return impl
+	return impl, nil
 }
 
 func (k *K8SUtilsImpl) ReloadClientSet() error {
 	homeDir, err := os.UserHomeDir()
 	if err != nil {
-		k.ek.Printer.FmtRed("cannot determine homedir")
-		os.Exit(-1)
+		return fmt.Errorf("cannot determine homedir: %w", err)
 	}
 
 	kubeconfigPath := filepath.Join(homeDir, ".kube", "easykube")
@@ -78,15 +81,14 @@ func (k *K8SUtilsImpl) ReloadClientSet() error {
 	}
 
 	config, err := clientcmd.BuildConfigFromFlags("", kubeconfigPath)
-	k.RestConfig = config
-
 	if err != nil {
-		return err
+		return fmt.Errorf("failed to build client config from %s: %w", kubeconfigPath, err)
 	}
+	k.RestConfig = config
 
 	clientset, err := kubernetes.NewForConfig(config)
 	if err != nil {
-		return err
+		return fmt.Errorf("failed to create kubernetes clientset: %w", err)
 	}
 
 	k.Clientset = clientset
@@ -103,10 +105,16 @@ func (k *K8SUtilsImpl) GetSecret(name, namespace string) (map[string][]byte, err
 	return cm.Data, err
 }
 
-func (k *K8SUtilsImpl) PatchCoreDNS() {
+func (k *K8SUtilsImpl) PatchCoreDNS() error {
 
-	corefile, _ := resources.AppResources.ReadFile("data/coredns/coredns.config")
-	localdb, _ := resources.AppResources.ReadFile("data/coredns/local.db")
+	corefile, err := resources.AppResources.ReadFile("data/coredns/coredns.config")
+	if err != nil {
+		return fmt.Errorf("failed to read the coredns Corefile resource: %w", err)
+	}
+	localdb, err := resources.AppResources.ReadFile("data/coredns/local.db")
+	if err != nil {
+		return fmt.Errorf("failed to read the local.db resource: %w", err)
+	}
 
 	ctx := context.Background()
 
@@ -114,7 +122,7 @@ func (k *K8SUtilsImpl) PatchCoreDNS() {
 		ConfigMaps("kube-system").
 		Get(ctx, "coredns", metav1.GetOptions{})
 	if err != nil {
-		panic(err)
+		return fmt.Errorf("failed to read the coredns configmap: %w", err)
 	}
 
 	if cm.Data == nil {
@@ -128,11 +136,13 @@ func (k *K8SUtilsImpl) PatchCoreDNS() {
 		ConfigMaps("kube-system").
 		Update(ctx, cm, metav1.UpdateOptions{})
 	if err != nil {
-		panic(err)
+		return fmt.Errorf("failed to patch the coredns configmap: %w", err)
 	}
+
+	return nil
 }
 
-func (k8s *K8SUtilsImpl) CreateConfigmap(name, namespace string) error {
+func (k *K8SUtilsImpl) CreateConfigmap(name, namespace string) error {
 	ctx := context.Background()
 
 	cm := corev1.ConfigMap{
@@ -146,69 +156,61 @@ func (k8s *K8SUtilsImpl) CreateConfigmap(name, namespace string) error {
 		},
 	}
 
-	exists, _ := k8s.Clientset.CoreV1().ConfigMaps(namespace).Get(ctx, name, metav1.GetOptions{})
-
-	if exists.Name == "" {
-
-		_, err := k8s.Clientset.CoreV1().ConfigMaps(namespace).Create(ctx, &cm, metav1.CreateOptions{})
-
-		if err != nil {
-			return err
-		}
+	_, err := k.Clientset.CoreV1().ConfigMaps(namespace).Create(ctx, &cm, metav1.CreateOptions{})
+	if err != nil && !apierrors.IsAlreadyExists(err) {
+		return fmt.Errorf("failed to create configmap %s/%s: %w", namespace, name, err)
 	}
 
 	return nil
 }
 
-func (k *K8SUtilsImpl) UpdateConfigMap(name, namespace, key string, data []byte) {
+func (k *K8SUtilsImpl) UpdateConfigMap(name, namespace, key string, data []byte) error {
 
 	ctx := context.Background()
 
-	cm, _ := k.Clientset.CoreV1().ConfigMaps(namespace).Get(ctx, name, metav1.GetOptions{
-		TypeMeta: metav1.TypeMeta{},
-	})
+	cm, err := k.Clientset.CoreV1().ConfigMaps(namespace).Get(ctx, name, metav1.GetOptions{})
+	if err != nil {
+		return fmt.Errorf("failed to read configmap %s/%s: %w", namespace, name, err)
+	}
 
 	if cm.Data == nil {
 		cm.Data = make(map[string]string)
 	}
 
 	cm.Data[key] = string(data)
-	_, err := k.Clientset.CoreV1().ConfigMaps(namespace).Update(ctx, cm, metav1.UpdateOptions{
-		TypeMeta:     metav1.TypeMeta{},
+	_, err = k.Clientset.CoreV1().ConfigMaps(namespace).Update(ctx, cm, metav1.UpdateOptions{
 		FieldManager: "easykube",
 	})
 
 	if err != nil {
-		panic(err)
+		return fmt.Errorf("failed to update configmap %s/%s: %w", namespace, name, err)
 	}
+
+	return nil
 }
 
-func (k8s *K8SUtilsImpl) GetInstalledAddons() ([]string, error) {
+func (k *K8SUtilsImpl) GetInstalledAddons() ([]string, error) {
 	result := make([]string, 0)
-	addons, err := k8s.ReadConfigmap(constants.AddonCm, constants.DefaultNs)
+	addons, err := k.ReadConfigmap(constants.AddonCm, constants.DefaultNs)
 
 	if err != nil {
 		return result, err
 	}
 
-	for key, _ := range addons {
+	for key := range addons {
 		result = append(result, key)
 	}
 
 	return result, nil
 }
 
-func (k8s *K8SUtilsImpl) ReadConfigmap(name string, namespace string) (map[string]string, error) {
+func (k *K8SUtilsImpl) ReadConfigmap(name string, namespace string) (map[string]string, error) {
 	result := make(map[string]string, 0)
-	cmap, err := k8s.Clientset.CoreV1().ConfigMaps(namespace).Get(context.Background(), name,
-		metav1.GetOptions{
-			TypeMeta: metav1.TypeMeta{
-				Kind: "ConfigMap",
-			},
-		})
+	cmap, err := k.Clientset.CoreV1().ConfigMaps(namespace).Get(context.Background(), name,
+		metav1.GetOptions{})
 
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("failed to read configmap %s/%s: %w", namespace, name, err)
 	}
 
 	maps.Copy(result, cmap.Data)
@@ -216,29 +218,25 @@ func (k8s *K8SUtilsImpl) ReadConfigmap(name string, namespace string) (map[strin
 	return result, nil
 }
 
-func (k *K8SUtilsImpl) DeleteKeyFromConfigmap(name, namespace, key string) {
+func (k *K8SUtilsImpl) DeleteKeyFromConfigmap(name, namespace, key string) error {
 	cmap, err := k.Clientset.CoreV1().ConfigMaps(namespace).Get(context.Background(), name,
-		metav1.GetOptions{
-			TypeMeta: metav1.TypeMeta{
-				Kind: "ConfigMap",
-			},
-		})
+		metav1.GetOptions{})
 	if err != nil {
-		panic(err)
+		return fmt.Errorf("failed to read configmap %s/%s: %w", namespace, name, err)
 	}
 
 	delete(cmap.Data, key)
 
 	_, err = k.Clientset.CoreV1().ConfigMaps(namespace).Update(context.Background(), cmap,
 		metav1.UpdateOptions{
-			TypeMeta: metav1.TypeMeta{
-				Kind: "ConfigMap",
-			},
+			FieldManager: "easykube",
 		})
 
 	if err != nil {
-		panic(err)
+		return fmt.Errorf("failed to delete key %s from configmap %s/%s: %w", key, namespace, name, err)
 	}
+
+	return nil
 }
 
 func (k *K8SUtilsImpl) WaitForDeploymentReadyWatch(name, namespace string) error {
@@ -278,11 +276,11 @@ func (k *K8SUtilsImpl) WaitForDeploymentReadyWatch(name, namespace string) error
 	return fmt.Errorf("watch closed or timed out before deployment became ready")
 }
 
-func (k8s *K8SUtilsImpl) ListPods(namespace string) ([]string, error) {
+func (k *K8SUtilsImpl) ListPods(namespace string) ([]string, error) {
 
-	pods, err := k8s.Clientset.CoreV1().Pods(namespace).List(context.Background(), metav1.ListOptions{})
+	pods, err := k.Clientset.CoreV1().Pods(namespace).List(context.Background(), metav1.ListOptions{})
 	if err != nil {
-		panic(err.Error())
+		return nil, fmt.Errorf("failed to list pods in namespace %s: %w", namespace, err)
 	}
 
 	podList := make([]string, 0)
@@ -321,7 +319,7 @@ func (k *K8SUtilsImpl) ExecInPod(namespace, pod, command string, args []string) 
 
 	var stdout, stderr bytes.Buffer
 
-	err = exec.Stream(remotecommand.StreamOptions{
+	err = exec.StreamWithContext(context.Background(), remotecommand.StreamOptions{
 		Stdout: &stdout,
 		Stderr: &stderr,
 	})
@@ -347,12 +345,10 @@ func (k *K8SUtilsImpl) WaitForCRD(
 	return wait.PollUntilContextTimeout(context.Background(), 1*time.Second, timeout, true, func(ctx context.Context) (bool, error) {
 		apiList, err := disco.ServerResourcesForGroupVersion(gvk)
 		if err != nil {
-			if strings.Contains(err.Error(), "not found") {
-				fmt.Println("not found")
-				return false, nil // keep polling
+			if apierrors.IsNotFound(err) || strings.Contains(err.Error(), "not found") {
+				return false, nil // group/version not registered yet, keep polling
 			}
-			panic(err)
-			return false, err // real error
+			return false, fmt.Errorf("failed to discover %s: %w", gvk, err)
 		}
 
 		for _, res := range apiList.APIResources {
@@ -360,7 +356,6 @@ func (k *K8SUtilsImpl) WaitForCRD(
 				return true, nil // CRD is now available
 			}
 		}
-		fmt.Println("polling goes on")
 		return false, nil // keep polling
 	})
 }
@@ -397,17 +392,11 @@ func (k *K8SUtilsImpl) CreateSecret(namespace, secretName string, data map[strin
 
 	s.WithData(sdata)
 
-	_, e := k.Clientset.CoreV1().Secrets(namespace).Apply(context.Background(), s, metav1.ApplyOptions{
-		TypeMeta:     metav1.TypeMeta{},
-		Force:        false,
+	_, err := k.Clientset.CoreV1().Secrets(namespace).Apply(context.Background(), s, metav1.ApplyOptions{
 		FieldManager: "easykube",
 	})
 
-	if e != nil {
-		return e
-	} else {
-		return nil
-	}
+	return err
 }
 
 func (k *K8SUtilsImpl) CopyFileToPod(namespace, pod, container, localPath, remotePath string) error {
@@ -463,7 +452,7 @@ func (k *K8SUtilsImpl) CopyFileToPod(namespace, pod, container, localPath, remot
 		return fmt.Errorf("failed to create executor: %w", err)
 	}
 
-	err = exec.Stream(remotecommand.StreamOptions{
+	err = exec.StreamWithContext(context.Background(), remotecommand.StreamOptions{
 		Stdin:  &buf,
 		Stdout: os.Stdout,
 		Stderr: os.Stderr,
@@ -555,13 +544,13 @@ func (k *K8SUtilsImpl) WaitForKindClusterReady(kubeconfig string, timeout time.D
 	// Load kubeconfig
 	config, err := clientcmd.BuildConfigFromFlags("", kubeconfig)
 	if err != nil {
-		return fmt.Errorf("failed to load kubeconfig: %v", err)
+		return fmt.Errorf("failed to load kubeconfig: %w", err)
 	}
 
 	// Create Kubernetes clientset
 	clientset, err := kubernetes.NewForConfig(config)
 	if err != nil {
-		return fmt.Errorf("failed to create Kubernetes client: %v", err)
+		return fmt.Errorf("failed to create Kubernetes client: %w", err)
 	}
 
 	// Poll for node readiness

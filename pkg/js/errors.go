@@ -86,7 +86,7 @@ func RenderJsError(err error, source string, lineOffset int, origin string) stri
 		if name == "" {
 			name = "<eval>"
 		}
-		b.WriteString(fmt.Sprintf("\n  at %s (%s:%d:%d)", frame.FuncName(), name, line, pos.Column))
+		fmt.Fprintf(&b, "\n  at %s (%s:%d:%d)", frame.FuncName(), name, line, pos.Column)
 	}
 
 	// the excerpt is cut from the user visible origin, not the library lines

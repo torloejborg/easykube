@@ -1,15 +1,17 @@
 package core
 
 import (
+	"fmt"
+
 	"github.com/spf13/afero"
 )
 
-func (a Addon) ReadScriptFile(fs afero.Fs) string {
+func (a Addon) ReadScriptFile(fs afero.Fs) (string, error) {
 	val, err := afero.ReadFile(fs, a.File)
 	if err != nil {
-		panic(err)
+		return "", fmt.Errorf("failed to read addon script %s: %w", a.File, err)
 	}
-	return string(val)
+	return string(val), nil
 }
 
 func (a Addon) GetName() string {

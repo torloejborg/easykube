@@ -3,9 +3,7 @@ package cmd
 import (
 	"errors"
 	"fmt"
-	"os"
 	"path/filepath"
-
 	"strings"
 
 	"github.com/ergochat/readline"
@@ -19,24 +17,30 @@ type Registry struct {
 	Password string
 }
 
-func prompt(promptMessage, defaultValue string, validate func(string) error) string {
+// prompt asks the user a single question. A readline interrupt (ctrl-c/ctrl-d)
+// is reported as a sentinel error so the caller can abandon the session
+// quietly instead of printing a failure.
+var errPromptInterrupted = errors.New("interrupted")
 
-	color.Set(color.White)
+func prompt(promptMessage, defaultValue string, validate func(string) error) (string, error) {
+
+	_, _ = color.Set(color.White)
 	fmt.Printf(" %s\n ", promptMessage)
-	color.Reset()
+	_, _ = color.Reset()
 
 	rl, err := readline.New("> ")
 	if err != nil {
-		panic(err)
+		return "", fmt.Errorf("failed to initialize readline: %w", err)
 	}
 
 	for {
 		line, err := rl.ReadLineWithDefault(defaultValue)
 		if err != nil {
-			if err.Error() == "Interrupt" {
-				os.Exit(0)
+			//nolint:errorlint // older readline releases report a bare "Interrupt" error
+			if errors.Is(err, readline.ErrInterrupt) || err.Error() == "Interrupt" {
+				return "", errPromptInterrupted
 			}
-			panic(err)
+			return "", fmt.Errorf("failed to read input: %w", err)
 		}
 
 		if err := validate(line); err != nil {
@@ -46,7 +50,7 @@ func prompt(promptMessage, defaultValue string, validate func(string) error) str
 		}
 
 		fmt.Println()
-		return line
+		return line, nil
 	}
 }
 
@@ -56,6 +60,9 @@ func runConfigActualInteractive(ek *core.Ek) error {
 	if err != nil {
 		return err
 	}
+	// a first run has no config yet, LoadConfig reports the missing file the
+	// same way as a broken one - fall back to defaults either way and let the
+	// user type the values in
 	loadedCfg, _ := ek.Config.LoadConfig()
 
 	if loadedCfg == nil {
@@ -72,8 +79,6 @@ func runConfigActualInteractive(ek *core.Ek) error {
 				{RegistryUrl: "https://registry.k8s.io"},
 			},
 		}
-	} else {
-
 	}
 
 	nopValidator := func(s string) error { return nil }
@@ -85,7 +90,7 @@ func runConfigActualInteractive(ek *core.Ek) error {
 	}
 
 	// Prompt for addon repository path
-	addonDir := prompt("Enter the path to the addon repository:", loadedCfg.AddonDir, func(s string) error {
+	addonDir, err := prompt("Enter the path to the addon repository:", loadedCfg.AddonDir, func(s string) error {
 
 		fi, err := ek.Fs.Stat(s)
 		if err != nil {
@@ -93,40 +98,64 @@ func runConfigActualInteractive(ek *core.Ek) error {
 		}
 
 		if !fi.IsDir() {
-			return errors.New("addon dir %s is not a directory")
+			return fmt.Errorf("addon dir %s is not a directory", s)
 		}
 
 		// detect addons
 
 		return nil
 	})
+	if err != nil {
+		return err
+	}
 
 	// prompt for configuration dir
-	configurationDir := prompt("Enter the path to the easykube config dir:", loadedCfg.ConfigurationDir, nopValidator)
+	configurationDir, err := prompt("Enter the path to the easykube config dir:", loadedCfg.ConfigurationDir, nopValidator)
+	if err != nil {
+		return err
+	}
 
-	// prompt for configuration dir
-	persistenceDir := prompt("Enter the path to the ek easykube persistence directory:", loadedCfg.PersistenceDir, nopValidator)
+	// prompt for persistence dir
+	persistenceDir, err := prompt("Enter the path to the ek easykube persistence directory:", loadedCfg.PersistenceDir, nopValidator)
+	if err != nil {
+		return err
+	}
 
 	// Prompt for container runtime
-	containerRuntime := prompt("Which container runtime do you wish to use (docker/podman)", loadedCfg.ContainerRuntime, func(s string) error {
+	containerRuntime, err := prompt("Which container runtime do you wish to use (docker/podman)", loadedCfg.ContainerRuntime, func(s string) error {
 		if s != "docker" && s != "podman" {
 			return errors.New("invalid choice. Please enter 'docker' or 'podman'")
 
 		}
 		return nil
 	})
+	if err != nil {
+		return err
+	}
 
 	// Prompt for private registries
-	configureRegistries := strings.ToLower(
-		prompt("Do you wish to configure any mirror registries? (y/n):", "y", yesNoValidator)) == "y"
+	mirrorReply, err := prompt("Do you wish to configure any mirror registries? (y/n):", "y", yesNoValidator)
+	if err != nil {
+		return err
+	}
+	configureRegistries := strings.ToLower(mirrorReply) == "y"
 
 	var registries []core.MirrorRegistry
 	if configureRegistries {
 		for {
 			// Prompt for registry URL
-			registryURL := prompt("Enter URL of the mirror registry:", "", nopValidator)
-			registryUsername := prompt(fmt.Sprintf("Username for %s (leave blank for no credentials)", registryURL), "", nopValidator)
-			registryPassword := prompt(fmt.Sprintf("Password/token for %s (leave blank for no credentials)", registryURL), "", nopValidator)
+			registryURL, err := prompt("Enter URL of the mirror registry:", "", nopValidator)
+			if err != nil {
+				return err
+			}
+			registryUsername, err := prompt(fmt.Sprintf("Username for %s (leave blank for no credentials)", registryURL), "", nopValidator)
+			if err != nil {
+				return err
+			}
+			registryPassword, err := prompt(fmt.Sprintf("Password/token for %s (leave blank for no credentials)", registryURL), "", nopValidator)
+			if err != nil {
+				return err
+			}
 
 			registries = append(registries, core.MirrorRegistry{
 				RegistryUrl: registryURL,
@@ -135,15 +164,17 @@ func runConfigActualInteractive(ek *core.Ek) error {
 			})
 
 			// Ask if user wants to configure another registry
-			if strings.ToLower(prompt("Do you want to configure another registry? (y/n):", "", yesNoValidator)) != "y" {
+			another, err := prompt("Do you want to configure another registry? (y/n):", "", yesNoValidator)
+			if err != nil {
+				return err
+			}
+			if strings.ToLower(another) != "y" {
 				break
 			}
 		}
 	}
 
-	for _, registry := range registries {
-		loadedCfg.MirrorRegistries = append(loadedCfg.MirrorRegistries, registry)
-	}
+	loadedCfg.MirrorRegistries = append(loadedCfg.MirrorRegistries, registries...)
 
 	cfg := &core.EasykubeConfigData{
 		AddonDir:          addonDir,
@@ -154,8 +185,7 @@ func runConfigActualInteractive(ek *core.Ek) error {
 		MirrorRegistries:  loadedCfg.MirrorRegistries,
 	}
 
-	err = ek.Config.WriteConfig(cfg)
-	if err != nil {
+	if err := ek.Config.WriteConfig(cfg); err != nil {
 		return err
 	}
 

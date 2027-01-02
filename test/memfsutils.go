@@ -85,8 +85,6 @@ func PrintFiles(fs afero.Fs, dir string) error {
 		if !info.IsDir() {
 			rel, _ := filepath.Rel(dir, path)
 			fmt.Println(rel)
-		} else {
-
 		}
 		return nil
 	}

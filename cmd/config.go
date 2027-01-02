@@ -1,7 +1,7 @@
 package cmd
 
 import (
-	"os"
+	"errors"
 
 	"github.com/spf13/cobra"
 	"github.com/torloejborg/easykube/pkg/constants"
@@ -12,7 +12,7 @@ import (
 var configCmd = &cobra.Command{
 	Use:   "config",
 	Short: "edits your easykube configuration file",
-	Long:  "editor is chosen via VISUAL or EDITOR environment variable",
+	Long:  "editor is chosen via the VISUAL environment variable",
 	RunE: func(cmd *cobra.Command, args []string) error {
 
 		ek, err := CreateEasykube(core.CommandHelper(cmd),
@@ -26,23 +26,29 @@ var configCmd = &cobra.Command{
 			return err
 		}
 
-		if ek.CommandContext.GetBoolFlag(constants.FlagUseDefaults) {
-			err := ek.Config.MakeConfig()
-			if err != nil {
-				panic(err)
+		cmdhelper := ek.CommandContext
+
+		if cmdhelper.GetBoolFlag(constants.FlagUseDefaults) {
+			if err := ek.Config.MakeConfig(); err != nil {
+				return err
 			}
-			os.Exit(0)
+			ek.Printer.Success("configuration written to %s", ek.Config.PathToConfigFile())
+			return nil
 		}
 
-		if ek.CommandContext.GetBoolFlag(constants.FlagEdit) {
-			err := ek.Config.EditConfig()
-			if err != nil {
-				ek.Printer.FmtGreen(err.Error())
-			}
-			os.Exit(0)
+		if cmdhelper.GetBoolFlag(constants.FlagEdit) {
+			return ek.Config.EditConfig()
 		}
 
-		return runConfigActualInteractive(ek)
+		if err := runConfigActualInteractive(ek); err != nil {
+			if errors.Is(err, errPromptInterrupted) {
+				// ctrl-c at a prompt abandons the session quietly
+				return nil
+			}
+			return err
+		}
+
+		return nil
 	},
 }
 

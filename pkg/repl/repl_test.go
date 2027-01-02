@@ -37,8 +37,8 @@ func newTestRepl(t *testing.T, in string) *harness {
 	ek.Utils = ez.NewUtils(ek)
 	ek.Config = ez.NewEasykubeConfig(ek)
 	_ = ek.Config.MakeConfig()
-	ek.AddonReader = ez.NewAddonReader(ek)
-	ek.ClusterUtils = ez.NewClusterUtils(ek)
+	ek.AddonReader, _ = ez.NewAddonReader(ek)
+	ek.ClusterUtils, _ = ez.NewClusterUtils(ek)
 
 	cmdCtx := mock.NewMockICobraCommandHelper(ctl)
 	cmdCtx.EXPECT().IsDryRun().Return(false).AnyTimes()

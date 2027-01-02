@@ -25,8 +25,8 @@ func SetUpJsTestEnvironment(t *testing.T, controller *gomock.Controller) *core.E
 	ek.Config = ez.NewEasykubeConfig(ek)
 	_ = ek.Config.MakeConfig()
 
-	ek.AddonReader = ez.NewAddonReader(ek)
-	ek.ClusterUtils = ez.NewClusterUtils(ek)
+	ek.AddonReader, _ = ez.NewAddonReader(ek)
+	ek.ClusterUtils, _ = ez.NewClusterUtils(ek)
 
 	test.CopyTestAddonToMemFs("../../test_addons", "diamond", "/home/some-user/addons", ek.Fs)
 
@@ -37,7 +37,7 @@ func CreateSyntheticAddon(script string, controller *gomock.Controller) *mock.Mo
 
 	mockAddon := mock.NewMockIAddon(controller)
 	mockAddon.EXPECT().GetName().Return("synthetic").AnyTimes()
-	mockAddon.EXPECT().ReadScriptFile(gomock.Any()).Return(script).AnyTimes()
+	mockAddon.EXPECT().ReadScriptFile(gomock.Any()).Return(script, nil).AnyTimes()
 	mockAddon.EXPECT().GetRootDir().Return("/home/some-user/addons").AnyTimes()
 
 	return mockAddon

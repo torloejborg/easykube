@@ -28,8 +28,10 @@ func initAddonReaderTest(t *testing.T) *core.Ek {
 	}
 	ek.Utils = ez.NewUtils(ek)
 	ek.Config = ez.NewEasykubeConfig(ek)
-	ek.Config.MakeConfig()
-	ek.AddonReader = ez.NewAddonReader(ek)
+	if err := ek.Config.MakeConfig(); err != nil {
+		t.Fatal(err)
+	}
+	ek.AddonReader, _ = ez.NewAddonReader(ek)
 
 	return ek
 }
@@ -71,8 +73,8 @@ func TestBrokenAddon(t *testing.T) {
 	_, err := cut.AddonReader.GetAddons()
 	if err != nil {
 
-		if !strings.Contains(err.Error(), "failed to parse configuration") {
-			t.Error("expected different errormessage from JS runtime")
+		if !strings.Contains(err.Error(), "failed to extract the configuration") {
+			t.Error("expected a wrapped configuration error from the JS runtime")
 		}
 	} else {
 		t.Error("expected error, the broken addon should not parse it's configuration")

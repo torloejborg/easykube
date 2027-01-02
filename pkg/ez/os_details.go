@@ -1,6 +1,7 @@
 package ez
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 
@@ -27,7 +28,7 @@ func (d OsDetailsImpl) GetEasykubeConfigDir() (string, error) {
 
 	r, err := os.UserConfigDir()
 	if err != nil {
-		panic(err)
+		return "", fmt.Errorf("failed to determine the user config dir: %w", err)
 	}
 
 	r = filepath.Join(r, "easykube")

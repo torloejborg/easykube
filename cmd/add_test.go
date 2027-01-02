@@ -46,7 +46,7 @@ func setupForDryRun(ctrl *gomock.Controller, t *testing.T) *core.Ek {
 	ek.ExternalTools = ez.NewExternalTools(ek)
 	_ = ek.Config.MakeConfig()
 
-	ek.AddonReader = ez.NewAddonReader(ek)
+	ek.AddonReader, _ = ez.NewAddonReader(ek)
 
 	return ek
 }
